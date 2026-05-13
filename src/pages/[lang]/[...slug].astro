@@ -9,11 +9,12 @@ import HowItWorks from '../../components/HowItWorks.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import PricingTable from '../../components/PricingTable.astro';
 import FAQ from '../../components/FAQ.astro';
-import { createT, SUPPORTED_LANGS, SupportedLang } from '../../i18n';
+import { createT, SUPPORTED_LANGS } from '../../i18n';
 
 export async function getStaticPaths() {
   const validPages = ['home', 'features', 'pricing', 'faq', 'privacy', 'terms'] as const;
-  return SUPPORTED_LANGS.flatMap((lang) =>
+  const nonDefaultLangs = SUPPORTED_LANGS.filter((l) => l !== 'en');
+  return nonDefaultLangs.flatMap((lang) =>
     validPages.map((page) => ({
       params: { lang, slug: page === 'home' ? undefined : page },
     }))

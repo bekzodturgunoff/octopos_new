@@ -3,7 +3,7 @@ import { createT, SUPPORTED_LANGS } from '../i18n';
 
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const currentLang = SUPPORTED_LANGS.includes(pathSegments[0] || '') ? pathSegments[0] : 'en';
-const localeBase = `/${currentLang}`;
+const localeBase = currentLang === 'en' ? '' : `/${currentLang}`;
 const t = createT(currentLang);
 ---
 <section class="md:hidden w-full px-2 sm:px-6 pt-4 pb-5">

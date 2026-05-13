@@ -8,14 +8,15 @@ const languageOptions = LANGUAGE_OPTIONS;
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const currentLang = SUPPORTED_LANGS.includes(pathSegments[0] || '') ? pathSegments[0] : 'en';
 const t = createT(currentLang);
-const localeBase = `/${currentLang}`;
-const homeHref = localeBase;
-const featuresHref = `${localeBase}#features`;
-const pricingHref = `${localeBase}#pricing`;
-const faqHref = `${localeBase}#faq`;
-const featuresPageHref = `${localeBase}/features`;
-const pricingPageHref = `${localeBase}/pricing`;
-const faqPageHref = `${localeBase}/faq`;
+const isEn = currentLang === 'en';
+const prefix = isEn ? '' : `/${currentLang}`;
+const homeHref = prefix || '/';
+const featuresHref = `${prefix || '/'}#features`;
+const pricingHref = `${prefix || '/'}#pricing`;
+const faqHref = `${prefix || '/'}#faq`;
+const featuresPageHref = `${prefix}/features`;
+const pricingPageHref = `${prefix}/pricing`;
+const faqPageHref = `${prefix}/faq`;
 ---
 <header class="sticky top-0 z-50 px-2 sm:px-6">
   <div class="max-w-6xl mx-auto">
@@ -163,7 +164,8 @@ const faqPageHref = `${localeBase}/faq`;
       const segments = window.location.pathname.split("/").filter(Boolean);
       const hasLangPrefix = segments.length > 0 && supported.includes(segments[0]);
       const rest = hasLangPrefix ? segments.slice(1) : segments;
-      return `/${lang}${rest.length ? `/${rest.join("/")}` : ""}`;
+      const path = rest.length ? `/${rest.join("/")}` : "/";
+      return lang === "en" ? path : `/${lang}${path === "/" ? "" : path}`;
     };
 
     const applyLanguage = (lang, opts = { navigate: false }) => {
