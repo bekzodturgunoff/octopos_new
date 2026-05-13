@@ -17,7 +17,6 @@ describe("wizard happy path baseline", () => {
   });
 
   it("has required core inputs and endpoint", () => {
-    expect(source).toContain('data-endpoint="/api/lead"');
     expect(source).toContain('name="fullName"');
     expect(source).toContain('name="desiredUsername"');
     expect(source).toContain('name="desiredPassword"');

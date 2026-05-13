@@ -1,6 +1,4 @@
 ---
-export const prerender = false;
-
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
@@ -13,26 +11,20 @@ import PricingTable from '../../components/PricingTable.astro';
 import FAQ from '../../components/FAQ.astro';
 import { createT, SUPPORTED_LANGS, SupportedLang } from '../../i18n';
 
-const supportedLangs = SUPPORTED_LANGS;
-const validPages = ['home', 'features', 'pricing', 'faq', 'privacy', 'terms'] as const;
-
-type SupportedLang = (typeof supportedLangs)[number];
-type ValidPage = (typeof validPages)[number];
+export async function getStaticPaths() {
+  const validPages = ['home', 'features', 'pricing', 'faq', 'privacy', 'terms'] as const;
+  return SUPPORTED_LANGS.flatMap((lang) =>
+    validPages.map((page) => ({
+      params: { lang, slug: page === 'home' ? undefined : page },
+    }))
+  );
+}
 
 const { lang, slug } = Astro.params;
 const langCode = String(lang || '');
-
-if (!supportedLangs.includes(langCode as SupportedLang)) {
-  return Astro.redirect('/en', 302);
-}
-
-const slugPath = Array.isArray(slug) ? slug.join('/') : (slug || '');
-const page = (slugPath || 'home') as ValidPage;
+const slugPath = slug || '';
+const page = (slugPath || 'home') as 'home' | 'features' | 'pricing' | 'faq' | 'privacy' | 'terms';
 const t = createT(langCode);
-
-if (!validPages.includes(page)) {
-  return new Response('Not found', { status: 404 });
-}
 ---
 
 <Layout lang={langCode}>

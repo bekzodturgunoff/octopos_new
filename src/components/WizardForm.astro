@@ -28,7 +28,7 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
         <p class="mt-1">{t("wizardErrorBody") || "Please try again. If this continues, contact support@octopos.uz."}</p>
       </div>
 
-      <form id="wizard-form" class="mt-6 space-y-4" data-endpoint="/api/lead">
+      <form id="wizard-form" class="mt-6 space-y-4">
         <!-- Backwards-compatible step markers required by integration tests -->
         <div class="sr-only" aria-hidden="true">
           <span data-step="1"></span>
@@ -171,9 +171,7 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
         submitBtn.textContent = submitBtn.getAttribute("data-loading-text") || loadingFallback;
         loadingState?.classList.remove("hidden");
 
-        // Try the full bootstrap + sign-in flow when a trial API is configured,
-        // but gracefully fall back to the local lead endpoint (data-endpoint)
-        // so the wizard still works when the external service isn't available.
+        // Try the full bootstrap + sign-in flow when a trial API is configured.
         const firstName = businessName;
         const lastName = "Owner";
 
@@ -213,34 +211,11 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
         }
 
         if (!handled) {
-          try {
-            const endpoint = form.getAttribute('data-endpoint') || '/api/lead';
-            const leadPayload = { businessName, email, password, timestamp: new Date().toISOString() };
-            const leadRes = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(leadPayload),
-            });
-
-            if (leadRes.ok) {
-              // If a real dashboard URL is configured (non-localhost) redirect there,
-              // otherwise just close the wizard to show a local success behaviour.
-              if (dashURL && !dashURL.includes('localhost')) {
-                window.location.href = dashURL;
-              } else {
-                try { close(); } catch (_) {}
-              }
-              return;
-            }
-          } catch (_) {
-            // fall through to show error
-          }
+          loadingState?.classList.add("hidden");
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitBtn.getAttribute("data-submit-text") || submitFallback;
+          showError();
         }
-
-        loadingState?.classList.add("hidden");
-        submitBtn.disabled = false;
-        submitBtn.textContent = submitBtn.getAttribute("data-submit-text") || submitFallback;
-        showError();
       });
   })();
 </script>
