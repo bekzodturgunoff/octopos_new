@@ -28,8 +28,7 @@ FROM node:20-alpine AS runtime
 
 WORKDIR /app
 RUN corepack enable pnpm
-COPY --from=build /app/dist .
-COPY package.json pnpm-lock.yaml ./
+COPY --from=build /app/dist /app/dist
 
 EXPOSE 4321
 
