@@ -7,14 +7,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "lint": "eslint .",
-    "start": "node dist/server/entry.mjs",
     "preview": "astro preview",
     "test": "vitest",
     "test:run": "vitest run"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
-    "@astrojs/node": "^9.5.5",
     "@astrojs/sitemap": "^3.7.2",
     "astro": "^5.14.1",
     "typescript": "^5.9.3"

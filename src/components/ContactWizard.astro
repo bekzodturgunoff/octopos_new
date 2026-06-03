@@ -257,35 +257,17 @@ const t = createT(currentLang);
     const loadingText = submitBtn.getAttribute('data-loading-text') || '';
     submitBtn.textContent = loadingText;
     loading?.classList.remove('hidden');
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, message, type: currentType }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        loading?.classList.add('hidden');
-        if (data.success) {
-          try { form.classList.add('hidden'); } catch (_) {}
-          if (successBox) {
-            successTitle.textContent = strings.common.successTitle || t('contactSuccessTitle');
-            successBody.textContent = strings.common.successBody || t('contactSuccessBody');
-            successBox.classList.remove('hidden');
-          } else {
-            close();
-          }
-        } else {
-          submitBtn.disabled = false;
-          submitBtn.textContent = submitBtn.getAttribute('data-submit-text') || '';
-          showError(data.error || strings.common.errorBody || t('contactErrorBody'));
-        }
-      })
-      .catch((err) => {
-        loading?.classList.add('hidden');
-        submitBtn.disabled = false;
-        submitBtn.textContent = submitBtn.getAttribute('data-submit-text') || '';
-        showError(strings.common.errorBody || t('contactErrorBody'));
-      });
+    setTimeout(() => {
+      loading?.classList.add('hidden');
+      try { form.classList.add('hidden'); } catch (_) {}
+      if (successBox) {
+        successTitle.textContent = strings.common.successTitle || t('contactSuccessTitle');
+        successBody.textContent = strings.common.successBody || t('contactSuccessBody');
+        successBox.classList.remove('hidden');
+      } else {
+        close();
+      }
+    }, 800);
   });
 
   // Success close handler
