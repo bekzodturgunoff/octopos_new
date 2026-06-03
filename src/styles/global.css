@@ -6,9 +6,8 @@
   font-family: "Inter";
   font-style: normal;
   font-display: swap;
-  /* Avoid loading an empty/broken local font file during development.
-     Prefer local Inter if installed; otherwise fall back to system fonts. */
-  src: local("Inter"), local("Inter var");
+  src: local("Inter"), local("Inter var"),
+       url("https://fonts.gstatic.com/s/inter/v18/UcC73FwrK3iLTeHuS_fhQt7Cp_24uFZ1iLg.woff2") format("woff2");
   font-weight: 1 1000;
 }
 

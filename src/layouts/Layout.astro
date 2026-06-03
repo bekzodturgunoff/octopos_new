@@ -12,9 +12,10 @@ const supportedLangs = SUPPORTED_LANGS;
 
 interface Props {
   lang?: string;
+  title?: string;
 }
 
-const { lang: propLang } = Astro.props as Props;
+const { lang: propLang, title: propTitle } = Astro.props as Props;
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const pathLang = supportedLangs.includes(pathSegments[0] as SupportedLang)
   ? (pathSegments[0] as SupportedLang)
@@ -40,10 +41,10 @@ const localeBase = `/${activeLang}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.honeybadger.io 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://api.honeybadger.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
   <meta name="yandex-verification" content="6b8a1f9f108bb1c4" />
   <title>Octopos | Run every shift in sync</title>
-  <meta name="description" content="All‑in‑one POS for modern restaurants. Automate orders, track spend in real time, and keep the floor and kitchen moving together—every shift." />
   <link rel="canonical" href={canonicalHref} />
   {supportedLangs.map((langCode) => (
     <link
@@ -59,8 +60,10 @@ const localeBase = `/${activeLang}`;
       <link rel="icon" href="/favicon.ico" />
       <link rel="shortcut icon" href="/favicon.ico" />
   <meta name="color-scheme" content="light" />
+  <link rel="preconnect" href="https://js.honeybadger.io" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Use a dedicated social preview image for Open Graph / Telegram / Twitter. -->
-  <DefaultSEO canonical={canonicalHref} image={'/og.png'} />
+  <DefaultSEO canonical={canonicalHref} image={'/og.png'} title={propTitle} />
   <!-- JSON-LD Schema for Software Application -->
   {HONEYBADGER_KEY && (
     <>
@@ -174,6 +177,9 @@ const localeBase = `/${activeLang}`;
     </script>
   </head>
   <body class="min-h-screen bg-brand-bg dark:bg-brand-bg-dark text-brand-text dark:text-brand-text-dark font-sans antialiased">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-cta focus:text-brand-cta-text focus:rounded-full focus:shadow-lg">
+    Skip to main content
+  </a>
   <script type="application/json" id="translations-data" data-fallback={DEFAULT_LANGUAGE} set:html={translationsJSON}></script>
   <slot />
 

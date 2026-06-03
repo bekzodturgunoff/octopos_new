@@ -26,6 +26,7 @@ dist-ssr
 # Deployment artifacts
 .vercel/
 .vercel
+.env
 .env*.local
 # kdsx 
 

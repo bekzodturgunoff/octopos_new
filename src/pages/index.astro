@@ -11,13 +11,15 @@ import PricingTable from '../components/PricingTable.astro';
 import FAQ from '../components/FAQ.astro';
 import { createT } from '../i18n';
 
+export const prerender = true;
+
 const lang = 'en';
 const t = createT(lang);
 ---
 
 <Layout lang={lang}>
   <Header />
-  <main class="space-y-0">
+  <main id="main-content" class="space-y-0">
     <Hero />
     <MobileHighlights />
     <div class="hidden md:block">
