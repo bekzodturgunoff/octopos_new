@@ -1,3 +1,12 @@
 ---
-return Astro.redirect('/en/faq', 302);
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import FAQ from '../components/FAQ.astro';
 ---
+
+<Layout lang="en" title="FAQ">
+  <Header />
+  <main id="main-content" class="space-y-0">
+    <FAQ />
+  </main>
+</Layout>

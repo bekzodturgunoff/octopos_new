@@ -1,3 +1,16 @@
 ---
-return Astro.redirect('/en/features', 302);
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import BusinessSection from '../components/BusinessSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import HowItWorks from '../components/HowItWorks.astro';
 ---
+
+<Layout lang="en" title="Features">
+  <Header />
+  <main id="main-content" class="space-y-0">
+    <BusinessSection />
+    <FeaturesSection />
+    <HowItWorks />
+  </main>
+</Layout>

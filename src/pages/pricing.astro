@@ -1,3 +1,12 @@
 ---
-return Astro.redirect('/en/pricing', 302);
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PricingTable from '../components/PricingTable.astro';
 ---
+
+<Layout lang="en" title="Pricing">
+  <Header />
+  <main id="main-content" class="space-y-0">
+    <PricingTable />
+  </main>
+</Layout>
