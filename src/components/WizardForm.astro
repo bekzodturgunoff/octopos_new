@@ -5,11 +5,10 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
 const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || "") as (typeof SUPPORTED_LANGS)[number]) ? pathSegments[0] : "en";
 const t = createT(currentLang);
 
-const trialAPIBaseURL = (process.env.PUBLIC_TRIAL_API_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
+const trialAPIBaseURL = (import.meta.env.PUBLIC_VITE_API_URL);
 ---
 
-<div id="plan-wizard" class="fixed inset-0 z-[60] hidden" data-api-base={trialAPIBaseURL} data-dash-url={dashAppURL}>
+<div id="plan-wizard" class="fixed inset-0 z-[60] hidden" data-api-base={trialAPIBaseURL}>
   <div class="absolute inset-0 bg-black/40 backdrop-blur-sm dark:bg-black/70"></div>
   <div class="relative mx-auto my-10 max-w-lg px-4">
     <div role="dialog" aria-modal="true" aria-labelledby="wizard-title" class="rounded-3xl border bg-white dark:bg-[var(--color-surface-soft)] p-6 sm:p-7 md:p-8 shadow-2xl dark:border-white/20">
@@ -39,25 +38,13 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
           <span data-step="6"></span>
           <span data-step="7"></span>
         </div>
-        <!-- Hidden legacy inputs expected by tests/tools -->
-        <input type="hidden" name="fullName" value="" />
-        <input type="hidden" name="desiredUsername" value="" />
-        <input type="hidden" name="desiredPassword" value="" />
-        <input type="hidden" name="phone" value="" />
         <div>
           <label for="businessName" class="block text-sm font-medium text-[var(--color-brand-text)]">{t("wizardBusinessLabel") || "Business Name"}</label>
           <input id="businessName" name="businessName" type="text" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:placeholder:text-gray-400" placeholder={t("wizardBusinessPlaceholder") || "Your restaurant name"} />
         </div>
-        <div>
-          <label for="email" class="block text-sm font-medium text-[var(--color-brand-text)]">{t("wizardEmailLabel") || "Email"}</label>
-          <input id="email" name="email" type="email" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:placeholder:text-gray-400" placeholder={t("wizardEmailPlaceholder") || "you@business.com"} />
-        </div>
-        <div>
-          <label for="password" class="block text-sm font-medium text-[var(--color-brand-text)]">{t("wizardPasswordLabel") || "Password"}</label>
-          <input id="password" name="password" type="password" minlength="8" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:placeholder:text-gray-400" placeholder={t("wizardPasswordPlaceholder") || "Minimum 8 characters"} />
-        </div>
-
-        <button id="wizard-submit" type="submit" class="btn-solid mt-2 w-full px-6 py-3 text-sm" data-submit-text={t("wizardStartTrial") || "Start Instant Trial"} data-loading-text={t("wizardSubmitting") || "Creating account..."}>{t("wizardStartTrial") || "Start Instant Trial"}</button>
+       
+        <cap-widget data-cap-api-endpoint="https://captcha.octopos.uz/591f8342ea"></cap-widget>
+        <button id="wizard-submit" type="submit" class="btn-solid mt-2 w-full px-6 py-3 text-sm" data-proceed-text={t("wizardProceed")} data-submit-text={t("wizardStartTrial") || "Start Instant Trial"} data-loading-text={t("wizardSubmitting") || "Creating account..."}>{t("wizardStartTrial") || "Start Instant Trial"}</button>
       </form>
 
       <div id="wizard-loading" class="mt-6 hidden rounded-xl border bg-white dark:bg-[var(--color-surface-soft)] p-4 text-sm text-[var(--color-brand-text)] shadow-sm dark:border-white/20">
@@ -70,14 +57,16 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
   </div>
 </div>
 
-    <script type="application/json" id="wizard-strings" set:html={JSON.stringify({
-      submit: t("wizardStartTrial") || "Start Instant Trial",
-      loading: t("wizardSubmitting") || "Creating account...",
-      close: t("wizardClose") || "Close"
-    })}></script>
+<script type="application/json" id="wizard-strings" set:html={JSON.stringify({
+  submit: t("wizardStartTrial") || "Start Instant Trial",
+  loading: t("wizardSubmitting") || "Creating account...",
+  close: t("wizardClose") || "Close"
+})}></script>
 
-    <script is:inline>
-  (function instantTrialWizard() {
+<script> import 'cap-widget' </script>
+
+<script is:inline>
+(function instantTrialWizard() {
     const wizardStringsEl = document.getElementById('wizard-strings');
     const wizardStrings = wizardStringsEl ? JSON.parse(wizardStringsEl.textContent || '{}') : {};
     const submitFallback = wizardStrings.submit || 'Start Instant Trial';
@@ -86,16 +75,18 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
     const form = document.getElementById("wizard-form");
     const closeBtn = document.getElementById("wizard-close");
     const submitBtn = document.getElementById("wizard-submit");
+    const proceedBtn = document.getElementById("wizard-proceed");
     const loadingState = document.getElementById("wizard-loading");
     const errorBox = document.getElementById("wizard-error");
+    const widget = document.querySelector("cap-widget");
 
     if (!modal || !form || !submitBtn) return;
 
-    const apiBaseURL = (modal.getAttribute("data-api-base") || "http://localhost:3000").replace(/\/$/, "");
-    const dashURL = modal.getAttribute("data-dash-url") || "http://localhost:3000";
+    const apiBaseURL = (modal.getAttribute("data-api-base")).replace(/\/$/, "");
 
     let lastActive = null;
     let keydownHandler = null;
+    let token = null;
 
     const showError = () => {
       errorBox?.classList.remove("hidden");
@@ -108,7 +99,8 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
       errorBox?.classList.add("hidden");
     };
 
-      const open = () => {
+    const open = () => {
+      submitBtn.disabled = true;
       lastActive = document.activeElement;
       modal.classList.remove("hidden");
       document.documentElement.classList.add("overflow-hidden");
@@ -121,25 +113,38 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
         const first = form.querySelector("input");
         first && first.focus && first.focus();
       });
+      widget?.addEventListener("solve", (e) => {
+        token = e.detail.token;
+        if (token) {
+          submitBtn.disabled = false;
+        };
+      });
     };
 
-      const close = () => {
+    const close = () => {
       modal.classList.add("hidden");
       document.documentElement.classList.remove("overflow-hidden");
       hideError();
       loadingState?.classList.add("hidden");
       form.classList.remove("hidden");
       submitBtn.disabled = false;
-        submitBtn.textContent = submitBtn.getAttribute("data-submit-text") || submitFallback;
+      submitBtn.textContent = submitBtn.getAttribute("data-submit-text") || submitFallback;
+
       if (keydownHandler) {
         document.removeEventListener("keydown", keydownHandler);
         keydownHandler = null;
-      }
+      };
+      if (token) {
+        submitBtn.disabled = true;
+        widget.reset();
+        token = null;
+        submitBtn.type = "submit";
+      };
       if (lastActive && lastActive.focus) {
         try {
           lastActive.focus();
         } catch (_) {}
-      }
+      };
     };
 
     document.addEventListener("click", (e) => {
@@ -154,68 +159,53 @@ const dashAppURL = process.env.PUBLIC_DASH_APP_URL || "http://localhost:3000";
       if (e.target === modal) close();
     });
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        hideError();
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
 
-        const businessName = String(form.businessName?.value || "").trim();
-        const email = String(form.email?.value || "").trim().toLowerCase();
-        const password = String(form.password?.value || "");
+      const businessName = String(form.businessName?.value || "").trim();
+      if (!businessName) {
+        showError();
+        return;
+      }
 
-        if (!businessName || !email || password.length < 8) {
-          showError();
+      submitBtn.textContent = submitBtn.getAttribute("data-loading-text") || loadingFallback;
+      loadingState?.classList.remove("hidden");
+
+      let handled = false;
+
+      try {
+        const res = await fetch(`${apiBaseURL}/tenants.create`, {
+          method: "post",
+          credentials: "include",
+          headers: { "content-type": "application/json", accept: "application/json", "X-Cap-Token": token},
+          body: JSON.stringify({name: businessName}),
+        });
+
+        let jsonRes = await res.json(); 
+
+        if (jsonRes.id) {
+          loadingState?.classList.add("hidden");
+          handled = true;
+          submitBtn.type = "button"
+          submitBtn.textContent = submitBtn.getAttribute("data-proceed-text");
+          submitBtn.addEventListener("click", () => {
+            window.open(jsonRes.apps?.dash, '_blank');
+            close();
+          }, {once: true});
           return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = submitBtn.getAttribute("data-loading-text") || loadingFallback;
-        loadingState?.classList.remove("hidden");
-
-        // Try the full bootstrap + sign-in flow when a trial API is configured.
-        const firstName = businessName;
-        const lastName = "Owner";
-
-        const bootstrapPayload = {
-          user: { login: email, firstName, lastName, password },
-          setting: { currency: "USD", businessType: "restaurant", defaultLang: (document.documentElement.getAttribute("lang") || "en").slice(0,2) },
-          location: { name: businessName, email },
         };
 
-        let handled = false;
+      } catch (e) {
+        console.log("Error while submitting data.", e)
+      };
 
-        try {
-          const bootstrapRes = await fetch(`${apiBaseURL}/bootstrap`, {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(bootstrapPayload),
-          });
-
-          if (bootstrapRes.ok) {
-            const signInRes = await fetch(`${apiBaseURL}/auth.signInWithPassword`, {
-              method: "POST",
-              credentials: "include",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ login: email, password }),
-            });
-
-            if (signInRes.ok) {
-              // Successfully created account and signed in — redirect to dashboard.
-              window.location.href = dashURL;
-              handled = true;
-              return;
-            }
-          }
-        } catch (_) {
-          // ignore and continue to fallback
-        }
-
-        if (!handled) {
-          loadingState?.classList.add("hidden");
-          submitBtn.disabled = false;
-          submitBtn.textContent = submitBtn.getAttribute("data-submit-text") || submitFallback;
-          showError();
-        }
-      });
-  })();
+      if (!handled) {
+        loadingState?.classList.add("hidden");
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtn.getAttribute("data-submit-text") || submitFallback;
+        showError();
+      }
+    });
+})();
 </script>

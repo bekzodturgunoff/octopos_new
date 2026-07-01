@@ -284,6 +284,7 @@ export const ko = {
   wizardPasswordLabel: "선호 비밀번호",
   wizardPasswordPlaceholder: "8자 이상",
   wizardStartTrial: "무료 체험 시작",
+  wizardProceed: "온보딩을 진행하려면 클릭하세요...",
   wizardCreatingKitchen: "계정을 설정 중입니다...",
   wizardBack: "뒤로",
   wizardNext: "다음",

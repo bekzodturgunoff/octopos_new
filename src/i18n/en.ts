@@ -294,6 +294,7 @@ export const en = {
   wizardPasswordLabel: "Create Password",
   wizardPasswordPlaceholder: "Minimum 8 characters",
   wizardStartTrial: "Start Instant Trial",
+  wizardProceed: "Click to proceed with onboarding...",
   wizardCreatingKitchen: "Creating your kitchen...",
 
   wizardBack: "Previous",

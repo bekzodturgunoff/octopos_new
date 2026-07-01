@@ -292,6 +292,7 @@ export const uz = {
   wizardPasswordLabel: "Tanlangan parol",
   wizardPasswordPlaceholder: "Kamida 8 ta belgi",
   wizardStartTrial: "Ulanish",
+  wizardProceed: "Ro'yxatdan o'tishni davom ettirish uchun tugmani bosing...",
   wizardCreatingKitchen: "Loyihangiz tayyorlanmoqda...",
 
   wizardBack: "Ortga",

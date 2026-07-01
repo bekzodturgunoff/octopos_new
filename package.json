@@ -15,6 +15,7 @@
     "@astrojs/check": "^0.9.6",
     "@astrojs/sitemap": "^3.7.2",
     "astro": "^5.14.1",
+    "cap-widget": "^0.1.56",
     "typescript": "^5.9.3"
   },
   "devDependencies": {

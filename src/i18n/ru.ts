@@ -294,6 +294,7 @@ export const ru = {
   wizardPasswordLabel: "Предпочтительный пароль",
   wizardPasswordPlaceholder: "Минимум 8 символов",
   wizardStartTrial: "Начать мгновенно",
+  wizardProceed: "Нажмите, чтобы продолжить регистрацию...",
   wizardCreatingKitchen: "Создание вашей кухни...",
 
   wizardBack: "Назад",

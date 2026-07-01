@@ -862,3 +862,12 @@ body {
     }
   }
 }
+
+cap-widget {
+  --cap-background: var(--color-surface-muted);
+  --cap-color: var(--color-text-primary);
+  
+  transition: 
+    background-color var(--motion-speed-fast) ease,
+    color var(--motion-speed-fast) ease;
+}
