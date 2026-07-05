@@ -16,12 +16,12 @@ const t = createT(currentLang);
       <div class="relative flex w-full items-center justify-center">
         <div class="absolute inset-0 -z-10 rounded-[36px] bg-gradient-to-br from-brand-cta/12 via-white/25 to-transparent blur-3xl"></div>
         <Image
-          src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.png"
-          alt="Immersive tabletop POS experience presenting curated menu pathways"
-          width={2710}
-          height={1920}
+          src="/app_images/PC_TABLET_PHONE_MOCKUPS_KDSX_APP.png"
+          alt="The Octopos suite running across desktop, tablet, and phone"
+          width={2400}
+          height={1500}
           sizes="(max-width: 640px) 100vw, 1100px"
-          class="relative w-full max-w-[1100px] rounded-[28px] object-cover"
+          class="relative w-full max-w-[1100px] h-auto rounded-[28px] object-contain"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -35,8 +35,11 @@ const t = createT(currentLang);
 
         <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row justify-center sm:items-center sm:gap-4 gap-3 w-full sm:w-auto px-2 sm:px-0">
           <button data-plan-trigger="starter" class="btn-solid px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base">
-            <span data-i18n="pricingStarterCta">{t('pricingStarterCta')}</span>
+            <span data-i18n="heroPrimaryCta">{t('heroPrimaryCta')}</span>
           </button>
+          <a href="#suite" class="btn-ghost px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base">
+            <span data-i18n="heroSecondaryCta">{t('heroSecondaryCta')}</span>
+          </a>
         </div>
 
         <dl class="mt-8 sm:mt-12 grid gap-3 sm:gap-4 w-full max-w-4xl sm:grid-cols-3 px-2 sm:px-0">

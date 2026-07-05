@@ -261,12 +261,14 @@ A CSP meta tag was added to `Layout.astro`. It allows:
 | `style-src` | `'self'` `'unsafe-inline'` |
 | `font-src` | `'self'` `https://fonts.gstatic.com` |
 | `img-src` | `'self'` |
-| `connect-src` | `'self'` `https://api.honeybadger.io` |
+| `connect-src` | `'self'` `https://api.honeybadger.io` `https://api.octopos.uz` `https://api.exchangerate.host` |
 | `frame-ancestors` | `'none'` |
 | `base-uri` | `'self'` |
 | `form-action` | `'self'` |
 
 This is a `<meta>` tag (not an HTTP header) because we don't control the server response headers. If you later move CSP to an HTTP header (e.g., via Traefik), you can remove the meta tag.
+
+> **Note:** The pricing table fetches live plans from `https://api.octopos.uz/plans.get` and converts currency via `https://api.exchangerate.host`. Both must be present in `connect-src` or the browser will block the requests (the page still works — it falls back to the built-in plan snapshot). `api.octopos.uz` must also return `Access-Control-Allow-Origin: https://octopos.uz` (it already does).
 
 ---
 

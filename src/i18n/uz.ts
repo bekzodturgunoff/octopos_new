@@ -380,4 +380,15 @@ export const uz = {
   themeDark: "Qorong‘i",
   stepLabel: "Bosqich",
   stepOf: "dan",
+
+  // Pricing — billing toggle & plan-card labels
+  pricingBillingMonthly: "Oylik",
+  pricingBillingYearly: "Yillik",
+  planStartFree: "Bepul boshlash",
+  planGetStarted: "Boshlash",
+  planMostPopular: "Ommabop",
+  planNoCard: "Karta talab qilinmaydi",
+  planBilledAnnually: "Yillik to'lov · −10%",
+  planPerMonth: "/oy",
+  planPerYear: "/yil",
 } as const;

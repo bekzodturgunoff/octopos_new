@@ -6,12 +6,12 @@ export const en = {
   navFaq: "FAQ",
   navThemeToggle: "Toggle theme",
 
-  heroBadge: "The Octopos Platform",
-  heroHeading: "One system Three powerful apps Total control",
+  heroBadge: "The restaurant operating system",
+  heroHeading: "Run your whole restaurant on one platform",
   heroBody:
-    "Run the back office with Dash, keep service moving with POS, and bring order to your kitchen with Kitchen App. Everything stays in sync automatically.",
+    "Five connected apps — Guest, POS, Kitchen, Order Display, and Dash — move every order through service in sync, from the first table scan to the closing report.",
   heroPrimaryCta: "Start Free Month",
-  heroSecondaryCta: "See how it works",
+  heroSecondaryCta: "Explore the suite",
 
   heroMetricDowntimeTitle: "Fewer delays",
   heroMetricDowntimeCopy:
@@ -28,26 +28,26 @@ export const en = {
   logosBody:
     "From small cafes to high-volume dining, operators use Octopos to simplify their workflow and keep service running smoothly.",
 
-  businessBadge: "The Octopos Suite",
-  businessHeading: "Three apps working as one",
+  businessBadge: "Why one platform",
+  businessHeading: "Five apps that work as one system",
   businessBody:
-    "Stop juggling disconnected tools. Octopos unifies your management, service, and kitchen operations into one connected system.",
+    "Disconnected tools drop orders and double your data entry. Every Octopos app shares one backbone, so the whole restaurant stays in sync automatically.",
 
-  // BusinessSection Cards - Generic feature benefits
-  businessCard1Title: "Actionable insights",
-  businessCard1Heading: "Make decisions with real-time data",
+  // WhyPlatform Cards — benefits only a unified suite can claim
+  businessCard1Title: "Real-time sync",
+  businessCard1Heading: "One live source of truth",
   businessCard1Body:
-    "Live dashboards show revenue trends, inventory levels, and order flow. Get alerts when something needs attention so you can act before problems grow.",
+    "An order placed on Guest or POS appears instantly in Kitchen and Order Display, and rolls into inventory and reports in Dash — no refresh, no re-keying.",
 
-  businessCard2Title: "Unified management",
-  businessCard2Heading: "Everything in one workspace",
+  businessCard2Title: "One account, one bill",
+  businessCard2Heading: "No per-app licenses",
   businessCard2Body:
-    "Update menus, track orders, manage inventory, and monitor kitchen operations — all without switching between apps or spreadsheets.",
+    "A single subscription unlocks all five apps for your entire team. One login, one menu, one place to manage every location.",
 
-  businessCard3Title: "Team experience",
-  businessCard3Heading: "Your team wins back hours",
+  businessCard3Title: "Offline-ready",
+  businessCard3Heading: "Keeps running when Wi-Fi doesn't",
   businessCard3Body:
-    "Intuitive design means new staff can start taking orders in minutes. Automatic syncing keeps everyone aligned without extra meetings or handoffs.",
+    "Every app is an offline-first PWA. Service continues through network blips and syncs the moment you're back online.",
 
   featuresBadge: "Deep Dive",
   featuresHeading: "Built for every role in your restaurant",
@@ -379,6 +379,78 @@ export const en = {
   privacySection5Body:
     "Email privacy@octopos.uz if you need a signed DPA, want to update contacts, or have compliance questions. We typically respond within one business day.",
 
+  // ── Suite strip (5 products overview) ──
+  suiteBadge: "The suite",
+  suiteHeading: "Five apps. One platform.",
+  suiteBody:
+    "Each app is best-in-class on its own. Together they cover every step of the order lifecycle — sharing one login, one menu, and one live source of truth.",
+  suiteGuestName: "Guest",
+  suiteGuestOne: "Scan-to-order for diners",
+  suitePosName: "POS",
+  suitePosOne: "Point of sale & floor plan",
+  suiteKitchenName: "Kitchen",
+  suiteKitchenOne: "Kitchen display system",
+  suiteOdsName: "Order Display",
+  suiteOdsOne: "Pickup & status screen",
+  suiteDashName: "Dash",
+  suiteDashOne: "Back-office dashboard",
+
+  // ── Product journey (flagship lifecycle showcase) ──
+  journeyBadge: "How a shift flows",
+  journeyHeading: "One order, every station, in sync",
+  journeyBody:
+    "Follow a single order from the guest's phone to the back office. Each Octopos app hands off to the next automatically — no tickets lost, no double entry.",
+
+  journeyGuestStage: "Guest",
+  journeyGuestName: "Guest",
+  journeyGuestTagline: "Order from the table — no app to download",
+  journeyGuestBody:
+    "Diners scan the QR code on the table to browse the live menu, order, call a waiter, and request the bill right from their phone.",
+  journeyGuestB1: "Scan-to-order QR menu",
+  journeyGuestB2: "Call waiter & request bill",
+  journeyGuestB3: "Live order tracking",
+  journeyGuestB4: "Installs as an offline PWA",
+
+  journeyPosStage: "POS",
+  journeyPosName: "POS",
+  journeyPosTagline: "The front-of-house command center",
+  journeyPosBody:
+    "Servers take dine-in, delivery, and takeout orders on a fast grid, manage the floor plan, and check out with split payments and printed receipts.",
+  journeyPosB1: "Visual floor & table plan",
+  journeyPosB2: "Dine-in, delivery & takeout",
+  journeyPosB3: "Split, void & comp with reasons",
+  journeyPosB4: "Cash, card & pay-later checkout",
+
+  journeyKitchenStage: "Kitchen",
+  journeyKitchenName: "Kitchen",
+  journeyKitchenTagline: "A kitchen display that keeps the line moving",
+  journeyKitchenBody:
+    "Orders route to the right station the moment they're placed. Cooks work tickets from new to done, with prep timers and audio alerts for every new order.",
+  journeyKitchenB1: "Smart station routing",
+  journeyKitchenB2: "New → started → completed",
+  journeyKitchenB3: "Prep timers & audio alerts",
+  journeyKitchenB4: "High-contrast big-screen layout",
+
+  journeyOdsStage: "Order Display",
+  journeyOdsName: "Order Display (ODS)",
+  journeyOdsTagline: "A pickup screen guests can read across the room",
+  journeyOdsBody:
+    "A fullscreen board shows what's cooking and what's ready. Newly ready orders glow and chime, so guests know the moment to collect.",
+  journeyOdsB1: "Fullscreen “now ready” board",
+  journeyOdsB2: "Glow & chime on ready orders",
+  journeyOdsB3: "Dine-in, takeout & delivery lanes",
+  journeyOdsB4: "Day & night themes for any room",
+
+  journeyDashStage: "Dash",
+  journeyDashName: "Dash",
+  journeyDashTagline: "The back office that ties it all together",
+  journeyDashBody:
+    "Every order rolls up into Dash — live analytics, finance, payroll, inventory, and staff, across a single venue or many locations.",
+  journeyDashB1: "Real-time revenue analytics",
+  journeyDashB2: "Inventory, finance & payroll",
+  journeyDashB3: "Staff roles & permissions",
+  journeyDashB4: "Multi-location management",
+
   // Theme toggle
   themeLight: "Light",
   themeDark: "Dark",
@@ -386,6 +458,17 @@ export const en = {
   // Step labels
   stepLabel: "Step",
   stepOf: "of",
+
+  // Pricing — billing toggle & plan-card labels (mirrors dash-v2 billing terms)
+  pricingBillingMonthly: "Monthly",
+  pricingBillingYearly: "Yearly",
+  planStartFree: "Start free",
+  planGetStarted: "Get started",
+  planMostPopular: "Most popular",
+  planNoCard: "No credit card required",
+  planBilledAnnually: "Billed annually · save 10%",
+  planPerMonth: "/mo",
+  planPerYear: "/yr",
 } as const;
 
 export type TranslationKey = keyof typeof en;

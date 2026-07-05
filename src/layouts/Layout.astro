@@ -43,7 +43,7 @@ const localeBase = `/${activeLang}`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
     <meta name="yandex-verification" content="6b8a1f9f108bb1c4" />
-    <title>Octopos | Run every shift in sync</title>
+    <title>Octopos | The restaurant operating system — 5 apps, one platform</title>
     <link rel="canonical" href={canonicalHref} />
     {supportedLangs.map((langCode) => (
       <link
@@ -66,7 +66,7 @@ const localeBase = `/${activeLang}`;
       "name": "Octopos",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, iOS, Android",
-      "description": "All-in-one restaurant POS system with dashboard management, point of sale, and kitchen display. Manage orders, inventory, staff, and finances from one connected platform.",
+      "description": "The restaurant operating system: five connected apps — Guest (QR ordering), POS, Kitchen Display, Order Display (ODS), and Dash (back office) — run your entire order lifecycle in sync.",
       "offers": {
         "@type": "Offer",
         "price": "30.00",
@@ -84,8 +84,11 @@ const localeBase = `/${activeLang}`;
         "url": "https://octopos.uz"
       },
       "featureList": [
+        "Guest QR Ordering",
         "Point of Sale (POS)",
-        "Kitchen Display System",
+        "Kitchen Display System (KDS)",
+        "Order Display System (ODS)",
+        "Back-office Dashboard (Dash)",
         "Inventory Management",
         "Financial Reports",
         "Employee Management",
@@ -168,7 +171,7 @@ const localeBase = `/${activeLang}`;
     <script type="application/json" id="translations-data" data-fallback={DEFAULT_LANGUAGE} set:html={translationsJSON}></script>
     <slot />
 
-    <div class="hidden md:block max-w-6xl mx-auto section-shell px-4 sm:px-9 py-12 sm:py-14">
+    <div class="max-w-6xl mx-auto section-shell px-4 sm:px-9 py-12 sm:py-14">
       <footer class="mt-8 pt-2 text-brand-text dark:text-brand-text-dark" aria-label="Site footer">
         <div>
         <div class="flex flex-col lg:flex-row justify-between items-start gap-6 mb-6">

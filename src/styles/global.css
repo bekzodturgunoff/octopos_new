@@ -11,26 +11,6 @@
   font-weight: 1 1000;
 }
 
-@font-face {
-  font-family: "Circular Std";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  /* Commercial 'Circular Std' not included in repo. To enable, place
-     licensed `CircularStd-Medium.woff2` in `public/fonts/` and restore
-     the `src` URL below. For now we rely on Inter as the primary font. */
-}
-
-@font-face {
-  font-family: "Circular Std";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  /* Commercial 'Circular Std' not included in repo. To enable, place
-     licensed `CircularStd-Bold.woff2` in `public/fonts/` and restore
-     the `src` URL below. For now we rely on Inter as the primary font. */
-}
-
 html {
   font-family: "Inter", system-ui, sans-serif;
 }
@@ -38,54 +18,61 @@ html {
 :root {
   color-scheme: light;
 
-  --surface-brand-light: #ffffff;
+  /* Light-mode palette re-based onto kdsx-dash-v2 canonical OKLCH tokens
+     (@yeahuz/kdsx-tailwind). Dark mode below already matches dash. */
+  --surface-brand-light: oklch(98.09% 0.013 115.83);
   --surface-brand-dark: oklch(19.09% 0.009 137.85);
 
-  --text-brand-strong: #1a1a1a;
+  --text-brand-strong: oklch(22.26% 0.027 133.88);
   --text-brand-inverse: oklch(91.24% 0.03 125.98);
 
-  --cta-primary: #9fe870;
+  --cta-primary: oklch(85.7% 0.17 134.56);
   --cta-primary-dark: oklch(85.7% 0.17 134.56);
-  --cta-text-strong: #1a4d1a;
+  --cta-text-strong: oklch(28.69% 0.08386907740604355 135.05042975542813);
   --cta-text-inverse: #f1fff0;
 
-  --surface-neutral-light: #f5f5f5;
+  --surface-neutral-light: oklch(96.49% 0.015 119.1);
   --surface-neutral-dark: oklch(23.89% 0.009 137.83);
 
+  /* Dash surface scale: surface / surface-200..600 */
   --color-surface: var(--surface-brand-light);
-  --color-surface-soft: #f8fdf8;
-  --color-surface-muted: #f1fff0;
-  --color-surface-bold: #ecf6ec;
-  --color-surface-strong: #e0ece0;
-  --color-surface-deep: #d4e3d4;
+  --color-surface-100: oklch(98.09% 0.013 115.83);
+  --color-surface-200: oklch(96.49% 0.015 119.1);
+  --color-surface-300: oklch(94.79% 0.013 115.84);
+  --color-surface-400: oklch(92.97% 0.013 115.84);
+  --color-surface-500: oklch(91.35% 0.015 119.12);
+  --color-surface-600: oklch(88.71% 0.014 115.86);
+  --color-surface-soft: var(--color-surface-200);
+  --color-surface-muted: var(--color-surface-300);
+  --color-surface-bold: var(--color-surface-400);
+  --color-surface-strong: var(--color-surface-500);
+  --color-surface-deep: var(--color-surface-600);
 
   --color-bright-green: var(--cta-primary);
-  --color-bright-green-active: color-mix(
-    in srgb,
-    var(--color-bright-green) 80%,
-    var(--color-dark-green) 20%
-  );
-  --color-dark-green: #1a4d1a;
+  --color-bright-green-active: oklch(79.99% 0.17 134.55);
+  --color-dark-green: oklch(28.69% 0.08386907740604355 135.05042975542813);
   --color-text-primary: var(--text-brand-strong);
-  --color-text-secondary: color-mix(
-    in srgb,
-    var(--color-text-primary) 65%,
-    white 35%
+  --color-text-secondary: oklch(39.23% 0.036 133.1);
+  --color-text-bright: var(--color-dark-green);
+  --color-border-strong: oklch(56.54% 0.038 131.64);
+  --color-border-soft: oklch(95.7% 0.005 117.93);
+  /* Dash semantic border aliases */
+  --color-border: var(--color-border-strong);
+  --color-border-secondary: var(--color-border-soft);
+  --color-border-bright: var(--color-dark-green);
+  --color-neutral: oklch(28.69% 0.08386907740604355 135.05042975542813 / 7.5%);
+  --color-neutral-active: oklch(
+    28.69% 0.08386907740604355 135.05042975542813 / 12%
   );
-  --color-border-strong: #b4b9b4;
-  --color-border-soft: #dcdcdc;
-  --color-neutral-layer: color-mix(
-    in srgb,
-    var(--color-dark-green) 8%,
-    transparent
-  );
-  --color-neutral-layer-strong: color-mix(
-    in srgb,
-    var(--color-dark-green) 14%,
-    transparent
-  );
-  --color-error-bright: #f87171;
-  --color-error-dark: #991b1b;
+  --color-neutral-layer: var(--color-neutral);
+  --color-neutral-layer-strong: var(--color-neutral-active);
+  --color-error-bright: oklch(50.6% 0.193 27.7);
+  --color-error-dark: oklch(23.6% 0.096 27.19);
+  --color-error-low: oklch(91.83% 0.0417 25.22);
+  /* Dash "on-*" aliases */
+  --color-on-surface: var(--color-text-primary);
+  --color-on-surface-secondary: var(--color-text-secondary);
+  --color-on-dark-green-surface: var(--color-bright-green);
 
   --color-white: #ffffff;
   --color-black-soft-1: oklch(19.09% 0.009 137.85);
@@ -469,37 +456,36 @@ body {
       color-mix(in oklch, var(--color-bright-green) 32%, transparent);
   }
 
+  /* Buttons mirror the master product (@yeahuz/kdsx-react Button):
+     flat brand-fill (.btn-solid) / neutral-fill (.btn-ghost), transition-colors
+     ~300ms, active:scale-95 — no glow shadows, no hover-lift. */
   .btn-solid,
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
     border-radius: 999px;
     font-weight: 600;
-    letter-spacing: -0.01em;
     transition:
-      transform 0.18s ease,
-      box-shadow 0.18s ease,
-      background 0.18s ease,
-      border-color 0.18s ease,
-      color 0.18s ease;
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
   }
 
+  .btn-solid:active,
+  .btn-ghost:active {
+    transform: scale(0.95);
+  }
+
+  /* color=brand, variant=fill */
   .btn-solid {
     background: var(--color-bright-green);
     color: var(--color-dark-green);
-    border: 1px solid
-      color-mix(in oklch, var(--color-dark-green) 18%, transparent);
-    box-shadow:
-      0 18px 44px -24px
-        color-mix(in oklch, var(--color-dark-green) 35%, transparent),
-      inset 0 0 0 1px color-mix(in oklch, var(--color-white) 35%, transparent);
   }
 
   .btn-solid:hover {
-    transform: translateY(-1px) scale(1.01);
-    box-shadow: 0 22px 56px -28px
-      color-mix(in oklch, var(--color-dark-green) 40%, transparent);
+    background: var(--color-bright-green-active);
   }
 
   .btn-solid:focus-visible {
@@ -510,51 +496,24 @@ body {
 
   .btn-solid:disabled,
   .btn-ghost:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
+    opacity: 0.5;
+    pointer-events: none;
   }
 
-  .dark .btn-solid {
-    background: var(--color-bright-green);
-    color: var(--color-dark-green);
-    border-color: transparent;
-    box-shadow:
-      0 0 0 1px var(--color-border-soft),
-      0 22px 56px -28px
-        color-mix(in oklch, var(--color-bright-green) 36%, transparent);
-  }
-
-  .dark .btn-solid:hover {
-    background: var(--color-bright-green-active);
-  }
-
+  /* color=neutral, variant=fill */
   .btn-ghost {
-    border: 1px solid rgba(var(--color-grey-border-2-rgb) / 0.7);
-    background: rgba(var(--color-white-rgb) / 0.86);
-    color: var(--color-text-primary);
-    box-shadow: none;
+    background: var(--color-neutral);
+    color: var(--color-text-bright);
   }
 
   .btn-ghost:hover {
-    transform: translateY(-1px);
-    background: rgba(var(--color-white-rgb) / 1);
+    background: var(--color-neutral-active);
   }
 
   .btn-ghost:focus-visible {
     outline: 2px solid
       color-mix(in oklch, var(--color-bright-green) 35%, transparent);
     outline-offset: 2px;
-  }
-
-  .dark .btn-ghost {
-    background: var(--color-neutral);
-    border-color: var(--color-border-soft);
-    color: var(--color-text-primary);
-    box-shadow: none;
-  }
-
-  .dark .btn-ghost:hover {
-    background: var(--color-neutral-active);
   }
 
   .pro-card {
@@ -624,28 +583,27 @@ body {
     border-color: rgba(var(--color-white-rgb) / 0.06);
   }
 
+  /* Pricing CTA = master brand-fill button (flat, same in light/dark). */
   .pro-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    background-color: var(--cta-primary, #9fe870);
-    color: var(--cta-text-strong, #1a4d1a);
-    border: 1px solid rgba(var(--color-dark-green-rgb) / 0.08);
-    box-shadow: 0 18px 44px -24px rgba(var(--color-dark-green-rgb) / 0.35);
+    background-color: var(--color-bright-green);
+    color: var(--color-dark-green);
     padding: 0.6rem 1.9rem; /* keep similar footprint to existing utility classes */
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   .pro-cta:hover {
-    transform: translateY(-1px) scale(1.01);
+    background-color: var(--color-bright-green-active);
   }
 
-  .dark .pro-cta {
-    background: color-mix(in oklch, var(--cta-primary, #9fe870) 28%, var(--color-surface) 72%);
-    color: var(--cta-text-inverse, #f1fff0);
-    box-shadow: 0 22px 56px -28px color-mix(in oklch, var(--color-bright-green) 32%, transparent);
-    border-color: rgba(var(--color-white-rgb) / 0.06);
+  .pro-cta:active {
+    transform: scale(0.95);
   }
 
   .section-shell {
@@ -866,8 +824,146 @@ body {
 cap-widget {
   --cap-background: var(--color-surface-muted);
   --cap-color: var(--color-text-primary);
-  
-  transition: 
+
+  transition:
     background-color var(--motion-speed-fast) ease,
     color var(--motion-speed-fast) ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Product showcase — the 5-app "order journey" (ProductJourney)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Outer glassy container that holds each stage's visual (screenshot or mockup) */
+.stage-visual {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(0.75rem, 2.2vw, 1.5rem);
+  background: rgba(var(--color-white-rgb) / 0.5);
+  border: 1px solid rgba(var(--color-white-rgb) / 0.5);
+  box-shadow: 0 40px 120px -60px rgba(var(--color-green-dark-rgb) / 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+.stage-visual::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -40% -20%;
+  height: 60%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--color-brand-cta) 42%, transparent) 0%,
+    transparent 70%
+  );
+  opacity: 0.22;
+  filter: blur(32px);
+  pointer-events: none;
+  z-index: 0;
+}
+.stage-visual > * {
+  position: relative;
+  z-index: 1;
+}
+.stage-visual img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+}
+.dark .stage-visual {
+  background: color-mix(in oklch, var(--color-surface) 70%, transparent);
+  border-color: var(--color-border-soft);
+  box-shadow: 0 48px 140px -64px rgba(0, 0, 0, 0.75);
+}
+
+/* Phone bezel (Guest mockup) */
+.phone-frame {
+  width: 260px;
+  max-width: 80%;
+  margin-inline: auto;
+  border-radius: 2.4rem;
+  padding: 0.5rem;
+  background: linear-gradient(160deg, #313131, #0c0c0c);
+  box-shadow:
+    0 30px 70px -34px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.phone-frame__screen {
+  position: relative;
+  border-radius: 1.95rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  aspect-ratio: 9 / 19;
+}
+.phone-frame__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38%;
+  height: 1.1rem;
+  background: #0c0c0c;
+  border-radius: 0 0 0.85rem 0.85rem;
+  z-index: 5;
+}
+
+/* Monitor / big-screen bezel (ODS mockup) */
+.screen-frame {
+  border-radius: 1rem;
+  padding: 0.55rem;
+  background: linear-gradient(160deg, #313131, #0c0c0c);
+  box-shadow:
+    0 30px 70px -34px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.screen-frame__screen {
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  aspect-ratio: 16 / 10;
+}
+
+/* Numbered flow-rail node connecting the stages into one journey */
+.journey-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--color-bright-green);
+  color: var(--color-dark-green);
+  box-shadow: 0 0 0 6px color-mix(in oklch, var(--color-brand-cta) 18%, transparent);
+}
+
+/* ODS ready-order pulse (mirrors the real ODS app's readyGlow) */
+@keyframes readyGlow {
+  0% { box-shadow: 0 0 0 0 rgba(159, 232, 112, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(159, 232, 112, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(159, 232, 112, 0); }
+}
+.animate-ready-glow {
+  animation: readyGlow 1.6s ease-out infinite;
+}
+
+/* Scroll-reveal (JS toggles .is-visible; reduced-motion falls back to visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

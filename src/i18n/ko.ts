@@ -375,4 +375,15 @@ export const ko = {
   // Step labels
   stepLabel: "단계",
   stepOf: "/",
+
+  // Pricing — billing toggle & plan-card labels
+  pricingBillingMonthly: "월간",
+  pricingBillingYearly: "연간",
+  planStartFree: "무료로 시작",
+  planGetStarted: "시작하기",
+  planMostPopular: "가장 인기",
+  planNoCard: "신용카드 불필요",
+  planBilledAnnually: "연간 결제 · 10% 할인",
+  planPerMonth: "/월",
+  planPerYear: "/년",
 } as const;

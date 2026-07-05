@@ -32,11 +32,15 @@ export function getTranslations(lang?: string) {
 }
 
 // Factory that returns a translator function: t(key)
+// Falls back to English for any key missing in the target language, so
+// English-first content stays readable on ru/ko/uz routes until translated.
 export function createT(lang?: string) {
-  return (key: keyof typeof en) =>
-    translations[
-      lang && lang in translations ? (lang as LanguageCode) : DEFAULT_LANGUAGE
-    ][key];
+  const code =
+    lang && lang in translations ? (lang as LanguageCode) : DEFAULT_LANGUAGE;
+  return (key: keyof typeof en) => {
+    const value = (translations[code] as Record<string, string>)[key as string];
+    return (value ?? en[key]) as (typeof en)[keyof typeof en];
+  };
 }
 
 // Back-compat: if someone still imports t(lang,key)

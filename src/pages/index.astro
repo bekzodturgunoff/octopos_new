@@ -1,37 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import MobileHighlights from '../components/MobileHighlights.astro';
-import BusinessSection from '../components/BusinessSection.astro';
-import FeaturesSection from '../components/FeaturesSection.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Testimonials from '../components/Testimonials.astro';
-import PricingTable from '../components/PricingTable.astro';
-import FAQ from '../components/FAQ.astro';
-import { createT } from '../i18n';
+import HomeSections from '../components/HomeSections.astro';
 
 export const prerender = true;
 
 const lang = 'en';
-const t = createT(lang);
 ---
 
 <Layout lang={lang}>
   <Header />
   <main id="main-content" class="space-y-0">
-    <Hero />
-    <MobileHighlights />
-    <div class="hidden md:block">
-      <BusinessSection />
-      <FeaturesSection />
-      <HowItWorks />
-      <Testimonials />
-      <PricingTable>
-        <Fragment slot="faq">
-          <FAQ />
-        </Fragment>
-      </PricingTable>
-    </div>
+    <HomeSections />
   </main>
 </Layout>

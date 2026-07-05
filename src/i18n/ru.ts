@@ -386,4 +386,15 @@ export const ru = {
   // Step labels
   stepLabel: "Шаг",
   stepOf: "из",
+
+  // Pricing — billing toggle & plan-card labels
+  pricingBillingMonthly: "Ежемесячно",
+  pricingBillingYearly: "Ежегодно",
+  planStartFree: "Начать бесплатно",
+  planGetStarted: "Начать",
+  planMostPopular: "Популярный",
+  planNoCard: "Кредитная карта не требуется",
+  planBilledAnnually: "Оплата за год · −10%",
+  planPerMonth: "/мес",
+  planPerYear: "/год",
 } as const;
