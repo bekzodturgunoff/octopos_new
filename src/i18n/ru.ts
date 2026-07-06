@@ -2,7 +2,7 @@ export const ru = {
 
   navFeatures: "Приложения",
   navPricing: "Тарифы",
-  navFaq: "FAQ",
+  navFaq: "ВОПРОСЫ",
   navThemeToggle: "Переключить тему",
 
   heroBadge: "Операционная система для ресторана",
@@ -191,17 +191,28 @@ export const ru = {
 
 
 
-  footerBrandDescription: "Octopos: единая система POS, управления и кухни.",
+  footerBrandDescription: "Единая операционная система ресторана — пять связанных приложений, одна платформа.",
+  footerProductTitle: "Продукт",
+  footerProductGuest: "Онлайн-заказ",
+  footerProductPos: "Кассовая система",
+  footerProductKds: "Дисплей кухни",
+  footerProductOds: "Дисплей заказов",
+  footerProductDash: "Панель управления",
+  footerCompanyTitle: "Компания",
+  footerCompanyAbout: "О нас",
+  footerCompanyPricing: "Цены",
+  footerCompanyFaq: "Вопросы и ответы",
+  footerCompanyBlog: "Документация",
   footerContactTitle: "Контакты",
   footerContactPhone1: "+998 94 150 03 30",
   footerContactPhone2: "+998 50 188 66 69",
   footerContactEmail: "support@octopos.uz",
-  footerFollowTitle: "Соцсети",
-  footerQuickLinksTitle: "Информация",
-  footerQuickLinkTerms: "Условия",
-  footerQuickLinkPrivacy: "Конфиденциальность",
+  footerFollowTitle: "Мы в соцсетях",
+  footerQuickLinksTitle: "Правовая информация",
+  footerQuickLinkTerms: "Условия использования",
+  footerQuickLinkPrivacy: "Политика конфиденциальности",
   footerRightsReserved: "Все права защищены",
-  footerAccessibility: "Доступно на всех устройствах",
+  footerAccessibility: "Для любых устройств",
 
   wizardTitle: "Создайте аккаунт Octopos",
   wizardSubtitle:
@@ -222,7 +233,7 @@ export const ru = {
     "Упс! У нас возникла ошибка. Для быстрого решения напишите на support@octopos.uz",
 
 
-  faqBadge: "FAQ",
+  faqBadge: "ВОПРОСЫ",
   faqHeading: "Частые вопросы",
   faqBody: "Всё, что нужно знать, чтобы начать.",
   faqQ1: "Как быстро мы сможем запуститься?",

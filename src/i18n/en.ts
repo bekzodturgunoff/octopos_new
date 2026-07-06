@@ -28,7 +28,6 @@ export const en = {
   businessBody:
     "Disconnected tools drop orders and double your data entry. Every Octopos app shares one backbone, so the whole restaurant stays in sync automatically.",
 
-  // WhyPlatform Cards — benefits only a unified suite can claim
   businessCard1Title: "Real-time sync",
   businessCard1Heading: "One live source of truth",
   businessCard1Body:
@@ -197,17 +196,28 @@ export const en = {
 
 
   footerBrandDescription:
-    "Octopos: The all-in-one POS, management, and kitchen system.",
+    "The all-in-one restaurant operating system — five connected apps, one platform.",
+  footerProductTitle: "Product",
+  footerProductGuest: "Guest Ordering",
+  footerProductPos: "Point of Sale",
+  footerProductKds: "Kitchen Display",
+  footerProductOds: "Order Display",
+  footerProductDash: "Dashboard",
+  footerCompanyTitle: "Company",
+  footerCompanyAbout: "About Us",
+  footerCompanyPricing: "Pricing",
+  footerCompanyFaq: "FAQ",
+  footerCompanyBlog: "Docs",
   footerContactTitle: "Contact Us",
   footerContactPhone1: "+998 94 150 03 30",
   footerContactPhone2: "+998 50 188 66 69",
   footerContactEmail: "support@octopos.uz",
-  footerFollowTitle: "Social",
-  footerQuickLinksTitle: "Info",
-  footerQuickLinkTerms: "Terms",
-  footerQuickLinkPrivacy: "Privacy",
+  footerFollowTitle: "Follow Us",
+  footerQuickLinksTitle: "Legal",
+  footerQuickLinkTerms: "Terms of Service",
+  footerQuickLinkPrivacy: "Privacy Policy",
   footerRightsReserved: "All rights reserved",
-  footerAccessibility: "Accessible on all devices",
+  footerAccessibility: "Built for every screen",
 
   wizardTitle: "Create your Octopos account",
   wizardSubtitle:
@@ -366,7 +376,6 @@ export const en = {
   // Step labels
   stepLabel: "Step",
 
-  // Pricing — billing toggle & plan-card labels (mirrors dash-v2 billing terms)
   pricingBillingMonthly: "Monthly",
   pricingBillingYearly: "Yearly",
   planStartFree: "Start free",

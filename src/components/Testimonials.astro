@@ -91,11 +91,7 @@ const t = createT(currentLang);
 
     const setIndex = (newIndex) => {
       index = (newIndex + slides.length) % slides.length;
-      
-      // Slide horizontally by translating the track
       track.style.transform = `translateX(-${index * 100}%)`;
-      
-      // Update dots
       dots.forEach((dot, dotIndex) => {
         if (dotIndex === index) {
           dot.classList.remove('bg-brand-cta/20');

@@ -11,8 +11,6 @@ const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof 
 const t = createT(currentLang);
 const tk = (k: string) => t(k as Parameters<typeof t>[0]);
 
-// Order-lifecycle stages. POS/Kitchen/Dash use real screenshots; Guest/ODS use
-// swappable CSS mockups (drop a real screenshot into the `img` slot later).
 const stages = [
   { n: '01', key: 'Guest', mock: 'guest' as const },
   { n: '02', key: 'Pos', img: '/app_images/TABLE_MOCKUP_POS_MENU_VIEW.png', w: 2710, h: 1920 },

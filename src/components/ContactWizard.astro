@@ -129,7 +129,6 @@ const t = createT(currentLang);
 
   if (!modal || !form || !submitBtn) return;
 
-  // Image preview handling (client-side only)
   const imageInput = document.getElementById('contact-image');
   const imagePreview = document.getElementById('contact-image-preview');
   const imageThumb = document.getElementById('contact-image-thumb');
@@ -159,7 +158,7 @@ const t = createT(currentLang);
         clearImagePreview();
         return;
       }
-      const maxBytes = 5 * 1024 * 1024; // 5MB
+      const maxBytes = 5 * 1024 * 1024;
       if (f.size > maxBytes) {
         if (imageError) { imageError.textContent = strings.common.imageTooLarge || 'Image exceeds 5MB'; imageError.classList.remove('hidden'); }
         clearImagePreview();
@@ -198,7 +197,6 @@ const t = createT(currentLang);
     titleEl.textContent = spec.title;
     subtitleEl.textContent = spec.subtitle;
     messageLabel.textContent = spec.messageLabel;
-    // set placeholders from translations
     const nameInput = form.querySelector('#contact-name');
     const emailInput = form.querySelector('#contact-email');
     const msgInput = form.querySelector('#contact-message');
@@ -228,7 +226,6 @@ const t = createT(currentLang);
     submitBtn.textContent = submitBtn.getAttribute('data-submit-text') || submitBtn.textContent;
     if (keydownHandler) { document.removeEventListener('keydown', keydownHandler); keydownHandler = null; }
     if (lastActive && lastActive.focus) { try { lastActive.focus(); } catch (_) {} }
-    // reset image preview and form fields
     try { clearImagePreview(); } catch (_) {}
     try { form.reset(); } catch (_) {}
   }
@@ -270,7 +267,6 @@ const t = createT(currentLang);
     }, 800);
   });
 
-  // Success close handler
   successClose?.addEventListener('click', () => { close(); });
 
 })();

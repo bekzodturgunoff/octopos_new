@@ -16,8 +16,6 @@ export default {
         "neutral-bg": "oklch(96.49% 0.015 119.1)",
         "neutral-bg-dark": "oklch(23.89% 0.009 137.83)",
 
-        // Dash (@yeahuz/kdsx-tailwind) token vocabulary. These reference the
-        // CSS vars in global.css so they auto-flip between light/.dark.
         surface: "var(--color-surface)",
         "surface-100": "var(--color-surface-100)",
         "surface-200": "var(--color-surface-200)",

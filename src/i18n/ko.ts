@@ -2,7 +2,7 @@ export const ko = {
 
   navFeatures: "앱",
   navPricing: "요금제",
-  navFaq: "FAQ",
+  navFaq: "질문",
   navThemeToggle: "테마 전환",
 
   heroBadge: "레스토랑 운영 체제",
@@ -183,17 +183,28 @@ export const ko = {
 
 
 
-  footerBrandDescription: "Octopos: POS·관리·키친 올인원 시스템.",
+  footerBrandDescription: "올인원 레스토랑 운영 시스템 — 5개 연결된 앱, 하나의 플랫폼.",
+  footerProductTitle: "제품",
+  footerProductGuest: "고객 주문",
+  footerProductPos: "POS 시스템",
+  footerProductKds: "키친 디스플레이",
+  footerProductOds: "주문 디스플레이",
+  footerProductDash: "대시보드",
+  footerCompanyTitle: "회사",
+  footerCompanyAbout: "소개",
+  footerCompanyPricing: "가격",
+  footerCompanyFaq: "자주 묻는 질문",
+  footerCompanyBlog: "문서",
   footerContactTitle: "문의",
   footerContactPhone1: "+998 94 150 03 30",
   footerContactPhone2: "+998 50 188 66 69",
   footerContactEmail: "support@octopos.uz",
-  footerFollowTitle: "소셜",
-  footerQuickLinksTitle: "정보",
-  footerQuickLinkTerms: "약관",
-  footerQuickLinkPrivacy: "개인정보",
+  footerFollowTitle: "팔로우하세요",
+  footerQuickLinksTitle: "법률",
+  footerQuickLinkTerms: "이용약관",
+  footerQuickLinkPrivacy: "개인정보처리방침",
   footerRightsReserved: "모든 권리 보유",
-  footerAccessibility: "모든 기기에서 접근 가능",
+  footerAccessibility: "모든 기기에 최적화",
 
   wizardTitle: "Octopos 계정 만들기",
   wizardSubtitle: "레스토랑 정보를 알려주시면 개인화된 데모를 준비해드립니다.",
@@ -212,7 +223,7 @@ export const ko = {
     "문제가 발생했습니다. 빠른 처리 원하시면 support@octopos.uz 로 메일 주세요",
 
 
-  faqBadge: "FAQ",
+  faqBadge: "자주 묻는 질문",
   faqHeading: "공통 질문",
   faqBody: "시작에 필요한 모든 정보를 담았습니다.",
   faqQ1: "얼마나 빨리 오픈할 수 있나요?",

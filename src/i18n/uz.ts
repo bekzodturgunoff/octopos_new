@@ -2,7 +2,7 @@ export const uz = {
 
   navFeatures: "Ilovalar",
   navPricing: "Narxlar",
-  navFaq: "FAQ",
+  navFaq: "SAVOLLAR",
   navThemeToggle: "Mavzuni almashtirish",
 
   heroBadge: "Restoran uchun operatsion tizim",
@@ -189,17 +189,28 @@ export const uz = {
 
 
 
-  footerBrandDescription: "Octopos: POS, boshqaruv va oshxona uchun yagona tizim.",
+  footerBrandDescription: "Barcha bir joyda — beshta ilova, bitta platforma.",
+  footerProductTitle: "Mahsulot",
+  footerProductGuest: "Mehmon buyurtma",
+  footerProductPos: "POS tizimi",
+  footerProductKds: "Oshxona displey",
+  footerProductOds: "Buyurtma displey",
+  footerProductDash: "Boshqaruv paneli",
+  footerCompanyTitle: "Kompaniya",
+  footerCompanyAbout: "Biz haqimizda",
+  footerCompanyPricing: "Narxlar",
+  footerCompanyFaq: "Ko'p beriladigan savollar",
+  footerCompanyBlog: "Hujjatlar",
   footerContactTitle: "Aloqa",
   footerContactPhone1: "+998 94 150 03 30",
   footerContactPhone2: "+998 50 188 66 69",
   footerContactEmail: "support@octopos.uz",
-  footerFollowTitle: "Ijtimoiy tarmoqlar",
-  footerQuickLinksTitle: "Ma'lumot",
-  footerQuickLinkTerms: "Shartlar",
-  footerQuickLinkPrivacy: "Maxfiylik",
+  footerFollowTitle: "Bizni kuzating",
+  footerQuickLinksTitle: "Huquqiy",
+  footerQuickLinkTerms: "Foydalanish shartlari",
+  footerQuickLinkPrivacy: "Maxfiylik siyosati",
   footerRightsReserved: "Barcha huquqlar himoyalangan",
-  footerAccessibility: "Barcha qurilmalarda qulay",
+  footerAccessibility: "Barcha qurilmalarga mos",
 
   wizardTitle: "Octopos akkauntini yarating",
   wizardSubtitle: "Restorangiz haqida ayting — biz shaxsiy demo tayyorlaymiz.",
@@ -219,7 +230,7 @@ export const uz = {
     "Afsus, bizda nosozlik. Tez yechim uchun support@octopos.uz manziliga yozing",
 
 
-  faqBadge: "FAQ",
+  faqBadge: "SAVOLLAR",
   faqHeading: "Ko‘p so‘raladigan savollar",
   faqBody: "Boshlash haqida bilishingiz kerak bo‘lgan hamma narsa.",
   faqQ1: "Qancha vaqtda ishga tushamiz?",

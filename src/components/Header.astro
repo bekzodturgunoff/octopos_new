@@ -248,7 +248,6 @@ const faqPageHref = `${prefix}/faq`;
       };
 
       const syncThemeArtifacts = (effective) => {
-        // Update document chrome so mobile browsers respect the chosen theme
         html.setAttribute('data-theme', effective);
         html.style.colorScheme = effective === 'dark' ? 'dark' : 'light';
 
@@ -262,9 +261,7 @@ const faqPageHref = `${prefix}/faq`;
           colorSchemeMeta.setAttribute('content', effective === 'dark' ? 'dark' : 'light');
         }
 
-        // Update any theme-aware logos: use the provided light/dark sources
         try {
-          // Support both plain <img> and Astro's <picture><source/><img/></picture> output.
           document.querySelectorAll('[data-logo-for-light]').forEach((node) => {
             const isImg = node.tagName && node.tagName.toLowerCase() === 'img';
             const img = isImg ? node : node.querySelector && node.querySelector('img');
@@ -273,7 +270,6 @@ const faqPageHref = `${prefix}/faq`;
             const chosen = effective === 'dark' ? (darkSrc || (img && img.getAttribute('src'))) : (lightSrc || (img && img.getAttribute('src')));
             if (!img || !chosen) return;
 
-            // If the image is wrapped in a <picture>, update its <source> elements' srcset too
             try {
               const picture = img.closest && img.closest('picture');
               if (picture) {
@@ -293,12 +289,10 @@ const faqPageHref = `${prefix}/faq`;
 
       const applyTheme = (mode) => {
         const effective = (mode === 'dark' || mode === 'light') ? mode : 'dark';
-        // Disable transitions during theme switch for instant change
         html.classList.add('theme-transitioning');
         if (effective === 'dark') html.classList.add('dark'); else html.classList.remove('dark');
         syncThemeArtifacts(effective);
         updateThemeUI(effective);
-        // Re-enable transitions after a frame
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             html.classList.remove('theme-transitioning');
@@ -315,7 +309,6 @@ const faqPageHref = `${prefix}/faq`;
           btn.classList.toggle('shadow', active);
         });
 
-        // Update compact cycle button icon and aria-label
         const cycleBtn = document.querySelector('[data-theme-cycle]');
         if (cycleBtn) {
           cycleBtn.setAttribute('aria-label', `Theme: ${mode}`);
@@ -330,7 +323,6 @@ const faqPageHref = `${prefix}/faq`;
       const current = getStoredTheme();
       applyTheme(current);
 
-      // Bind segmented controls
       document.querySelectorAll('[data-theme-group]').forEach((group) => {
         if (group._boundTheme) return;
         group.addEventListener('click', (e) => {
@@ -343,7 +335,6 @@ const faqPageHref = `${prefix}/faq`;
         group._boundTheme = true;
       });
 
-      // Bind cycle button (mobile navbar)
       const cycleBtn = document.querySelector('[data-theme-cycle]');
       if (cycleBtn && !cycleBtn._boundThemeCycle) {
         cycleBtn.addEventListener('click', () => {
@@ -378,11 +369,9 @@ const faqPageHref = `${prefix}/faq`;
       }
     };
 
-    // Initialize and restore language switching without page reload
     bindTheme();
     bindMenu();
     bindLanguage();
-    // Smooth-scroll desktop anchors; mobile keeps normal navigation to pages
     (function bindDesktopScroll(){
       const anchors = document.querySelectorAll('nav[aria-label="Primary"] a[data-scroll]');
       anchors.forEach((a) => {
@@ -400,8 +389,6 @@ const faqPageHref = `${prefix}/faq`;
           e.preventDefault();
           const target = document.getElementById(id);
           if (target) {
-            // Account for sticky header height so the target is not obscured
-            // and to avoid layout shifts when scrolled into view.
             try {
               const header = document.querySelector('header');
               const headerHeight = header ? header.getBoundingClientRect().height : 0;

@@ -18,8 +18,6 @@ html {
 :root {
   color-scheme: light;
 
-  /* Light-mode palette re-based onto kdsx-dash-v2 canonical OKLCH tokens
-     (@yeahuz/kdsx-tailwind). Dark mode below already matches dash. */
   --surface-brand-light: oklch(98.09% 0.013 115.83);
   --surface-brand-dark: oklch(19.09% 0.009 137.85);
 
@@ -106,12 +104,10 @@ html {
   --motion-speed-fast: 45ms;
   --motion-speed-review: 600ms;
   --motion-speed-instant: 0ms;
-  /* Offset used for in-page anchor scrolling to account for sticky header */
   --scroll-offset-desktop: 96px;
   --scroll-offset-mobile: 72px;
 }
 
-/* Theme switching should be instant - no transitions during theme change */
 html.theme-transitioning,
 html.theme-transitioning *,
 html.theme-transitioning *::before,
@@ -120,7 +116,6 @@ html.theme-transitioning *::after {
   animation-duration: 0ms !important;
 }
 
-/* Reduced motion: if user requests, clamp transitions/animations to zero */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -130,7 +125,6 @@ html.theme-transitioning *::after {
   }
 }
 
-/* Limit transitions to key layout surfaces to avoid global repaint cost */
 body,
 html,
 header,
@@ -143,13 +137,12 @@ footer {
     border-color var(--motion-speed-fast) ease;
 }
 
-/* Keep testimonial carousel smoother but scoped */
 .testimonial-track,
 .testimonial-track * {
   transition-duration: var(--motion-speed-review);
   animation-duration: var(--motion-speed-review);
 }
-/* Smooth color transitions site-wide */
+
 body,
 html,
 header,
@@ -163,26 +156,7 @@ footer {
 }
 
 body {
-  background-color: var(--color-brand-bg);
-  /* Fallback for browsers without color-mix support */
-  background-image:
-    radial-gradient(
-      1200px 1200px at -10% -20%,
-      rgba(var(--color-green-accent-rgb) / 0.15) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 900px at 110% 10%,
-      rgba(var(--color-green-accent-rgb) / 0.1) 0%,
-      transparent 55%
-    ),
-    linear-gradient(
-      180deg,
-      var(--color-bg-light-alt) 0%,
-      var(--color-brand-bg) 40%,
-      var(--color-brand-bg) 100%
-    );
-  /* Enhanced version with color-mix for supporting browsers */
+  background-color: var(--color-brand-bg    );
   background-image:
     radial-gradient(
       1200px 1200px at -10% -20%,
@@ -201,12 +175,9 @@ body {
       var(--color-brand-bg) 40%,
       var(--color-brand-bg) 100%
     );
-  /* Use scroll instead of fixed for better mobile performance */
   background-attachment: scroll;
   color: var(--color-text-primary);
 }
-
-/* Remove fixed attachment to reduce jank on desktop as well */
 
 .dark body {
   background-color: var(--color-brand-bg);
@@ -318,14 +289,11 @@ body {
     isolation: isolate;
     overflow: hidden;
     border-radius: 1.5rem;
-    /* Fallback + default border (increased contrast for light theme) */
     border: 1px solid rgba(var(--color-grey-border-1-rgb) / 0.65);
     background: rgba(var(--color-grey-card-rgb) / 0.94);
-    /* External elevation + subtle inner highlight for definition */
     box-shadow:
       0 18px 44px -28px rgba(var(--color-green-dark-rgb) / 0.38),
       inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.35);
-    /* Enhanced version with backdrop-filter for supporting browsers (keep same border for consistency) */
     background: rgba(var(--color-white-rgb) / 0.72);
     backdrop-filter: blur(26px);
     transition:
@@ -334,7 +302,6 @@ body {
     color: var(--color-brand-text);
   }
 
-  /* Feature query for browsers that don't support backdrop-filter */
   @supports not (backdrop-filter: blur(32px)) {
     .surface-card {
       background: rgba(var(--color-grey-card-rgb) / 0.98);
@@ -394,10 +361,7 @@ body {
     background: rgba(var(--color-white-rgb) / 1);
   }
 
-  /* Translucent surface used by header and panels to mimic previous look
-     Provides a subtle backdrop-blur + thin border that works in light/dark. */
   .surface-surface {
-    /* Slightly stronger/translucent surface for header and panels */
     background: rgba(var(--color-white-rgb) / 0.98);
     backdrop-filter: blur(26px);
     -webkit-backdrop-filter: blur(26px);
@@ -413,8 +377,6 @@ body {
     color: var(--color-brand-text-dark);
   }
 
-  /* Navbar-specific surface: premium glassmorphism — subtle layered gradient,
-     higher saturation, refined blur and a softer, multi-layer shadow. */
   .surface-navbar {
     background: linear-gradient(
       180deg,
@@ -462,9 +424,6 @@ body {
       color-mix(in oklch, var(--color-bright-green) 32%, transparent);
   }
 
-  /* Buttons mirror the master product (@yeahuz/kdsx-react Button):
-     flat brand-fill (.btn-solid) / neutral-fill (.btn-ghost), transition-colors
-     ~300ms, active:scale-95 — no glow shadows, no hover-lift. */
   .btn-solid,
   .btn-ghost {
     display: inline-flex;
@@ -568,8 +527,6 @@ body {
     /* backdrop-filter: blur(18px); */
   }
 
-  /* Pro ribbon & CTA: explicit, high-contrast defaults for light theme with muted dark-mode variants.
-     These styles prefer the raw CTA tokens (hex fallbacks) to avoid over-muting on light backgrounds. */
   .pro-ribbon {
     display: inline-flex;
     align-items: center;
@@ -589,7 +546,6 @@ body {
     border-color: rgba(var(--color-white-rgb) / 0.06);
   }
 
-  /* Pricing CTA = master brand-fill button (flat, same in light/dark). */
   .pro-cta {
     display: inline-flex;
     align-items: center;
@@ -616,18 +572,15 @@ body {
     position: relative;
     overflow: hidden;
     border-radius: 32px;
-    /* Solid fallback for browsers without backdrop-filter */
     border: 1px solid rgba(var(--color-grey-border-4-rgb) / 0.5);
     background: rgba(var(--color-grey-card-rgb) / 0.95);
     box-shadow: 0 40px 140px -85px rgba(var(--color-green-dark-rgb) / 0.42);
-    /* Enhanced version with backdrop-filter for supporting browsers */
     border: 1px solid rgba(var(--color-white-rgb) / 0.22);
     background: rgba(var(--color-white-rgb) / 0.76);
     backdrop-filter: blur(28px);
     color: var(--color-brand-text);
   }
 
-  /* Better fallback for browsers without backdrop-filter */
   @supports not (backdrop-filter: blur(30px)) {
     .section-shell {
       background: rgba(var(--color-grey-card-rgb) / 0.98);
@@ -815,9 +768,6 @@ body {
       inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.55);
   }
 
-  /* NOTE: page-section/page-shell utilities were removed to restore original
-     per-component spacing per request. Adjust spacing per-component instead. */
-
   /* Improved contrast for browsers without advanced features */
   @supports not (backdrop-filter: blur(10px)) {
     .badge-pill {
@@ -836,11 +786,8 @@ cap-widget {
     color var(--motion-speed-fast) ease;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   Product showcase — the 5-app "order journey" (ProductJourney)
-   ═══════════════════════════════════════════════════════════════ */
+/* Product showcase — the 5-app "order journey" (ProductJourney) */
 
-/* Outer glassy container that holds each stage's visual (screenshot or mockup) */
 .stage-visual {
   position: relative;
   border-radius: 24px;
@@ -954,7 +901,6 @@ cap-widget {
   animation: readyGlow 1.6s ease-out infinite;
 }
 
-/* Scroll-reveal (JS toggles .is-visible; reduced-motion falls back to visible) */
 .reveal {
   opacity: 0;
   transform: translateY(26px);

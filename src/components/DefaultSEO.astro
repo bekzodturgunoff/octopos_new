@@ -8,9 +8,6 @@ const {
 
 const defaultTitle = 'Octopos | Run every shift in sync';
 const pageTitle = title ? `${title} | Octopos` : defaultTitle;
-// Resolve the image prop: accept either a string URL or an imported asset object
-// (Astro bundled asset with a `src` property). Prefer an absolute URL when
-// `Astro.site` is configured so crawlers (Telegram, Twitter) can fetch it.
 let ogImageRaw = '/og.png';
 if (image) {
   ogImageRaw = typeof image === 'string' ? image : (image && image.src) ? image.src : '/og.png';

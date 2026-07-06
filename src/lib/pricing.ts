@@ -1,13 +1,3 @@
-// Pricing plans pulled from the kdsx-dash-v2 backend (GET {API}/plans.get).
-// The endpoint is public (no auth). CORS only allows the octopos.uz origin, so
-// live fetch works in production; FALLBACK_PLANS below (a snapshot of the live
-// response) is used for local dev, offline, or if the API is unreachable.
-//
-// This module is imported both server-side (SSR the fallback for SEO / no
-// flash) and client-side (live upgrade + billing-cycle toggle). Keep it pure —
-// no DOM, no Astro APIs. Currency conversion lives in PricingTable.astro's
-// script since it needs browser Intl/navigator.
-
 export const API_URL: string =
   (import.meta as any).env?.PUBLIC_API_URL || "https://api.octopos.uz";
 
@@ -35,7 +25,6 @@ export interface Plan {
   features: Feature[];
 }
 
-// The plan highlighted as "most popular" (dash's core plan for growing chains).
 export const POPULAR_PLAN = "Growth";
 
 export const FALLBACK_PLANS: Plan[] = [
@@ -145,7 +134,6 @@ export const FALLBACK_PLANS: Plan[] = [
   },
 ];
 
-// Escape API-sourced text before dropping it into innerHTML (trust boundary).
 function esc(s: unknown): string {
   return String(s ?? "").replace(/[&<>"]/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string,
@@ -154,9 +142,6 @@ function esc(s: unknown): string {
 
 const CHECK = `<svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-cta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-// Translatable labels for the plan-card chrome (plan names & features stay in
-// the API language, matching dash-v2). Passed in by the caller; defaults to
-// English so the module works without wiring.
 export interface PlanLabels {
   startFree: string;
   getStarted: string;
@@ -185,17 +170,12 @@ function priceHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   }
   const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
   const note = cycle === "yearly" ? `<div class="mt-2 text-sm text-brand-text/60 dark:text-brand-text-dark/60">${esc(L.billedAnnually)}</div>` : "";
-  // Sized to fit long localized amounts (e.g. UZS 1,810,000) without clipping
-  // against the card's overflow:hidden.
   return `<div class="mt-4 flex items-baseline gap-1 whitespace-nowrap">
       <span class="price-amount text-2xl sm:text-3xl font-bold leading-none tracking-tight tabular-nums text-brand-cta-text dark:text-brand-text-dark" data-usd="${amount}" data-display="${esc(price!.value.display)}">${esc(price!.value.display)}</span>
       <span class="text-sm font-normal text-brand-text/60 dark:text-brand-text-dark/60">${esc(suffix)}</span>
     </div>${note}`;
 }
 
-// Show the description only when it carries a real limit/quantity (e.g. "Up to 3
-// locations", "Unlimited orders"). Toggle features render as just the name, so
-// cards stay scannable instead of wrapping verbose prose over three lines each.
 const QUANTITY = /\d|unlimited|up to|max\b/i;
 
 function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
@@ -227,7 +207,6 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   </div>`;
 }
 
-// Render the plan grid as an HTML string (SSR + client re-render use the same fn).
 export function renderPlansHtml(plans: Plan[], cycle: BillingCycle, labels: PlanLabels = DEFAULT_LABELS): string {
   return [...plans].sort((a, b) => a.position - b.position).map((p) => cardHtml(p, cycle, labels)).join("");
 }

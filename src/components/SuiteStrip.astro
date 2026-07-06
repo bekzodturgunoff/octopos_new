@@ -25,9 +25,9 @@ const apps = [
       <p class="max-w-2xl text-sm sm:text-base leading-relaxed text-brand-text/70 dark:text-brand-text-dark/70" data-i18n="suiteBody">{t('suiteBody')}</p>
     </div>
 
-    <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+    <div id="suite" class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
       {apps.map((app) => (
-        <a href="#suite" class="surface-card group flex flex-col items-start gap-3 p-5 text-left text-brand-text dark:text-brand-text-dark">
+        <a href={`#app-${app.key.toLowerCase()}`} class="surface-card group flex flex-col items-start gap-3 p-5 text-left text-brand-text dark:text-brand-text-dark" id={`app-${app.key.toLowerCase()}`}>
           <svg class="h-6 w-6 text-brand-cta-text dark:text-brand-cta" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" set:html={app.icon} />
           <div>
             <div class="text-sm font-semibold" data-i18n={`suite${app.key}Name`}>{tk(`suite${app.key}Name`)}</div>
