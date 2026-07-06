@@ -1,6 +1,6 @@
 ---
 import { createT, SUPPORTED_LANGS } from '../i18n';
-import { FALLBACK_PLANS, renderPlansHtml } from '../lib/pricing';
+import { FALLBACK_PLANS, renderPlansHtml, type PlanLabels } from '../lib/pricing';
 import ContactWizard from './ContactWizard.astro';
 import { Image } from 'astro:assets';
 import logoDark from '../assets/logo_dark.png';
@@ -10,9 +10,20 @@ const currentLang = SUPPORTED_LANGS.includes(pathSegments[0] || '') ? pathSegmen
 const localeBase = `/${currentLang}`;
 const t = createT(currentLang);
 const currentYear = new Date().getFullYear();
+// Translatable plan-card labels (the client script rebuilds these per language
+// on re-render — see the keys read from #translations-data below).
+const planLabels: PlanLabels = {
+  startFree: t('planStartFree'),
+  getStarted: t('planGetStarted'),
+  mostPopular: t('planMostPopular'),
+  noCard: t('planNoCard'),
+  billedAnnually: t('planBilledAnnually'),
+  perMonth: t('planPerMonth'),
+  perYear: t('planPerYear'),
+};
 // SSR the fallback plans (monthly) so the grid is complete for crawlers and
 // shows instantly; the client script upgrades it from the live API.
-const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly');
+const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
 ---
 <section id="pricing" class="w-full px-2 sm:px-6 py-10 sm:py-16">
   <div class="max-w-7xl mx-auto section-shell px-4 sm:px-8 py-12 sm:py-14">
@@ -28,8 +39,8 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly');
 
     <div class="mt-8 flex items-center justify-center">
       <div class="inline-flex rounded-full border border-brand-cta/25 bg-white/60 p-1 dark:bg-white/5" role="group" aria-label="Billing cycle">
-        <button type="button" data-cycle="monthly" aria-pressed="true" class="cycle-btn rounded-full bg-brand-cta px-5 py-2 text-sm font-semibold text-brand-cta-text transition-colors">Monthly</button>
-        <button type="button" data-cycle="yearly" aria-pressed="false" class="cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70">Yearly <span class="opacity-70">· −10%</span></button>
+        <button type="button" data-cycle="monthly" aria-pressed="true" class="cycle-btn rounded-full bg-brand-cta px-5 py-2 text-sm font-semibold text-brand-cta-text transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
+        <button type="button" data-cycle="yearly" aria-pressed="false" class="cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
       </div>
     </div>
 
@@ -75,7 +86,7 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly');
 
     <!-- FAQ placed before footer - render only when a named `faq` slot is provided -->
     {Astro.slots && Astro.slots.faq ? (
-      <div class="mt-16">
+      <div class="mt-4">
         <slot name="faq" />
       </div>
     ) : null}
@@ -93,6 +104,28 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly');
   if (grid) {
     let plans = FALLBACK_PLANS;
     let cycle = 'monthly';
+
+    // --- plan-card labels for the current (SSR) language, English fallback ---
+    // Use the URL path lang so labels match the server-rendered page language.
+    const SUPPORTED = ['en', 'ru', 'ko', 'uz'];
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    const pageLang = SUPPORTED.includes(seg) ? seg : 'en';
+    let dict = {}, enDict = {};
+    try {
+      const all = JSON.parse(document.getElementById('translations-data')?.textContent || '{}');
+      dict = all[pageLang] || {};
+      enDict = all.en || {};
+    } catch (e) {}
+    const L = (k) => dict[k] ?? enDict[k] ?? '';
+    const labels = {
+      startFree: L('planStartFree'),
+      getStarted: L('planGetStarted'),
+      mostPopular: L('planMostPopular'),
+      noCard: L('planNoCard'),
+      billedAnnually: L('planBilledAnnually'),
+      perMonth: L('planPerMonth'),
+      perYear: L('planPerYear'),
+    };
 
     // --- currency detection (timezone > locale region > language) ---
     const userLocale = (navigator.languages && navigator.languages[0]) || navigator.language || 'en-US';
@@ -145,7 +178,7 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly');
     }
 
     function paint() {
-      grid.innerHTML = renderPlansHtml(plans, cycle);
+      grid.innerHTML = renderPlansHtml(plans, cycle, labels);
       applyCurrency();
     }
 

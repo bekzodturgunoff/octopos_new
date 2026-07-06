@@ -1,17 +1,15 @@
 export const uz = {
-  brandTagline: "Restorani yuritish uchun kerakli hamma narsa — bir joyda",
 
   navFeatures: "Ilovalar",
   navPricing: "Narxlar",
   navFaq: "FAQ",
   navThemeToggle: "Mavzuni almashtirish",
 
-  heroBadge: "Octopos Platformasi",
-  heroHeading: "Bitta tizim — uchta kuchli ilova — to‘liq nazorat",
-  heroBody:
-    "Bosh ofisni Dash bilan, xizmatni POS bilan, oshxonani Kitchen ilova bilan tartibga keltiring. Hammasi avtomatik sinxronlashadi.",
-  heroPrimaryCta: "Bepul oyni boshlang",
-  heroSecondaryCta: "Qanday ishlashini ko‘ring",
+  heroBadge: "Restoran uchun operatsion tizim",
+  heroHeading: "Butun restoraningizni bitta platformada boshqaring",
+  heroBody: "Beshta bogʻlangan ilova — Guest, POS, Kitchen, Order Display va Dash — har bir buyurtmani stol QR-kodini birinchi skanerlashdan yakuniy hisobotgacha xizmat davomida sinxron olib boradi.",
+  heroPrimaryCta: "Bepul oyni boshlash",
+  heroSecondaryCta: "Ilovalar toʻplamini koʻrish",
 
   heroMetricDowntimeTitle: "Kamroq kechikish",
   heroMetricDowntimeCopy:
@@ -23,30 +21,22 @@ export const uz = {
   heroMetricRoiValue: "30 kun",
   heroMetricRoiCopy: "Ko‘p restoranlar xarajatni bir necha haftada qoplaydi",
 
-  logosBadge: "Ishonchli jamoalar",
-  logosHeading: "Zamonaviy xizmatni quvvatlaydi",
-  logosBody:
-    "Kichik kafelardan tortib yuqori oqimli restoranlargacha — operatorlar Octopos bilan ish jarayonini soddalashtiradi va xizmatni barqaror ushlab turadi.",
 
-  businessBadge: "Octopos to‘plami",
-  businessHeading: "Uch ilova — yagona tizim",
-  businessBody:
-    "Alohida-alohida vositalarni almashtirishni bas qiling. Octopos boshqaruv, servis va oshxona jarayonlarini yagona tizimga birlashtiradi.",
+  businessBadge: "Nega yagona platforma",
+  businessHeading: "Bitta tizim kabi ishlaydigan beshta ilova",
+  businessBody: "Bogʻlanmagan vositalar buyurtmalarni yoʻqotadi va maʼlumot kiritishni ikki baravar oshiradi. Har bir Octopos ilovasi yagona asosda ishlaydi, shuning uchun butun restoran avtomatik sinxronlanadi.",
 
-  businessCard1Title: "Amaliy tahlillar",
-  businessCard1Heading: "Restoran boshqaruv markazi",
-  businessCard1Body:
-    "Restoran boshqaruvining markaziy markazi. Kategoriyalar, modifikatorlar va narxlar bilan menyularni yarating va tartibga soling. Avtomatik zaxira ogohlantirishlari bilan inventar darajalarini kuzating. Xodimlar rollari va ruxsatlarini boshqaring. Yetkazib beruvchilar va kelayotgan ta'minotlarni nazorat qiling. Savdo xulosalari, foyda marjasi va kategoriya samaradorligi kabi batafsil moliyaviy hisobotlarga kiring — barchasi bitta kuchli boshqaruv panelida.",
+  businessCard1Title: "Real vaqtli sinxronizatsiya",
+  businessCard1Heading: "Yagona maʼlumot manbasi",
+  businessCard1Body: "Guest yoki POSda kiritilgan buyurtma Kitchen va Order Displayda darhol paydo boʻladi hamda Dash ombori va hisobotlariga tushadi — sahifani yangilashsiz, qayta kiritishsiz.",
 
-  businessCard2Title: "Birlashtirilgan boshqaruv",
-  businessCard2Heading: "Qulay buyurtma qabul qilish",
-  businessCard2Body:
-    "Pik soatlar uchun tezlikka qurilgan. Toza panjara tartibi va sozlanadigan modifikatorlar bilan buyurtmalarni qabul qiling. Zal rejasini vizual boshqaring — qaysi stollar band, bron qilingan yoki bo'sh ekanini bir qarashda ko'ring. Buyurtmalarni stollar o'rtasida uzluksiz ko'chiring, hisoblarni element yoki o'rindiq bo'yicha ajrating va turli to'lov usullarini qabul qiling. Zal xizmati, olib ketish va yetkazib berish — barchasi bitta oddiy interfeysda.",
+  businessCard2Title: "Bitta hisob, bitta toʻlov",
+  businessCard2Heading: "Har ilova uchun alohida litsenziya yoʻq",
+  businessCard2Body: "Bitta obuna butun jamoangiz uchun beshta ilovani ochadi. Bitta login, bitta menyu, barcha filiallarni bitta joydan boshqarish.",
 
-  businessCard3Title: "Jamoa tajribasi",
-  businessCard3Heading: "Tartibli oshxona ishlari",
-  businessCard3Body:
-    "Band oshxonalar uchun raqamli tiket boshqaruvi. Buyurtmalar qabul qilinganda darhol ekranda paydo bo'ladi — yo'qolgan qog'oz tiketlar yo'q. Elementlarni avtomatik ravishda to'g'ri stansiyaga yo'naltiring: ichimliklar barga, sovuq taomlar salat bo'limiga, asosiy taomlar grilga. Buyurtma vaqtini kuzating, bir bosishda tayyor deb belgilang va butun liniyani sinxronlashtiring. Band vaqtida ham hech bir buyurtma o'tkazib yuborilmasligini ta'minlash uchun audio ogohlantirishlar.",
+  businessCard3Title: "Oflaynga tayyor",
+  businessCard3Heading: "Wi-Fi uzilsa ham ishlashda davom etadi",
+  businessCard3Body: "Har bir ilova — oflayn-first PWA. Tarmoq uzilishlarida xizmat davom etadi va ulanish tiklanishi bilan sinxronlanadi.",
 
   featuresBadge: "Chuquroq ko‘rinish",
   featuresHeading: "Restorandagi har bir rol uchun yaratilgan",
@@ -71,10 +61,6 @@ export const uz = {
   featuresCard3Body:
     "Elementlar sozlamalaringizga ko'ra avtomatik ravishda to'g'ri tayyorlash stansiyasiga yuboriladi — issiq taomlar grilga, sovuq taomlar salatlarga, ichimliklar barga. Har bir stansiya faqat o'z tiketlarini ko'radi. O'rnatilgan taymerlar har bir buyurtmaning qancha vaqt kutayotganini kuzatadi. Yangi buyurtmalar kelganda ovozli ogohlantirishlar xodimlarni xabardor qiladi.",
 
-  featuresCard4Tag: "Inventar",
-  featuresCard4Title: "Real vaqt zaxira boshqaruvi",
-  featuresCard4Body:
-    "Buyurtmalar qabul qilinganda inventar soni avtomatik yangilanadi — qo'lda kuzatish kerak emas. Minimal chegaralarni belgilang va tugashidan oldin ogohlantirishlar oling. Bir nechta omborlarni boshqaring, yetkazib beruvchi yetkazib berishlarini kuzating va zaxiralarni to'g'rilang — barchasi Dash'dan.",
 
   mobileHighlightsBadge: "Qisqa sharh",
   mobileHighlightsHeading: "Har cho‘ntakda samaradorlik",
@@ -125,30 +111,23 @@ export const uz = {
 
   testimonialsBadge: "Foydalanuvchilardan",
   testimonialsHeading: "Restoran egalari nimalar deyishmoqda",
-  testimonialsBody:
-    "Octopos’dan har kuni foydalanadigan jamoalarning haqiqiy fikrlari.",
 
-  testimonialsCard1Tag: "Kafe egasi",
   testimonialsCard1Quote:
     '"Zalning vizual rejasi qayerda servis kerakligini darhol ko‘rsatadi. Tezligimiz ancha oshdi."',
   testimonialsCard1Author: "Alex M",
 
-  testimonialsCard2Tag: "Oshxona menejeri",
   testimonialsCard2Quote:
     '"Stansiyalar bo‘yicha marshrutlash hammasini o‘zgartirdi. Ichimliklar barга, taomlar oshxonaga boradi — chalkashlik va qichqiriq yo‘q."',
   testimonialsCard2Author: "Sarah J",
 
-  testimonialsCard3Tag: "General menejer",
   testimonialsCard3Quote:
     '"Dash hisobotlari aynan keraklisini beradi — foyда, eng yaxshi sotuvlar va trendlar. Judayam foydali."',
   testimonialsCard3Author: "David L",
 
-  testimonialsCard4Tag: "Operatsiyalar",
   testimonialsCard4Quote:
     '"Inventar oldin soatlar olardi. Endi ish jarayonida avtomatik yangilanadi."',
   testimonialsCard4Author: "Maria R",
 
-  testimonialsCard5Tag: "Ega",
   testimonialsCard5Quote:
     '"Oyiga $30 evaziga bu tizim besh barobar qimmatlardan ham ko‘proq qiymat beradi."',
   testimonialsCard5Author: "James K",
@@ -158,33 +137,9 @@ export const uz = {
   pricingBody:
     "Yashirin to‘lovlar yo‘q. Chalkash darajalar yo‘q. Hammasi ichida.",
 
-  pricingStarterLabel: "Bepul reja",
-  pricingStarterRibbon: "Xavfsiz",
-  pricingStarterPrice: "Bepul",
-  pricingStarterSubtitle: "Birinchi oy bizdan",
-  pricingStarterBody:
-    "Tizimning to‘liq imkoniyatlaridan o‘z ma’lumotlaringiz bilan foydalaning.",
-  pricingStarterB1: "Dash, POS va Kitchen — to‘liq kirish",
-  pricingStarterB2: "Cheksiz pozitsiya va tranzaksiyalar",
-  pricingStarterB3: "Jonli hisobotlar",
-  pricingStarterB4: "Inventarni kuzatish",
-  pricingStarterB5: "Demo uchun karta talab qilinmaydi",
-  pricingStarterB6: "To‘liq yordam kiritilgan",
   pricingStarterCta: "Bepul sinovni boshlang",
 
-  pricingProLabel: "Pro reja",
-  pricingProRibbon: "Hammasi ichida",
-  pricingProPrice: "$30",
-  pricingProPeriod: "/oy",
-  pricingProBody: "Restoraningiz uchun to‘liq operatsion tizim.",
-  pricingProB1: "Rollar bo‘yicha boshqariladigan 3 tagacha kassа",
-  pricingProB2: "10 tagacha xodim akkaunti",
-  pricingProB3: "Kengaytirilgan moliyaviy hisobotlar",
-  pricingProB4: "Ko‘p stansiyali oshxona displeyi",
-  pricingProB5: "Ustuvor mijozlarga xizmat",
-  pricingProCta: "Obuna bo‘lish",
 
-  contactSalesBtn: "Sotuv bilan bog‘lanish",
   contactSupportBtn: "Texnik yordam",
   contactWizardTitleSales: "Sotuv bilan bog‘lanish",
   contactWizardSubtitleSales: "Sotuv jamoasiga xabar yuboring — tez orada bog‘lanamiz.",
@@ -231,18 +186,8 @@ export const uz = {
   pricingFinalHeading: "Restorani zamonaviylashtirishga tayyormisiz?",
   pricingFinalCta: "Bugun Octopos oling",
 
-  featuresPageBadge: "Modullar",
-  featuresPageHeading: "Octopos ekotizimini ko‘ring",
-  featuresPageLead:
-    "Zal, oshxona va ofisni birlashtiradigan modullarni bir joydan o‘rganing",
 
-  pricingPageBadge: "Rejalar",
-  pricingPageHeading: "Narxlar",
-  pricingPageLead: "Oddiy, hamyonbop va o‘sishga mos.",
 
-  faqPageBadge: "Yordam",
-  faqPageHeading: "Ko‘p so‘raladigan savollar",
-  faqPageLead: "Octopos’dan foydalanish bo‘yicha odatiy savollar.",
 
   footerBrandDescription: "Octopos: POS, boshqaruv va oshxona uchun yagona tizim.",
   footerContactTitle: "Aloqa",
@@ -251,9 +196,6 @@ export const uz = {
   footerContactEmail: "support@octopos.uz",
   footerFollowTitle: "Ijtimoiy tarmoqlar",
   footerQuickLinksTitle: "Ma'lumot",
-  footerQuickLinkFeatures: "Xususiyatlar",
-  footerQuickLinkPricing: "Narxlar",
-  footerQuickLinkFaq: "Savollar",
   footerQuickLinkTerms: "Shartlar",
   footerQuickLinkPrivacy: "Maxfiylik",
   footerRightsReserved: "Barcha huquqlar himoyalangan",
@@ -261,42 +203,13 @@ export const uz = {
 
   wizardTitle: "Octopos akkauntini yarating",
   wizardSubtitle: "Restorangiz haqida ayting — biz shaxsiy demo tayyorlaymiz.",
-  wizardTitleStarter: "Bepul sinovni boshlang",
-  wizardTitlePro: "Octopos’ga obuna ($30/oy)",
-  wizardTitleEnterprise: "Sotuv bilan bog‘lanish",
-  wizardTitleGeneric: "Boshlash",
-  wizardPlanPrefix: "Tanlangan reja:",
-  wizardStepTemplate: "{current}/{total} bosqich",
-  wizardNameLabel: "To‘liq ism",
-  wizardNamePlaceholder: "masalan, John Doe",
   wizardBusinessLabel: "Restoran nomi",
   wizardBusinessPlaceholder: "masalan, The Burger Joint",
-  wizardLocationsLabel: "Joylar soni",
-  wizardLocationsOption1: "1",
-  wizardLocationsOption2: "2-5",
-  wizardLocationsOption3: "5+",
-  wizardLocationsOption4: "Franshiza",
-  wizardCurrentPosLabel: "Joriy tizim (bo‘lsa)",
-  wizardCurrentPosPlaceholder: "masalan, Qog‘oz-qalam, Excel, Micros",
-  wizardPhoneLabel: "Telefon raqami",
-  wizardPhonePlaceholder: "+998 90 000 00 00",
-  wizardEmailLabel: "Email manzil",
-  wizardEmailPlaceholder: "john@restaurant.com",
-  wizardTelegramLabel: "Telegram (ixtiyoriy)",
-  wizardTelegramPlaceholder: "@username",
-  wizardKakaoLabel: "KakaoTalk (ixtiyoriy)",
-  wizardKakaoPlaceholder: "ID",
 
-  wizardUsernameLabel: "Tanlangan foydalanuvchi nomi",
-  wizardUsernamePlaceholder: "username",
-  wizardPasswordLabel: "Tanlangan parol",
-  wizardPasswordPlaceholder: "Kamida 8 ta belgi",
   wizardStartTrial: "Ulanish",
   wizardProceed: "Ro'yxatdan o'tishni davom ettirish uchun tugmani bosing...",
   wizardCreatingKitchen: "Loyihangiz tayyorlanmoqda...",
 
-  wizardBack: "Ortga",
-  wizardNext: "Keyingi",
   wizardSubmit: "So‘rov yuborish",
   wizardSubmitting: "Qayta ishlanmoqda...",
   wizardClose: "Yopish",
@@ -304,19 +217,7 @@ export const uz = {
   wizardErrorTitle: "Yuborishda xatolik",
   wizardErrorBody:
     "Afsus, bizda nosozlik. Tez yechim uchun support@octopos.uz manziliga yozing",
-  wizardSuccessMessage:
-    "Demo akkauntingiz tayyorlanmoqda. Tez orada kirish ma’lumotlarini yuboramiz.",
-  wizardSuccessCta: "Tayyor",
 
-  wizardServiceStyleLabel: "Qaysi xizmat uslubi mos keladi?",
-  wizardServiceStyleOption0: "Uslubni tanlang...",
-  wizardServiceStyleOptionCafe: "Kafe / Kofe",
-  wizardServiceStyleOptionBistro: "Bistro / Casual",
-  wizardServiceStyleOptionQuick: "Tez xizmat (Fast Food)",
-  wizardServiceStyleOptionFull: "To‘liq servis",
-  wizardServiceStyleOptionBar: "Bar / Klub",
-  wizardServiceStyleOptionMarket: "Chakana / Market",
-  wizardServiceStyleOptionOther: "Boshqa",
 
   faqBadge: "FAQ",
   faqHeading: "Ko‘p so‘raladigan savollar",
@@ -379,7 +280,6 @@ export const uz = {
   themeLight: "Yorug‘",
   themeDark: "Qorong‘i",
   stepLabel: "Bosqich",
-  stepOf: "dan",
 
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "Oylik",
@@ -391,4 +291,45 @@ export const uz = {
   planBilledAnnually: "Yillik to'lov · −10%",
   planPerMonth: "/oy",
   planPerYear: "/yil",
+  suiteBadge: "Ilovalar toʻplami",
+  suiteHeading: "Beshta ilova. Bitta platforma.",
+  suiteBody: "Har bir ilova oʻz sohasida eng yaxshisi. Birgalikda ular buyurtma hayotiy siklining har bir bosqichini qamrab oladi — yagona login, menyu va maʼlumot manbasini baham koʻradi.",
+  suiteGuestOne: "Mehmonlar uchun QR orqali buyurtma",
+  suitePosOne: "Kassa va zal rejasi",
+  suiteKitchenOne: "Oshxona displey tizimi",
+  suiteOdsOne: "Berish va holat ekrani",
+  suiteDashOne: "Boshqaruv paneli",
+  journeyBadge: "Smena qanday kechadi",
+  journeyHeading: "Bitta buyurtma, barcha nuqtalar, sinxron",
+  journeyBody: "Bitta buyurtmani mehmon telefonidan orqa ofisgacha kuzating. Har bir Octopos ilovasi uni keyingisiga avtomatik uzatadi — hech bir tiket yoʻqolmaydi, ikki marta kiritish yoʻq.",
+  journeyGuestTagline: "Stol ustida buyurtma — ilova oʻrnatmasdan",
+  journeyGuestBody: "Mehmonlar stoldagi QR-kodni skanerlab, jonli menyuni koʻradi, buyurtma beradi, ofitsiantni chaqiradi va hisobni telefonidan soʻraydi.",
+  journeyGuestB1: "QR orqali buyurtma menyusi",
+  journeyGuestB2: "Ofitsiant chaqirish va hisob soʻrash",
+  journeyGuestB3: "Buyurtmani real vaqtda kuzatish",
+  journeyGuestB4: "Oflayn PWA sifatida oʻrnatiladi",
+  journeyPosTagline: "Zal boshqaruvining markazi",
+  journeyPosBody: "Ofitsiantlar zal, yetkazib berish va olib ketish buyurtmalarini tez panelda qabul qiladi, zal rejasini boshqaradi va hisobni boʻlish hamda chek chop etish bilan yakunlaydi.",
+  journeyPosB1: "Vizual zal va stol rejasi",
+  journeyPosB2: "Zal, yetkazish va olib ketish",
+  journeyPosB3: "Sabab bilan boʻlish, bekor qilish va komp",
+  journeyPosB4: "Naqd, karta va keyin toʻlash",
+  journeyKitchenTagline: "Liniyani toʻxtatmaydigan oshxona displeyi",
+  journeyKitchenBody: "Buyurtmalar berilishi bilan kerakli stansiyaga yoʻnaltiriladi. Oshpazlar tiketlarni yangidan tayyorgacha olib boradi, har bir yangi buyurtma uchun taymer va ovozli ogohlantirish bilan.",
+  journeyKitchenB1: "Aqlli stansiya yoʻnaltirish",
+  journeyKitchenB2: "Yangi → jarayonda → tayyor",
+  journeyKitchenB3: "Tayyorlash taymerlari va ovozli signal",
+  journeyKitchenB4: "Katta ekran uchun kontrastli koʻrinish",
+  journeyOdsTagline: "Zalning narigi chetidan koʻrinadigan berish ekrani",
+  journeyOdsBody: "Butun ekranli tablo nima tayyorlanayotgani va nima tayyorligini koʻrsatadi. Yangi tayyor buyurtmalar yonadi va signal beradi, shunda mehmon qachon olishni darhol biladi.",
+  journeyOdsB1: "Butun ekranli «Tayyor» tablosi",
+  journeyOdsB2: "Tayyor buyurtmalar uchun yonish va signal",
+  journeyOdsB3: "Zal, olib ketish va yetkazish yoʻlaklari",
+  journeyOdsB4: "Har qanday xona uchun kunduzgi va tungi mavzu",
+  journeyDashTagline: "Hammasini bogʻlaydigan orqa ofis",
+  journeyDashBody: "Har bir buyurtma Dashga yigʻiladi — real vaqtli tahlil, moliya, ish haqi, ombor va xodimlar bitta yoki koʻplab filiallar boʻyicha.",
+  journeyDashB1: "Real vaqtli daromad tahlili",
+  journeyDashB2: "Ombor, moliya va ish haqi",
+  journeyDashB3: "Xodim rollari va ruxsatlari",
+  journeyDashB4: "Koʻp filialli boshqaruv",
 } as const;

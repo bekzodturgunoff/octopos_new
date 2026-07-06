@@ -1,17 +1,15 @@
 export const ko = {
-  brandTagline: "레스토랑 운영에 필요한 모든 것을 한곳에서",
 
   navFeatures: "앱",
   navPricing: "요금제",
   navFaq: "FAQ",
   navThemeToggle: "테마 전환",
 
-  heroBadge: "Octopos 플랫폼",
-  heroHeading: "하나의 시스템, 세 가지 강력한 앱 — 완벽한 제어",
-  heroBody:
-    "백오피스(Dash), 서비스(POS), 주방(Kitchen 앱)을 하나로 연결하세요. 모든 것이 자동으로 동기화됩니다.",
-  heroPrimaryCta: "한 달 무료 체험 시작",
-  heroSecondaryCta: "작동 방식 보기",
+  heroBadge: "레스토랑 운영 체제",
+  heroHeading: "레스토랑 전체를 하나의 플랫폼에서 운영하세요",
+  heroBody: "다섯 개의 연결된 앱 — Guest, POS, Kitchen, Order Display, Dash — 이 첫 QR 스캔부터 마감 리포트까지 모든 주문을 동기화된 상태로 이어갑니다.",
+  heroPrimaryCta: "무료 체험 시작",
+  heroSecondaryCta: "제품 둘러보기",
 
   heroMetricDowntimeTitle: "지연 감소",
   heroMetricDowntimeCopy:
@@ -23,31 +21,23 @@ export const ko = {
   heroMetricRoiValue: "30일",
   heroMetricRoiCopy: "대부분의 레스토랑이 수주 내 투자 비용을 회수합니다",
 
-  logosBadge: "신뢰받는 팀",
-  logosHeading: "현대적인 호스피탈리티의 동력",
-  logosBody:
-    "작은 카페부터 대형 매장까지 운영팀이 Octopos로 워크플로를 단순화하고 매끄러운 서비스를 유지합니다.",
 
-  businessBadge: "Octopos 스위트",
-  businessHeading: "세 앱이 하나처럼 동작",
-  businessBody:
-    "파편화된 도구를 더는 juggling 하지 마세요. Octopos는 관리, 서비스, 주방 운영을 하나의 연결된 시스템으로 통합합니다.",
+  businessBadge: "왜 하나의 플랫폼인가",
+  businessHeading: "하나의 시스템처럼 작동하는 다섯 앱",
+  businessBody: "분리된 도구는 주문을 놓치고 이중 입력을 만듭니다. 모든 Octopos 앱은 하나의 백본을 공유하므로 레스토랑 전체가 자동으로 동기화됩니다.",
 
   // BusinessSection Cards - Generic feature benefits
-  businessCard1Title: "실행 가능한 인사이트",
-  businessCard1Heading: "실시간 데이터로 의사결정",
-  businessCard1Body:
-    "라이브 대시보드가 매출 추이, 재고 수준, 주문 흐름을 보여줍니다. 문제가 커지기 전에 조치할 수 있도록 알림을 받으세요.",
+  businessCard1Title: "실시간 동기화",
+  businessCard1Heading: "단일 데이터 소스",
+  businessCard1Body: "Guest나 POS에서 넣은 주문이 Kitchen과 Order Display에 즉시 나타나고, Dash의 재고와 리포트에 반영됩니다 — 새로고침도, 재입력도 없이.",
 
-  businessCard2Title: "통합 관리",
-  businessCard2Heading: "모든 것이 한 공간에",
-  businessCard2Body:
-    "메뉴 업데이트, 주문 추적, 재고 관리, 주방 모니터링 — 앱이나 스프레드시트 전환 없이.",
+  businessCard2Title: "하나의 계정, 하나의 청구",
+  businessCard2Heading: "앱별 라이선스 없음",
+  businessCard2Body: "구독 하나로 팀 전체가 다섯 앱을 모두 사용합니다. 하나의 로그인, 하나의 메뉴, 모든 지점을 한곳에서 관리.",
 
-  businessCard3Title: "팀 경험",
-  businessCard3Heading: "팀이 시간을 되찾습니다",
-  businessCard3Body:
-    "직관적 디자인으로 신입 직원도 몇 분 만에 주문을 받을 수 있습니다. 자동 동기화로 추가 회의나 인수인계 없이 모두가 정렬됩니다.",
+  businessCard3Title: "오프라인 대응",
+  businessCard3Heading: "Wi-Fi가 끊겨도 계속 작동",
+  businessCard3Body: "모든 앱은 오프라인 우선 PWA입니다. 네트워크가 끊겨도 서비스가 이어지고, 연결되면 즉시 동기화됩니다.",
 
   featuresBadge: "자세히 보기",
   featuresHeading: "레스토랑 모든 역할을 위한 설계",
@@ -72,10 +62,6 @@ export const ko = {
   featuresCard3Body:
     "설정에 따라 항목이 자동으로 적절한 조리 스테이션으로 전송됩니다 — 뜨거운 음식은 그릴로, 차가운 요리는 샐러드 스테이션으로, 음료는 바(bar)로 전달됩니다. 각 스테이션은 자신에게 배정된 티켓만 보며, 내장 타이머는 각 주문의 대기 시간을 기록합니다. 새 주문이 도착하면 오디오 알림으로 직원에게 알려줍니다.",
 
-  featuresCard4Tag: "재고",
-  featuresCard4Title: "실시간 재고 관리",
-  featuresCard4Body:
-    "주문이 들어올 때마다 재고 수량이 자동으로 업데이트됩니다 — 수동 추적이 필요 없습니다. 최소 기준을 설정하고 소진되기 전에 알림을 받으세요. Dash에서 여러 창고 관리, 공급업체 납품 추적, 재고 조정이 모두 가능합니다.",
 
   mobileHighlightsBadge: "빠른 요약",
   mobileHighlightsHeading: "주머니 속 효율",
@@ -121,29 +107,23 @@ export const ko = {
 
   testimonialsBadge: "고객의 말",
   testimonialsHeading: "레스토랑 운영자들이 말하는 변화",
-  testimonialsBody: "매일 Octopos를 사용하는 팀들의 실제 피드백입니다.",
 
-  testimonialsCard1Tag: "카페 오너",
   testimonialsCard1Quote:
     '"시각적 플로어로 어디에 서비스가 필요한지 바로 보여요. 속도가 크게 개선됐습니다."',
   testimonialsCard1Author: "Alex M",
 
-  testimonialsCard2Tag: "키친 매니저",
   testimonialsCard2Quote:
     '"스테이션 라우팅이 판도를 바꿨어요. 음료는 바, 음식은 주방 — 혼선·고성 없음."',
   testimonialsCard2Author: "Sarah J",
 
-  testimonialsCard3Tag: "총괄 매니저",
   testimonialsCard3Quote:
     '"Dash 리포트가 딱 필요한 것만 줍니다 — 이익, 베스트셀러, 트렌드. 매우 유용합니다."',
   testimonialsCard3Author: "David L",
 
-  testimonialsCard4Tag: "오퍼레이션",
   testimonialsCard4Quote:
     '"재고는 예전엔 몇 시간 걸렸어요. 이제는 일하면서 자동으로 갱신됩니다."',
   testimonialsCard4Author: "Maria R",
 
-  testimonialsCard5Tag: "오너",
   testimonialsCard5Quote:
     '"월 $30 가격에 다섯 배 비싼 시스템보다 더 큰 가치를 줍니다."',
   testimonialsCard5Author: "James K",
@@ -152,32 +132,9 @@ export const ko = {
   pricingHeading: "하나의 투명한 구독",
   pricingBody: "숨겨진 비용 없음. 복잡한 티어 없음. 모두 포함.",
 
-  pricingStarterLabel: "무료 플랜",
-  pricingStarterRibbon: "리스크 없음",
-  pricingStarterPrice: "무료",
-  pricingStarterSubtitle: "첫 달 무료",
-  pricingStarterBody: "자신의 데이터로 전체 시스템을 사용해보세요.",
-  pricingStarterB1: "Dash·POS·Kitchen 전체 접근",
-  pricingStarterB2: "무제한 품목·거래",
-  pricingStarterB3: "실시간 리포팅",
-  pricingStarterB4: "재고 추적",
-  pricingStarterB5: "데모에 카드 불필요",
-  pricingStarterB6: "풀 서포트 포함",
   pricingStarterCta: "무료 체험 시작",
 
-  pricingProLabel: "Pro 플랜",
-  pricingProRibbon: "올인원",
-  pricingProPrice: "$30",
-  pricingProPeriod: "/월",
-  pricingProBody: "레스토랑을 위한 완전한 운영 시스템.",
-  pricingProB1: "권한 기반 최대 3대 레지",
-  pricingProB2: "직원 계정 최대 10개",
-  pricingProB3: "고급 재무 리포트",
-  pricingProB4: "멀티 스테이션 키친 디스플레이",
-  pricingProB5: "우선 고객 지원",
-  pricingProCta: "구독",
 
-  contactSalesBtn: "영업 문의",
   contactSupportBtn: "지원 문의",
   contactWizardTitleSales: "영업 문의",
   contactWizardSubtitleSales: "영업팀에 메시지를 보내주시면 연락드리겠습니다.",
@@ -223,18 +180,8 @@ export const ko = {
   pricingFinalHeading: "레스토랑을 현대화할 준비 되셨나요?",
   pricingFinalCta: "지금 Octopos 시작",
 
-  featuresPageBadge: "모듈",
-  featuresPageHeading: "Octopos 에코시스템 살펴보기",
-  featuresPageLead:
-    "매장·주방·오피스를 하나로 잇는 모듈을 한 곳에서 확인하세요",
 
-  pricingPageBadge: "플랜",
-  pricingPageHeading: "요금제",
-  pricingPageLead: "단순하고 합리적이며 성장에 맞춰 설계.",
 
-  faqPageBadge: "지원",
-  faqPageHeading: "자주 묻는 질문",
-  faqPageLead: "Octopos 사용에 대한 핵심 질문을 모았습니다.",
 
   footerBrandDescription: "Octopos: POS·관리·키친 올인원 시스템.",
   footerContactTitle: "문의",
@@ -243,9 +190,6 @@ export const ko = {
   footerContactEmail: "support@octopos.uz",
   footerFollowTitle: "소셜",
   footerQuickLinksTitle: "정보",
-  footerQuickLinkFeatures: "기능",
-  footerQuickLinkPricing: "요금제",
-  footerQuickLinkFaq: "자주 묻는 질문",
   footerQuickLinkTerms: "약관",
   footerQuickLinkPrivacy: "개인정보",
   footerRightsReserved: "모든 권리 보유",
@@ -253,41 +197,12 @@ export const ko = {
 
   wizardTitle: "Octopos 계정 만들기",
   wizardSubtitle: "레스토랑 정보를 알려주시면 개인화된 데모를 준비해드립니다.",
-  wizardTitleStarter: "무료 체험 시작",
-  wizardTitlePro: "Octopos 구독 ($30/월)",
-  wizardTitleEnterprise: "영업 문의",
-  wizardTitleGeneric: "시작하기",
-  wizardPlanPrefix: "선택한 플랜:",
-  wizardStepTemplate: "{current}/{total} 단계",
-  wizardNameLabel: "이름",
-  wizardNamePlaceholder: "예: 김민수",
   wizardBusinessLabel: "매장 이름",
   wizardBusinessPlaceholder: "예: 더 버거 조인트",
-  wizardLocationsLabel: "지점 수",
-  wizardLocationsOption1: "1",
-  wizardLocationsOption2: "2-5",
-  wizardLocationsOption3: "5+",
-  wizardLocationsOption4: "프랜차이즈",
-  wizardCurrentPosLabel: "현재 시스템(선택)",
-  wizardCurrentPosPlaceholder: "예: 수기, Excel, Micros",
-  wizardPhoneLabel: "전화번호",
-  wizardPhonePlaceholder: "010-1234-5678",
-  wizardEmailLabel: "이메일",
-  wizardEmailPlaceholder: "you@restaurant.com",
-  wizardTelegramLabel: "텔레그램 (선택)",
-  wizardTelegramPlaceholder: "@username",
-  wizardKakaoLabel: "카카오톡 (선택)",
-  wizardKakaoPlaceholder: "ID",
 
-  wizardUsernameLabel: "선호 아이디",
-  wizardUsernamePlaceholder: "username",
-  wizardPasswordLabel: "선호 비밀번호",
-  wizardPasswordPlaceholder: "8자 이상",
   wizardStartTrial: "무료 체험 시작",
   wizardProceed: "온보딩을 진행하려면 클릭하세요...",
   wizardCreatingKitchen: "계정을 설정 중입니다...",
-  wizardBack: "뒤로",
-  wizardNext: "다음",
   wizardSubmit: "요청 보내기",
   wizardSubmitting: "처리 중...",
   wizardClose: "닫기",
@@ -295,19 +210,7 @@ export const ko = {
   wizardErrorTitle: "제출 실패",
   wizardErrorBody:
     "문제가 발생했습니다. 빠른 처리 원하시면 support@octopos.uz 로 메일 주세요",
-  wizardSuccessMessage:
-    "데모 계정을 준비 중입니다. 곧 로그인 정보를 보내드립니다.",
-  wizardSuccessCta: "완료",
 
-  wizardServiceStyleLabel: "운영 스타일을 선택하세요",
-  wizardServiceStyleOption0: "스타일 선택...",
-  wizardServiceStyleOptionCafe: "카페 / 커피숍",
-  wizardServiceStyleOptionBistro: "비스트로 / 캐주얼",
-  wizardServiceStyleOptionQuick: "퀵서비스(패스트푸드)",
-  wizardServiceStyleOptionFull: "풀 서비스(파인다이닝)",
-  wizardServiceStyleOptionBar: "바 / 나이트클럽",
-  wizardServiceStyleOptionMarket: "리테일 / 마켓",
-  wizardServiceStyleOptionOther: "기타",
 
   faqBadge: "FAQ",
   faqHeading: "공통 질문",
@@ -374,7 +277,6 @@ export const ko = {
 
   // Step labels
   stepLabel: "단계",
-  stepOf: "/",
 
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "월간",
@@ -386,4 +288,45 @@ export const ko = {
   planBilledAnnually: "연간 결제 · 10% 할인",
   planPerMonth: "/월",
   planPerYear: "/년",
+  suiteBadge: "제품군",
+  suiteHeading: "다섯 앱. 하나의 플랫폼.",
+  suiteBody: "각 앱은 그 자체로 최고 수준입니다. 함께라면 주문 라이프사이클의 모든 단계를 아우르며, 하나의 로그인·메뉴·데이터 소스를 공유합니다.",
+  suiteGuestOne: "고객용 QR 주문",
+  suitePosOne: "포스와 플로어 플랜",
+  suiteKitchenOne: "주방 디스플레이 시스템",
+  suiteOdsOne: "픽업·상태 화면",
+  suiteDashOne: "백오피스 대시보드",
+  journeyBadge: "한 근무의 흐름",
+  journeyHeading: "하나의 주문, 모든 스테이션, 동기화",
+  journeyBody: "고객의 휴대폰부터 백오피스까지 하나의 주문을 따라가 보세요. 각 Octopos 앱이 다음 앱으로 자동 인계합니다 — 누락되는 티켓도, 이중 입력도 없습니다.",
+  journeyGuestTagline: "테이블에서 바로 주문 — 앱 설치 불필요",
+  journeyGuestBody: "고객이 테이블의 QR 코드를 스캔해 실시간 메뉴를 보고 주문하고, 직원을 부르고, 휴대폰에서 바로 계산서를 요청합니다.",
+  journeyGuestB1: "QR 주문 메뉴",
+  journeyGuestB2: "직원 호출 및 계산서 요청",
+  journeyGuestB3: "실시간 주문 추적",
+  journeyGuestB4: "오프라인 PWA로 설치",
+  journeyPosTagline: "홀 운영의 지휘 본부",
+  journeyPosBody: "서버가 매장·배달·포장 주문을 빠른 그리드에서 받고, 플로어 플랜을 관리하며, 분할 결제와 영수증 출력으로 계산합니다.",
+  journeyPosB1: "시각적 플로어·테이블 플랜",
+  journeyPosB2: "매장·배달·포장",
+  journeyPosB3: "사유와 함께 분할·취소·컴프",
+  journeyPosB4: "현금·카드·후불 결제",
+  journeyKitchenTagline: "라인을 멈추지 않게 하는 주방 디스플레이",
+  journeyKitchenBody: "주문이 들어오는 순간 알맞은 스테이션으로 전달됩니다. 요리사는 티켓을 새 주문부터 완료까지 처리하며, 새 주문마다 타이머와 소리 알림이 함께합니다.",
+  journeyKitchenB1: "스마트 스테이션 라우팅",
+  journeyKitchenB2: "신규 → 진행 → 완료",
+  journeyKitchenB3: "조리 타이머와 소리 알림",
+  journeyKitchenB4: "고대비 대형 화면 레이아웃",
+  journeyOdsTagline: "홀 어디서나 보이는 픽업 화면",
+  journeyOdsBody: "전체 화면 보드가 조리 중과 준비 완료를 보여줍니다. 새로 준비된 주문은 빛나고 알림음이 울려 고객이 픽업 시점을 바로 알 수 있습니다.",
+  journeyOdsB1: "전체 화면 '준비 완료' 보드",
+  journeyOdsB2: "준비 완료 주문의 발광·알림음",
+  journeyOdsB3: "매장·포장·배달 레인",
+  journeyOdsB4: "어떤 공간에도 맞는 주간·야간 테마",
+  journeyDashTagline: "모든 것을 하나로 묶는 백오피스",
+  journeyDashBody: "모든 주문이 Dash로 모입니다 — 실시간 분석, 재무, 급여, 재고, 직원까지 단일 매장부터 다지점까지.",
+  journeyDashB1: "실시간 매출 분석",
+  journeyDashB2: "재고·재무·급여",
+  journeyDashB3: "직원 역할과 권한",
+  journeyDashB4: "다지점 관리",
 } as const;

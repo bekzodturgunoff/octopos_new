@@ -1,5 +1,4 @@
 export const en = {
-  brandTagline: "Everything your restaurant runs on — all in one place",
 
   navFeatures: "Apps",
   navPricing: "Pricing",
@@ -23,10 +22,6 @@ export const en = {
   heroMetricRoiValue: "30 days",
   heroMetricRoiCopy: "Most restaurants recover their investment within weeks",
 
-  logosBadge: "Trusted by teams",
-  logosHeading: "Powering modern hospitality",
-  logosBody:
-    "From small cafes to high-volume dining, operators use Octopos to simplify their workflow and keep service running smoothly.",
 
   businessBadge: "Why one platform",
   businessHeading: "Five apps that work as one system",
@@ -72,10 +67,6 @@ export const en = {
   featuresCard3Body:
     "Items are automatically sent to the correct prep station based on your configuration — hot food to the grill, cold dishes to salads, drinks to the bar. Each station sees only their tickets. Built-in timers track how long each order has been waiting. Audio alerts notify staff when new orders arrive.",
 
-  featuresCard4Tag: "Inventory",
-  featuresCard4Title: "Real-time stock management",
-  featuresCard4Body:
-    "Inventory counts update automatically as orders are placed — no manual tracking needed. Set minimum thresholds and receive alerts before you run out. Manage multiple warehouses, track supplier deliveries, and perform stock adjustments all from Dash.",
 
   mobileHighlightsBadge: "Quick overview",
   mobileHighlightsHeading: "Efficiency in every pocket",
@@ -126,31 +117,25 @@ export const en = {
 
   testimonialsBadge: "From our users",
   testimonialsHeading: "What restaurant owners are saying",
-  testimonialsBody: "Real feedback from teams using Octopos every day.",
 
   // testimonialsSubheading: "What users are saying",
 
-  testimonialsCard1Tag: "Cafe Owner",
   testimonialsCard1Quote:
     '"The visual floor plan makes it easy to see where service is needed. Our speed has improved a lot."',
   testimonialsCard1Author: "Alex M",
 
-  testimonialsCard2Tag: "Kitchen Manager",
   testimonialsCard2Quote:
     '"Station routing changed everything. Drinks go to the bar, food goes to the kitchen — no confusion, no shouting."',
   testimonialsCard2Author: "Sarah J",
 
-  testimonialsCard3Tag: "General Manager",
   testimonialsCard3Quote:
     '"The Dash reports give me exactly what I need — profits, best-selling items, and trends. Super helpful."',
   testimonialsCard3Author: "David L",
 
-  testimonialsCard4Tag: "Operations",
   testimonialsCard4Quote:
     '"Inventory used to take hours. Now it updates automatically as we work."',
   testimonialsCard4Author: "Maria R",
 
-  testimonialsCard5Tag: "Owner",
   testimonialsCard5Quote:
     '"For $30 a month, this delivers more value than systems costing five times as much."',
   testimonialsCard5Author: "James K",
@@ -159,32 +144,9 @@ export const en = {
   pricingHeading: "One transparent subscription",
   pricingBody: "No hidden fees. No confusing tiers. Everything included.",
 
-  pricingStarterLabel: "Free Plan",
-  pricingStarterRibbon: "Risk Free",
-  pricingStarterPrice: "Free",
-  pricingStarterSubtitle: "First month on us",
-  pricingStarterBody: "Use the full system with your own data.",
-  pricingStarterB1: "Full access to Dash, POS, and Kitchen",
-  pricingStarterB2: "Unlimited items and transactions",
-  pricingStarterB3: "Real-time reporting",
-  pricingStarterB4: "Inventory tracking",
-  pricingStarterB5: "No credit card required for demo",
-  pricingStarterB6: "Full support included",
   pricingStarterCta: "Start Free Trial",
 
-  pricingProLabel: "Pro Plan",
-  pricingProRibbon: "All-Inclusive",
-  pricingProPrice: "$30",
-  pricingProPeriod: "/mo",
-  pricingProBody: "The complete operating system for your restaurant.",
-  pricingProB1: "Up to 3 registers with role-based controls",
-  pricingProB2: "Up to 10 staff accounts",
-  pricingProB3: "Advanced Financial Reports",
-  pricingProB4: "Multi-station Kitchen Display",
-  pricingProB5: "Priority Customer Support",
-  pricingProCta: "Subscribe",
 
-  contactSalesBtn: "Contact Sales",
   contactSupportBtn: "Contact Support",
   contactWizardTitleSales: "Contact Sales",
   contactWizardSubtitleSales: "Send a message to our sales team and we'll get back to you.",
@@ -231,18 +193,8 @@ export const en = {
   pricingFinalHeading: "Ready to modernize your restaurant?",
   pricingFinalCta: "Get Octopos Today",
 
-  featuresPageBadge: "Modules",
-  featuresPageHeading: "Explore the Octopos Ecosystem",
-  featuresPageLead:
-    "Explore the modules that connect your dining room, kitchen and office - in one place",
 
-  pricingPageBadge: "Plans",
-  pricingPageHeading: "Pricing",
-  pricingPageLead: "Straightforward, affordable, and designed for growth.",
 
-  faqPageBadge: "Support",
-  faqPageHeading: "Frequently Asked Questions",
-  faqPageLead: "Common questions about using Octopos.",
 
   footerBrandDescription:
     "Octopos: The all-in-one POS, management, and kitchen system.",
@@ -252,9 +204,6 @@ export const en = {
   footerContactEmail: "support@octopos.uz",
   footerFollowTitle: "Social",
   footerQuickLinksTitle: "Info",
-  footerQuickLinkFeatures: "Features",
-  footerQuickLinkPricing: "Pricing",
-  footerQuickLinkFaq: "FAQ",
   footerQuickLinkTerms: "Terms",
   footerQuickLinkPrivacy: "Privacy",
   footerRightsReserved: "All rights reserved",
@@ -263,42 +212,13 @@ export const en = {
   wizardTitle: "Create your Octopos account",
   wizardSubtitle:
     "Tell us about your restaurant and we’ll prepare a personalized demo.",
-  wizardTitleStarter: "Start Free Trial",
-  wizardTitlePro: "Subscribe to Octopos ($30/mo)",
-  wizardTitleEnterprise: "Contact Sales",
-  wizardTitleGeneric: "Get Started",
-  wizardPlanPrefix: "Selected Plan:",
-  wizardStepTemplate: "Step {current} of {total}",
-  wizardNameLabel: "Full Name",
-  wizardNamePlaceholder: "e.g. John Doe",
   wizardBusinessLabel: "Restaurant Name",
   wizardBusinessPlaceholder: "e.g. The Burger Joint",
-  wizardLocationsLabel: "Number of Locations",
-  wizardLocationsOption1: "1",
-  wizardLocationsOption2: "2-5",
-  wizardLocationsOption3: "5+",
-  wizardLocationsOption4: "Franchise",
-  wizardCurrentPosLabel: "Current System (if any)",
-  wizardCurrentPosPlaceholder: "e.g. Pen & Paper, Excel, Micros",
-  wizardPhoneLabel: "Phone Number",
-  wizardPhonePlaceholder: "+1 234 567 8900",
-  wizardEmailLabel: "Email Address",
-  wizardEmailPlaceholder: "john@restaurant.com",
-  wizardTelegramLabel: "Telegram Username (Optional)",
-  wizardTelegramPlaceholder: "@username",
-  wizardKakaoLabel: "KakaoTalk ID (Optional)",
-  wizardKakaoPlaceholder: "ID",
 
-  wizardUsernameLabel: "Create Username",
-  wizardUsernamePlaceholder: "username",
-  wizardPasswordLabel: "Create Password",
-  wizardPasswordPlaceholder: "Minimum 8 characters",
   wizardStartTrial: "Start Instant Trial",
   wizardProceed: "Click to proceed with onboarding...",
   wizardCreatingKitchen: "Creating your kitchen...",
 
-  wizardBack: "Previous",
-  wizardNext: "Next",
   wizardSubmit: "Submit",
   wizardSubmitting: "Processing...",
   wizardClose: "Close",
@@ -306,19 +226,7 @@ export const en = {
   wizardErrorTitle: "Submission Failed",
   wizardErrorBody:
     "Oops! Something broke on our end. We're working on it, but for a fast fix, please email us directly at support@octopos.uz",
-  wizardSuccessMessage:
-    "Your demo account is being prepared. We’ll reach out shortly with your login details.",
-  wizardSuccessCta: "Done",
 
-  wizardServiceStyleLabel: "Which service style fits you best?",
-  wizardServiceStyleOption0: "Select style...",
-  wizardServiceStyleOptionCafe: "Cafe / Coffee Shop",
-  wizardServiceStyleOptionBistro: "Bistro / Casual",
-  wizardServiceStyleOptionQuick: "Quick Service (Fast Food)",
-  wizardServiceStyleOptionFull: "Full Service (Fine Dining)",
-  wizardServiceStyleOptionBar: "Bar / Nightclub",
-  wizardServiceStyleOptionMarket: "Retail / Market",
-  wizardServiceStyleOptionOther: "Other",
 
   faqBadge: "FAQ",
   faqHeading: "Common Questions",
@@ -457,7 +365,6 @@ export const en = {
 
   // Step labels
   stepLabel: "Step",
-  stepOf: "of",
 
   // Pricing — billing toggle & plan-card labels (mirrors dash-v2 billing terms)
   pricingBillingMonthly: "Monthly",

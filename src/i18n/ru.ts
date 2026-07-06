@@ -1,17 +1,15 @@
 export const ru = {
-  brandTagline: "Всё, на чем держится ваш ресторан — в одном месте",
 
   navFeatures: "Приложения",
   navPricing: "Тарифы",
   navFaq: "FAQ",
   navThemeToggle: "Переключить тему",
 
-  heroBadge: "Платформа Octopos",
-  heroHeading: "Одна система Три мощных приложения Полный контроль",
-  heroBody:
-    "Управляйте бэк-офисом через Dash, обслуживайте гостей через POS и наведите порядок на кухне с Kitchen приложение. Всё синхронизируется автоматически.",
+  heroBadge: "Операционная система для ресторана",
+  heroHeading: "Управляйте всем рестораном на одной платформе",
+  heroBody: "Пять связанных приложений — Guest, POS, Kitchen, Order Display и Dash — проводят каждый заказ через весь сервис синхронно: от первого сканирования за столом до итогового отчёта.",
   heroPrimaryCta: "Начать бесплатный месяц",
-  heroSecondaryCta: "Как это работает",
+  heroSecondaryCta: "Смотреть набор приложений",
 
   heroMetricDowntimeTitle: "Меньше задержек",
   heroMetricDowntimeCopy:
@@ -24,31 +22,23 @@ export const ru = {
   heroMetricRoiCopy:
     "Большинство ресторанов окупают вложения за несколько недель",
 
-  logosBadge: "Нам доверяют",
-  logosHeading: "Двигатель современного гостеприимства",
-  logosBody:
-    "От небольших кафе до загруженных ресторанов — операторы используют Octopos, чтобы упростить работу и обеспечить бесперебойный сервис.",
 
-  businessBadge: "Пакет Octopos",
-  businessHeading: "Три приложения работают как одно",
-  businessBody:
-    "Хватит жонглировать разрозненными инструментами. Octopos объединяет управление, сервис и кухню в одну связанную систему.",
+  businessBadge: "Почему единая платформа",
+  businessHeading: "Пять приложений, работающих как одна система",
+  businessBody: "Разрозненные инструменты теряют заказы и удваивают ручной ввод. Все приложения Octopos работают на едином ядре, поэтому весь ресторан синхронизируется автоматически.",
 
   // BusinessSection Cards - Generic feature benefits
-  businessCard1Title: "Аналитика для действий",
-  businessCard1Heading: "Принимайте решения на основе данных",
-  businessCard1Body:
-    "Дашборды в реальном времени показывают динамику выручки, остатки и поток заказов. Оповещения помогают действовать до того, как проблемы разрастутся.",
+  businessCard1Title: "Синхронизация в реальном времени",
+  businessCard1Heading: "Единый источник данных",
+  businessCard1Body: "Заказ, созданный в Guest или POS, мгновенно появляется в Kitchen и Order Display и попадает в остатки и отчёты Dash — без обновления страницы и повторного ввода.",
 
-  businessCard2Title: "Единое управление",
-  businessCard2Heading: "Всё в одном рабочем пространстве",
-  businessCard2Body:
-    "Обновляйте меню, отслеживайте заказы, управляйте запасами и мониторьте кухню — без переключения между приложениями и таблицами.",
+  businessCard2Title: "Один аккаунт, один счёт",
+  businessCard2Heading: "Без отдельных лицензий на приложения",
+  businessCard2Body: "Одна подписка открывает все пять приложений для всей команды. Один вход, одно меню, одно место для управления всеми точками.",
 
-  businessCard3Title: "Командный опыт",
-  businessCard3Heading: "Ваша команда экономит часы",
-  businessCard3Body:
-    "Интуитивный дизайн позволяет новым сотрудникам начать принимать заказы за несколько минут. Автоматическая синхронизация держит всех в курсе без лишних совещаний.",
+  businessCard3Title: "Работает офлайн",
+  businessCard3Heading: "Продолжает работать без Wi-Fi",
+  businessCard3Body: "Каждое приложение — офлайн-first PWA. Сервис не прерывается при сбоях сети и синхронизируется, как только соединение восстановлено.",
 
   featuresBadge: "Детальный обзор",
   featuresHeading: "Создано для каждой роли в ресторане",
@@ -73,10 +63,6 @@ export const ru = {
   featuresCard3Body:
     "Позиции автоматически отправляются на нужную станцию по вашим настройкам: горячее — на гриль, холодные блюда — на салаты, напитки — на бар. Каждая станция видит только свои тикеты. Таймеры показывают, сколько ждёт каждый заказ. Звуковые сигналы оповещают о новых заказах.",
 
-  featuresCard4Tag: "Инвентарь",
-  featuresCard4Title: "Управление запасами в реальном времени",
-  featuresCard4Body:
-    "Остатки обновляются автоматически при каждом заказе — ручной учёт не нужен. Установите минимальные пороги и получайте оповещения до того, как продукты закончатся. Управляйте несколькими складами, отслеживайте поставки и корректируйте запасы — всё из Dash.",
 
   mobileHighlightsBadge: "Краткий обзор",
   mobileHighlightsHeading: "Эффективность в каждом кармане",
@@ -127,30 +113,23 @@ export const ru = {
 
   testimonialsBadge: "От наших пользователей",
   testimonialsHeading: "Что говорят владельцы ресторанов",
-  testimonialsBody:
-    "Реальные отзывы команд, которые каждый день работают с Octopos.",
 
-  testimonialsCard1Tag: "Владелец кафе",
   testimonialsCard1Quote:
     '"Визуальный план зала помогает сразу видеть, где нужна помощь. Наша скорость заметно выросла."',
   testimonialsCard1Author: "Алекс М",
 
-  testimonialsCard2Tag: "Менеджер кухни",
   testimonialsCard2Quote:
     '"Маршрутизация по станциям всё изменила. Напитки идут в бар, блюда — на кухню — никакой путаницы и криков."',
   testimonialsCard2Author: "Сара Дж",
 
-  testimonialsCard3Tag: "Генеральный менеджер",
   testimonialsCard3Quote:
     '"Отчёты Dash дают именно то, что нужно — прибыль, хиты и тренды. Супер полезно."',
   testimonialsCard3Author: "Дэвид Л",
 
-  testimonialsCard4Tag: "Операции",
   testimonialsCard4Quote:
     '"Раньше инвентаризация занимала часы. Теперь всё обновляется автоматически по ходу работы."',
   testimonialsCard4Author: "Мария Р",
 
-  testimonialsCard5Tag: "Владелец",
   testimonialsCard5Quote:
     '"За $30 в месяц это ценнее систем, которые стоят в пять раз дороже."',
   testimonialsCard5Author: "Джеймс К",
@@ -160,32 +139,9 @@ export const ru = {
   pricingBody:
     "Никаких скрытых комиссий. Никаких запутанных уровней. Всё включено.",
 
-  pricingStarterLabel: "Бесплатный план",
-  pricingStarterRibbon: "Без риска",
-  pricingStarterPrice: "Бесплатно",
-  pricingStarterSubtitle: "Первый месяц за наш счет",
-  pricingStarterBody: "Используйте всю систему на своих данных.",
-  pricingStarterB1: "Полный доступ к Dash, POS и Kitchen",
-  pricingStarterB2: "Неограниченные позиции и транзакции",
-  pricingStarterB3: "Отчёты в реальном времени",
-  pricingStarterB4: "Учёт инвентаря",
-  pricingStarterB5: "Без банковской карты для демо",
-  pricingStarterB6: "Поддержка включена",
   pricingStarterCta: "Начать бесплатный месяц",
 
-  pricingProLabel: "Pro план",
-  pricingProRibbon: "Всё включено",
-  pricingProPrice: "$30",
-  pricingProPeriod: "/мес",
-  pricingProBody: "Полная операционная система для вашего ресторана.",
-  pricingProB1: "До 3 касс с ролевым доступом",
-  pricingProB2: "До 10 аккаунтов сотрудников",
-  pricingProB3: "Продвинутые финансовые отчёты",
-  pricingProB4: "Кухонный экран с несколькими станциями",
-  pricingProB5: "Приоритетная поддержка",
-  pricingProCta: "Подписаться",
 
-  contactSalesBtn: "Связаться с продажами",
   contactSupportBtn: "Связаться с поддержкой",
   contactWizardTitleSales: "Связаться с отделом продаж",
   contactWizardSubtitleSales: "Отправьте сообщение нашей команде продаж, и мы свяжемся с вами.",
@@ -232,18 +188,8 @@ export const ru = {
   pricingFinalHeading: "Готовы модернизировать ресторан?",
   pricingFinalCta: "Получить Octopos сегодня",
 
-  featuresPageBadge: "Модули",
-  featuresPageHeading: "Изучите экосистему Octopos",
-  featuresPageLead:
-    "Ознакомьтесь с модулями, которые соединяют зал, кухню и офис — в одном месте",
 
-  pricingPageBadge: "Планы",
-  pricingPageHeading: "Тарифы",
-  pricingPageLead: "Простые, доступные и рассчитанные на рост.",
 
-  faqPageBadge: "Поддержка",
-  faqPageHeading: "Часто задаваемые вопросы",
-  faqPageLead: "Частые вопросы об использовании Octopos.",
 
   footerBrandDescription: "Octopos: единая система POS, управления и кухни.",
   footerContactTitle: "Контакты",
@@ -252,9 +198,6 @@ export const ru = {
   footerContactEmail: "support@octopos.uz",
   footerFollowTitle: "Соцсети",
   footerQuickLinksTitle: "Информация",
-  footerQuickLinkFeatures: "Функции",
-  footerQuickLinkPricing: "Тарифы",
-  footerQuickLinkFaq: "Вопросы",
   footerQuickLinkTerms: "Условия",
   footerQuickLinkPrivacy: "Конфиденциальность",
   footerRightsReserved: "Все права защищены",
@@ -263,42 +206,13 @@ export const ru = {
   wizardTitle: "Создайте аккаунт Octopos",
   wizardSubtitle:
     "Расскажите о своём ресторане — подготовим персональное демо.",
-  wizardTitleStarter: "Начать бесплатный месяц",
-  wizardTitlePro: "Подписаться на Octopos ($30/мес)",
-  wizardTitleEnterprise: "Связаться с продажами",
-  wizardTitleGeneric: "Начать",
-  wizardPlanPrefix: "Выбранный план:",
-  wizardStepTemplate: "Шаг {current} из {total}",
-  wizardNameLabel: "Полное имя",
-  wizardNamePlaceholder: "напр., Иван Петров",
   wizardBusinessLabel: "Название ресторана",
   wizardBusinessPlaceholder: "напр., The Burger Joint",
-  wizardLocationsLabel: "Количество локаций",
-  wizardLocationsOption1: "1",
-  wizardLocationsOption2: "2–5",
-  wizardLocationsOption3: "5+",
-  wizardLocationsOption4: "Франшиза",
-  wizardCurrentPosLabel: "Текущая система (если есть)",
-  wizardCurrentPosPlaceholder: "напр., Бумага и ручка, Excel, Micros",
-  wizardPhoneLabel: "Номер телефона",
-  wizardPhonePlaceholder: "+7 900 000 0000",
-  wizardEmailLabel: "Email",
-  wizardEmailPlaceholder: "ivan@restaurant.com",
-  wizardTelegramLabel: "Telegram (необязательно)",
-  wizardTelegramPlaceholder: "@username",
-  wizardKakaoLabel: "KakaoTalk (необязательно)",
-  wizardKakaoPlaceholder: "ID",
 
-  wizardUsernameLabel: "Предпочтительный логин",
-  wizardUsernamePlaceholder: "username",
-  wizardPasswordLabel: "Предпочтительный пароль",
-  wizardPasswordPlaceholder: "Минимум 8 символов",
   wizardStartTrial: "Начать мгновенно",
   wizardProceed: "Нажмите, чтобы продолжить регистрацию...",
   wizardCreatingKitchen: "Создание вашей кухни...",
 
-  wizardBack: "Назад",
-  wizardNext: "Далее",
   wizardSubmit: "Отправить запрос",
   wizardSubmitting: "Обработка...",
   wizardClose: "Закрыть",
@@ -306,19 +220,7 @@ export const ru = {
   wizardErrorTitle: "Не удалось отправить",
   wizardErrorBody:
     "Упс! У нас возникла ошибка. Для быстрого решения напишите на support@octopos.uz",
-  wizardSuccessMessage:
-    "Готовим ваш демо-аккаунт. Мы скоро свяжемся и отправим данные для входа.",
-  wizardSuccessCta: "Готово",
 
-  wizardServiceStyleLabel: "Какой стиль обслуживания вам подходит?",
-  wizardServiceStyleOption0: "Выберите стиль...",
-  wizardServiceStyleOptionCafe: "Кафе / Кофейня",
-  wizardServiceStyleOptionBistro: "Бистро / Кэжуал",
-  wizardServiceStyleOptionQuick: "Быстрое обслуживание",
-  wizardServiceStyleOptionFull: "Полный сервис",
-  wizardServiceStyleOptionBar: "Бар / Ночной клуб",
-  wizardServiceStyleOptionMarket: "Ритейл / Маркет",
-  wizardServiceStyleOptionOther: "Другое",
 
   faqBadge: "FAQ",
   faqHeading: "Частые вопросы",
@@ -385,7 +287,6 @@ export const ru = {
 
   // Step labels
   stepLabel: "Шаг",
-  stepOf: "из",
 
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "Ежемесячно",
@@ -397,4 +298,45 @@ export const ru = {
   planBilledAnnually: "Оплата за год · −10%",
   planPerMonth: "/мес",
   planPerYear: "/год",
+  suiteBadge: "Набор приложений",
+  suiteHeading: "Пять приложений. Одна платформа.",
+  suiteBody: "Каждое приложение — лучшее в своём классе. Вместе они охватывают каждый шаг жизненного цикла заказа, используя единый вход, единое меню и единый источник данных.",
+  suiteGuestOne: "Заказ по QR для гостей",
+  suitePosOne: "Касса и план зала",
+  suiteKitchenOne: "Кухонный дисплей",
+  suiteOdsOne: "Экран выдачи и статусов",
+  suiteDashOne: "Панель управления",
+  journeyBadge: "Как проходит смена",
+  journeyHeading: "Один заказ, все точки, в синхроне",
+  journeyBody: "Проследите один заказ от телефона гостя до бэк-офиса. Каждое приложение Octopos автоматически передаёт его следующему — ни один тикет не теряется, без двойного ввода.",
+  journeyGuestTagline: "Заказ прямо за столом — без установки приложения",
+  journeyGuestBody: "Гости сканируют QR-код на столе, чтобы открыть актуальное меню, сделать заказ, позвать официанта и запросить счёт прямо со смартфона.",
+  journeyGuestB1: "QR-меню с заказом",
+  journeyGuestB2: "Вызов официанта и запрос счёта",
+  journeyGuestB3: "Отслеживание заказа в реальном времени",
+  journeyGuestB4: "Устанавливается как офлайн-PWA",
+  journeyPosTagline: "Центр управления залом",
+  journeyPosBody: "Официанты принимают заказы в зале, на доставку и навынос через быструю сетку, управляют планом зала и рассчитывают гостей с разделением счёта и печатью чеков.",
+  journeyPosB1: "Визуальный план зала и столов",
+  journeyPosB2: "Зал, доставка и навынос",
+  journeyPosB3: "Разделение, отмена и комплимент с указанием причины",
+  journeyPosB4: "Оплата наличными, картой и «потом»",
+  journeyKitchenTagline: "Кухонный дисплей, который держит темп",
+  journeyKitchenBody: "Заказы попадают на нужную станцию в момент оформления. Повара ведут тикеты от новых до готовых, с таймерами и звуковыми оповещениями о каждом новом заказе.",
+  journeyKitchenB1: "Умная маршрутизация по станциям",
+  journeyKitchenB2: "Новый → в работе → готово",
+  journeyKitchenB3: "Таймеры и звуковые оповещения",
+  journeyKitchenB4: "Контрастный макет для больших экранов",
+  journeyOdsTagline: "Экран выдачи, который видно через весь зал",
+  journeyOdsBody: "Полноэкранное табло показывает, что готовится и что готово. Новые готовые заказы подсвечиваются и подают сигнал, чтобы гость сразу понял, когда забрать.",
+  journeyOdsB1: "Полноэкранное табло «Готово»",
+  journeyOdsB2: "Подсветка и сигнал для готовых заказов",
+  journeyOdsB3: "Дорожки для зала, навынос и доставки",
+  journeyOdsB4: "Дневная и ночная темы для любого зала",
+  journeyDashTagline: "Бэк-офис, который связывает всё воедино",
+  journeyDashBody: "Каждый заказ попадает в Dash — аналитика в реальном времени, финансы, зарплата, склад и персонал по одной или многим точкам.",
+  journeyDashB1: "Аналитика выручки в реальном времени",
+  journeyDashB2: "Склад, финансы и зарплата",
+  journeyDashB3: "Роли и права сотрудников",
+  journeyDashB4: "Управление несколькими точками",
 } as const;
