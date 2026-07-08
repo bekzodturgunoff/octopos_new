@@ -35,6 +35,7 @@ const canonicalHref = Astro.site ? new URL(canonicalPath, Astro.site).toString()
 const HONEYBADGER_KEY = import.meta.env.PUBLIC_HONEYBADGER_API_KEY || '';
 const currentYear = new Date().getFullYear();
 const localeBase = `/${activeLang}`;
+const homePrefix = activeLang === DEFAULT_LANGUAGE ? '' : `/${activeLang}`;
 ---
 
 <html lang={activeLang}>
@@ -204,11 +205,11 @@ const localeBase = `/${activeLang}`;
             <div class="flex flex-col">
               <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-text/40 dark:text-brand-text-dark/40 mb-4" data-i18n="footerProductTitle">{t('footerProductTitle')}</h4>
               <nav class="flex flex-col gap-2.5" aria-label="Product links">
-                <a href={`${localeBase}/#app-guest`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductGuest">{t('footerProductGuest')}</a>
-                <a href={`${localeBase}/#app-pos`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductPos">{t('footerProductPos')}</a>
-                <a href={`${localeBase}/#app-kitchen`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductKds">{t('footerProductKds')}</a>
-                <a href={`${localeBase}/#app-ods`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductOds">{t('footerProductOds')}</a>
-                <a href={`${localeBase}/#app-dash`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductDash">{t('footerProductDash')}</a>
+                <a href={`${homePrefix}/#app-guest`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductGuest">{t('footerProductGuest')}</a>
+                <a href={`${homePrefix}/#app-pos`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductPos">{t('footerProductPos')}</a>
+                <a href={`${homePrefix}/#app-kitchen`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductKds">{t('footerProductKds')}</a>
+                <a href={`${homePrefix}/#app-ods`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductOds">{t('footerProductOds')}</a>
+                <a href={`${homePrefix}/#app-dash`} class="text-sm text-brand-text/70 dark:text-brand-text-dark/70 hover:text-brand-cta dark:hover:text-brand-cta transition-colors duration-200" data-i18n="footerProductDash">{t('footerProductDash')}</a>
               </nav>
             </div>
 

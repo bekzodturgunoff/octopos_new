@@ -258,8 +258,8 @@ const t = createT(currentLang);
       loading?.classList.add('hidden');
       try { form.classList.add('hidden'); } catch (_) {}
       if (successBox) {
-        successTitle.textContent = strings.common.successTitle || t('contactSuccessTitle');
-        successBody.textContent = strings.common.successBody || t('contactSuccessBody');
+        successTitle.textContent = strings.common.successTitle || 'Message sent';
+        successBody.textContent = strings.common.successBody || 'Thanks — our team will review your message and get back to you shortly.';
         successBox.classList.remove('hidden');
       } else {
         close();

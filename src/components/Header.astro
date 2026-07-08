@@ -11,7 +11,7 @@ const t = createT(currentLang);
 const isEn = currentLang === 'en';
 const prefix = isEn ? '' : `/${currentLang}`;
 const homeHref = prefix || '/';
-const featuresHref = `${prefix || '/'}#features`;
+const featuresHref = `${prefix || '/'}#suite`;
 const pricingHref = `${prefix || '/'}#pricing`;
 const faqHref = `${prefix || '/'}#faq`;
 const featuresPageHref = `${prefix}/features`;
@@ -46,7 +46,7 @@ const faqPageHref = `${prefix}/faq`;
           <label class="sr-only" for="mobile-lang-select">Language</label>
           <select id="mobile-lang-select" class="lang-select appearance-none rounded-full border border-brand-cta-text/20 bg-white/80 px-3 py-2 pr-9 text-xs font-semibold uppercase tracking-[0.25em] text-brand-text focus:outline-none focus:ring-2 focus:ring-brand-cta dark:bg-white/10 dark:text-brand-text-dark" aria-label="Language switcher">
             {languageOptions.map(({ value, label }) => (
-              <option value={value}>{label}</option>
+              <option value={value} selected={value === currentLang}>{label}</option>
             ))}
           </select>
           <svg class="pointer-events-none absolute right-3 top-1/2 h-3 w-3 -translate-y-1/2 text-brand-text/60 dark:text-brand-text-dark/60" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +55,6 @@ const faqPageHref = `${prefix}/faq`;
         </div>
       </div>
 
-      <!-- Desktop nav: anchor links to sections on index page (smooth scroll) -->
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-[0.35em] text-brand-text/80 dark:text-brand-text-dark/70" aria-label="Primary">
         <a href={featuresHref} data-scroll class="group relative transition-colors duration-300 hover:text-brand-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cta" data-i18n="navFeatures">
           <span class="inline-block">{t('navFeatures')}</span>
@@ -76,7 +75,7 @@ const faqPageHref = `${prefix}/faq`;
         <div class="relative">
           <select id="desktop-lang-select" class="lang-select appearance-none rounded-full border border-brand-cta-text/25 dark:border-brand-cta-text-dark/30 bg-white/70 px-4 py-2 pr-10 text-xs font-semibold uppercase tracking-[0.25em] text-brand-text shadow-sm transition focus:outline-none focus:ring-2 focus:ring-brand-cta dark:bg-white/10 dark:text-brand-text-dark" aria-label="Language switcher">
             {languageOptions.map(({ value, label }) => (
-              <option value={value}>{label}</option>
+              <option value={value} selected={value === currentLang}>{label}</option>
             ))}
           </select>
           <svg class="pointer-events-none absolute right-3 top-1/2 h-3 w-3 -translate-y-1/2 text-brand-text/60 dark:text-brand-text-dark/60" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -121,13 +120,11 @@ const faqPageHref = `${prefix}/faq`;
     </div>
   </div>
 
-  <!-- Mobile dropdown -->
   <div id="mobile-menu" class="md:hidden hidden px-4 sm:px-6">
     <nav class="mx-auto mt-3 flex max-w-7xl flex-col gap-2 rounded-3xl surface-surface px-4 py-5 text-base font-medium text-brand-text shadow-lg">
-    <!-- Mobile nav: full pages (sections not all present inline on mobile) -->
-  <a href={featuresPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFeatures">{t('navFeatures')}</a>
-  <a href={pricingPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navPricing">{t('navPricing')}</a>
-  <a href={faqPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFaq">{t('navFaq')}</a>
+      <a href={featuresPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFeatures">{t('navFeatures')}</a>
+      <a href={pricingPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navPricing">{t('navPricing')}</a>
+      <a href={faqPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFaq">{t('navFaq')}</a>
 
       <div class="rounded-2xl border border-brand-cta-text/12 bg-white/80 p-4 shadow-inner dark:border-brand-cta-text-dark/20 dark:bg-white/10">
         <div class="flex items-center justify-between gap-3">
@@ -373,7 +370,7 @@ const faqPageHref = `${prefix}/faq`;
     bindMenu();
     bindLanguage();
     (function bindDesktopScroll(){
-      const anchors = document.querySelectorAll('nav[aria-label="Primary"] a[data-scroll]');
+      const anchors = document.querySelectorAll('a[data-scroll]');
       anchors.forEach((a) => {
         if ((a)._boundScroll) return;
         a.addEventListener('click', (e) => {

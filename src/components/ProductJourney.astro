@@ -35,8 +35,8 @@ const stages = [
               <span class="h-8 sm:h-12 w-px bg-gradient-to-b from-brand-cta/50 to-transparent"></span>
             </div>
           )}
-          <div class="journey-stage reveal grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-14">
-            <div class={`stage-visual ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+          <div id={`app-${s.key.toLowerCase()}`} class="journey-stage reveal scroll-mt-24 grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-14">
+            <div class={`${i % 2 === 1 ? 'lg:order-2' : ''}`}>
               {s.mock === 'guest' && <GuestMock />}
               {s.mock === 'ods' && <OdsMock />}
               {s.img && (

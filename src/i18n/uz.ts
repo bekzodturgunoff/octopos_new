@@ -84,13 +84,13 @@ export const uz = {
 
   mobileHighlightsCtaHeading: "Operatsiyalaringizni yangilashga tayyormisiz?",
   mobileHighlightsCtaBody:
-    "Birinchi oyda barcha Octopos ilovalarini riskсиз sinab ko‘ring.",
+    "Birinchi oyda barcha Octopos ilovalarini risksiz sinab ko‘ring.",
   mobileHighlightsCtaButton: "Boshlash",
 
   mobileContactHeading: "Bog‘lanish",
   mobileContactSub: "Telefon yoki email orqali aloqada bo‘ling",
 
-  howBadge: "Onboarding",
+  howBadge: "Yoʻriqnoma",
   howHeading: "Uch qadamda ishga tushiring",
   howBody: "Octopos’ga o‘tish sodda va yo‘naltirilgan.",
 
@@ -105,7 +105,7 @@ export const uz = {
     "Jamoa sodda grid interfeysi orqali darhol buyurtma qabul qila boshlaydi.",
 
   howStep3Tag: "Pishiring",
-  howStep3Title: "Kitchen’ni faollashtiring",
+  howStep3Title: "Oshxonani faollashtiring",
   howStep3Body:
     "Oshxona displeyini o‘rnating va buyurtmalar kechikmasdan oqishini kuzating.",
 
@@ -117,11 +117,11 @@ export const uz = {
   testimonialsCard1Author: "Alex M",
 
   testimonialsCard2Quote:
-    '"Stansiyalar bo‘yicha marshrutlash hammasini o‘zgartirdi. Ichimliklar barга, taomlar oshxonaga boradi — chalkashlik va qichqiriq yo‘q."',
+    '"Stansiyalar bo‘yicha marshrutlash hammasini o‘zgartirdi. Ichimliklar barga, taomlar oshxonaga boradi — chalkashlik va qichqiriq yo‘q."',
   testimonialsCard2Author: "Sarah J",
 
   testimonialsCard3Quote:
-    '"Dash hisobotlari aynan keraklisini beradi — foyда, eng yaxshi sotuvlar va trendlar. Judayam foydali."',
+    '"Dash hisobotlari aynan keraklisini beradi — foyda, eng yaxshi sotuvlar va trendlar. Judayam foydali."',
   testimonialsCard3Author: "David L",
 
   testimonialsCard4Quote:
@@ -305,38 +305,53 @@ export const uz = {
   suiteBadge: "Ilovalar toʻplami",
   suiteHeading: "Beshta ilova. Bitta platforma.",
   suiteBody: "Har bir ilova oʻz sohasida eng yaxshisi. Birgalikda ular buyurtma hayotiy siklining har bir bosqichini qamrab oladi — yagona login, menyu va maʼlumot manbasini baham koʻradi.",
+  suiteGuestName: "Mehmon",
   suiteGuestOne: "Mehmonlar uchun QR orqali buyurtma",
+  suitePosName: "POS",
   suitePosOne: "Kassa va zal rejasi",
+  suiteKitchenName: "Oshxona",
   suiteKitchenOne: "Oshxona displey tizimi",
+  suiteOdsName: "Buyurtma ekrani",
   suiteOdsOne: "Berish va holat ekrani",
+  suiteDashName: "Dash",
   suiteDashOne: "Boshqaruv paneli",
   journeyBadge: "Smena qanday kechadi",
   journeyHeading: "Bitta buyurtma, barcha nuqtalar, sinxron",
   journeyBody: "Bitta buyurtmani mehmon telefonidan orqa ofisgacha kuzating. Har bir Octopos ilovasi uni keyingisiga avtomatik uzatadi — hech bir tiket yoʻqolmaydi, ikki marta kiritish yoʻq.",
+  journeyGuestStage: "Mehmon",
+  journeyGuestName: "Mehmon",
   journeyGuestTagline: "Stol ustida buyurtma — ilova oʻrnatmasdan",
   journeyGuestBody: "Mehmonlar stoldagi QR-kodni skanerlab, jonli menyuni koʻradi, buyurtma beradi, ofitsiantni chaqiradi va hisobni telefonidan soʻraydi.",
   journeyGuestB1: "QR orqali buyurtma menyusi",
   journeyGuestB2: "Ofitsiant chaqirish va hisob soʻrash",
   journeyGuestB3: "Buyurtmani real vaqtda kuzatish",
   journeyGuestB4: "Oflayn PWA sifatida oʻrnatiladi",
+  journeyPosStage: "POS",
+  journeyPosName: "POS",
   journeyPosTagline: "Zal boshqaruvining markazi",
   journeyPosBody: "Ofitsiantlar zal, yetkazib berish va olib ketish buyurtmalarini tez panelda qabul qiladi, zal rejasini boshqaradi va hisobni boʻlish hamda chek chop etish bilan yakunlaydi.",
   journeyPosB1: "Vizual zal va stol rejasi",
   journeyPosB2: "Zal, yetkazish va olib ketish",
   journeyPosB3: "Sabab bilan boʻlish, bekor qilish va komp",
   journeyPosB4: "Naqd, karta va keyin toʻlash",
+  journeyKitchenStage: "Oshxona",
+  journeyKitchenName: "Oshxona",
   journeyKitchenTagline: "Liniyani toʻxtatmaydigan oshxona displeyi",
   journeyKitchenBody: "Buyurtmalar berilishi bilan kerakli stansiyaga yoʻnaltiriladi. Oshpazlar tiketlarni yangidan tayyorgacha olib boradi, har bir yangi buyurtma uchun taymer va ovozli ogohlantirish bilan.",
   journeyKitchenB1: "Aqlli stansiya yoʻnaltirish",
   journeyKitchenB2: "Yangi → jarayonda → tayyor",
   journeyKitchenB3: "Tayyorlash taymerlari va ovozli signal",
   journeyKitchenB4: "Katta ekran uchun kontrastli koʻrinish",
+  journeyOdsStage: "Buyurtma ekrani",
+  journeyOdsName: "Buyurtma ekrani (ODS)",
   journeyOdsTagline: "Zalning narigi chetidan koʻrinadigan berish ekrani",
   journeyOdsBody: "Butun ekranli tablo nima tayyorlanayotgani va nima tayyorligini koʻrsatadi. Yangi tayyor buyurtmalar yonadi va signal beradi, shunda mehmon qachon olishni darhol biladi.",
   journeyOdsB1: "Butun ekranli «Tayyor» tablosi",
   journeyOdsB2: "Tayyor buyurtmalar uchun yonish va signal",
   journeyOdsB3: "Zal, olib ketish va yetkazish yoʻlaklari",
   journeyOdsB4: "Har qanday xona uchun kunduzgi va tungi mavzu",
+  journeyDashStage: "Dash",
+  journeyDashName: "Dash",
   journeyDashTagline: "Hammasini bogʻlaydigan orqa ofis",
   journeyDashBody: "Har bir buyurtma Dashga yigʻiladi — real vaqtli tahlil, moliya, ish haqi, ombor va xodimlar bitta yoki koʻplab filiallar boʻyicha.",
   journeyDashB1: "Real vaqtli daromad tahlili",

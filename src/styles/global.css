@@ -13,6 +13,7 @@
 
 html {
   font-family: "Inter", system-ui, sans-serif;
+  scroll-behavior: smooth;
 }
 
 :root {
@@ -784,49 +785,6 @@ cap-widget {
   transition:
     background-color var(--motion-speed-fast) ease,
     color var(--motion-speed-fast) ease;
-}
-
-/* Product showcase — the 5-app "order journey" (ProductJourney) */
-
-.stage-visual {
-  position: relative;
-  border-radius: 24px;
-  padding: clamp(0.75rem, 2.2vw, 1.5rem);
-  background: rgba(var(--color-white-rgb) / 0.5);
-  border: 1px solid rgba(var(--color-white-rgb) / 0.5);
-  box-shadow: 0 40px 120px -60px rgba(var(--color-green-dark-rgb) / 0.5);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  overflow: hidden;
-}
-.stage-visual::after {
-  content: "";
-  position: absolute;
-  inset: auto -20% -40% -20%;
-  height: 60%;
-  background: radial-gradient(
-    circle,
-    color-mix(in oklch, var(--color-brand-cta) 42%, transparent) 0%,
-    transparent 70%
-  );
-  opacity: 0.22;
-  filter: blur(32px);
-  pointer-events: none;
-  z-index: 0;
-}
-.stage-visual > * {
-  position: relative;
-  z-index: 1;
-}
-.stage-visual img {
-  display: block;
-  width: 100%;
-  border-radius: 14px;
-}
-.dark .stage-visual {
-  background: color-mix(in oklch, var(--color-surface) 70%, transparent);
-  border-color: var(--color-border-soft);
-  box-shadow: 0 48px 140px -64px rgba(0, 0, 0, 0.75);
 }
 
 /* Phone bezel (Guest mockup) */
