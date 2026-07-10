@@ -101,61 +101,10 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
       free: L('planFree'),
     };
 
-    // --- currency detection (timezone > locale region > language) ---
-    const userLocale = (navigator.languages && navigator.languages[0]) || navigator.language || 'en-US';
-    const langToCurrency = { en: 'USD', ko: 'KRW', ru: 'RUB', uz: 'UZS' };
-    const fallbackRates = { KRW: 1400, UZS: 12175, RUB: 95 };
-    let currency = langToCurrency[userLocale.split('-')[0]] || 'USD';
-    try {
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
-      if (/tashkent|uzbekistan/.test(tz)) currency = 'UZS';
-      else if (/seoul|korea/.test(tz)) currency = 'KRW';
-      else if (/moscow|europe\/saint_petersburg|europe\/minsk/.test(tz)) currency = 'RUB';
-    } catch (e) {}
-    if (currency === 'USD') {
-      const region = (userLocale.split('-')[1] || '').toUpperCase();
-      if (region === 'UZ') currency = 'UZS';
-      else if (region === 'KR') currency = 'KRW';
-      else if (region === 'RU' || region === 'BY') currency = 'RUB';
-    }
-
-    const prettyPrice = (v) =>
-      v >= 1e6 ? Math.floor(v / 1e4) * 1e4 : v >= 1e5 ? Math.floor(v / 1e3) * 1e3 : v >= 1e4 ? Math.floor(v / 100) * 100 : Math.round(v);
-    const fmt = (v) => {
-      try {
-        return new Intl.NumberFormat(userLocale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(v);
-      } catch (e) {
-        return `${Math.round(v).toLocaleString()} ${currency}`;
-      }
-    };
-
-    let ratePromise = null;
-    const getRate = () => {
-      if (currency === 'USD') return Promise.resolve(1);
-      if (!ratePromise) {
-        ratePromise = fetch(`https://api.exchangerate.host/convert?from=USD&to=${currency}&amount=1`, { cache: 'no-store' })
-          .then((r) => r.json())
-          .then((d) => (d && d.result ? d.result : fallbackRates[currency] || 1))
-          .catch(() => fallbackRates[currency] || 1);
-      }
-      return ratePromise;
-    };
-
-    async function applyCurrency() {
-      if (currency === 'USD') return; // USD already shown via data-display
-      const rate = await getRate();
-      grid.querySelectorAll('.price-amount').forEach((el) => {
-        const usd = Number(el.dataset.usd || 0);
-        if (usd) el.textContent = fmt(prettyPrice(usd * rate));
-      });
-    }
-
     function paint() {
       grid.innerHTML = renderPlansHtml(plans, cycle, labels);
-      applyCurrency();
     }
 
-    // Billing-cycle toggle
     document.querySelectorAll('[data-cycle]').forEach((btn) => {
       btn.addEventListener('click', () => {
         cycle = btn.getAttribute('data-cycle');
@@ -180,7 +129,5 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
         }
       })
       .catch(() => {});
-
-    applyCurrency();
   }
 </script>
