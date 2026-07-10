@@ -1,8 +1,23 @@
 ---
 const items = [
-  { name: 'Beef Pho', desc: 'Rice noodles · herbs', price: '$12', dot: 'bg-amber-400' },
-  { name: 'Spring Rolls', desc: 'Crispy · sweet chili', price: '$6', dot: 'bg-rose-400' },
-  { name: 'Iced Latte', desc: 'Double shot', price: '$4', dot: 'bg-emerald-400' },
+  {
+    name: 'Beef Pho', desc: 'Rice noodles · herbs', price: '$12',
+    dot: 'bg-amber-400', ink: 'text-amber-900',
+    // soup bowl with steam
+    icon: '<path d="M4 12h16"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M8.5 8c.5-.8.5-1.6 0-2.4M12 8c.5-.8.5-1.6 0-2.4M15.5 8c.5-.8.5-1.6 0-2.4"/>',
+  },
+  {
+    name: 'Spring Rolls', desc: 'Crispy · sweet chili', price: '$6',
+    dot: 'bg-rose-400', ink: 'text-rose-900',
+    // fresh leaf
+    icon: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8a10 10 0 0 1-9 8z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
+  },
+  {
+    name: 'Iced Latte', desc: 'Double shot', price: '$4',
+    dot: 'bg-emerald-400', ink: 'text-emerald-900',
+    // to-go cup with steam
+    icon: '<path d="M8 3c.4.5.4 1 0 1.6M12 3c.4.5.4 1 0 1.6M16 3c.4.5.4 1 0 1.6"/><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M4.5 8h15"/>',
+  },
 ];
 ---
 <div class="phone-frame">
@@ -20,7 +35,7 @@ const items = [
       </header>
 
       <div class="flex gap-1.5 px-4 pb-2 text-[0.6rem]">
-        <span class="rounded-full bg-brand-cta px-2 py-0.5 font-semibold text-brand-cta-text">Popular</span>
+        <span class="rounded-full bg-brand-cta px-2 py-0.5 font-semibold text-dark-green">Popular</span>
         <span class="rounded-full bg-neutral px-2 py-0.5">Mains</span>
         <span class="rounded-full bg-neutral px-2 py-0.5">Drinks</span>
       </div>
@@ -28,20 +43,22 @@ const items = [
       <div class="flex-1 space-y-2 overflow-hidden px-3 py-1">
         {items.map((it) => (
           <div class="flex items-center gap-2.5 rounded-2xl bg-surface-200 p-2 dark:bg-surface-400">
-            <span class={`h-10 w-10 flex-shrink-0 rounded-xl ${it.dot}/70`}></span>
+            <span class={`inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${it.dot}/70 ${it.ink}`}>
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" set:html={it.icon} />
+            </span>
             <div class="min-w-0 flex-1">
               <div class="truncate text-xs font-semibold">{it.name}</div>
               <div class="truncate text-[0.62rem] text-brand-text/55 dark:text-brand-text-dark/55">{it.desc}</div>
             </div>
             <div class="text-xs font-semibold">{it.price}</div>
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-cta text-brand-cta-text">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-cta text-dark-green">
               <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
             </span>
           </div>
         ))}
       </div>
 
-      <div class="m-3 flex items-center justify-between rounded-2xl bg-brand-cta px-4 py-3 text-brand-cta-text">
+      <div class="m-3 flex items-center justify-between rounded-2xl bg-brand-cta px-4 py-3 text-dark-green">
         <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] opacity-80">2 items</span>
         <span class="text-sm font-bold">View cart · $22</span>
       </div>

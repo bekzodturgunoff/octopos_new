@@ -9,7 +9,7 @@ const t = createT(currentLang);
 <div id="contact-wizard" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
   <div class="absolute inset-0 bg-black/40 backdrop-blur-sm dark:bg-black/70"></div>
   <div class="relative mx-auto my-10 max-w-lg px-4">
-    <div role="dialog" aria-modal="true" class="rounded-3xl border bg-white dark:bg-[var(--color-surface-soft)] p-6 sm:p-7 md:p-8 shadow-2xl dark:border-white/20">
+    <div role="dialog" aria-modal="true" class="rounded-3xl border bg-white dark:bg-[var(--color-surface-soft)] p-5 md:p-8 shadow-2xl dark:border-white/20">
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
           <h3 id="contact-title" class="text-xl font-semibold text-[var(--color-brand-text)]"></h3>
@@ -28,21 +28,21 @@ const t = createT(currentLang);
       <form id="contact-form" class="mt-6 space-y-4">
         <div>
           <label for="contact-name" class="block text-sm font-medium text-[var(--color-brand-text)]">{t('contactNameLabel')}</label>
-          <input id="contact-name" name="name" type="text" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:placeholder:text-gray-400" placeholder={t('contactNamePlaceholder')} />
+          <input id="contact-name" name="name" type="text" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-surface-300 dark:text-white dark:placeholder:text-gray-400" placeholder={t('contactNamePlaceholder')} />
         </div>
         <div>
           <label for="contact-email" class="block text-sm font-medium text-[var(--color-brand-text)]">{t('contactEmailLabel')}</label>
-          <input id="contact-email" name="email" type="email" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:placeholder:text-gray-400" placeholder={t('contactEmailPlaceholder')} />
+          <input id="contact-email" name="email" type="email" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-surface-300 dark:text-white dark:placeholder:text-gray-400" placeholder={t('contactEmailPlaceholder')} />
         </div>
         <div>
           <label for="contact-message" id="contact-message-label" class="block text-sm font-medium text-[var(--color-brand-text)]">{t('contactMessageLabelSales')}</label>
-          <textarea id="contact-message" name="message" rows="4" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:placeholder:text-gray-400" placeholder={t('contactMessagePlaceholderSales')} ></textarea>
+          <textarea id="contact-message" name="message" rows="4" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-surface-300 dark:text-white dark:placeholder:text-gray-400" placeholder={t('contactMessagePlaceholderSales')} ></textarea>
         </div>
         <div>
           <label for="contact-image" class="block text-sm font-medium text-[var(--color-brand-text)]">{t('contactImageLabel')}</label>
           <div class="mt-2 flex items-center gap-3">
             <input id="contact-image" name="image" type="file" accept="image/*" class="sr-only" aria-describedby="contact-image-help" />
-            <label for="contact-image" id="contact-image-btn" class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 bg-white text-sm font-medium text-brand-text/80 dark:bg-neutral-800 dark:text-brand-text-dark/80 hover:bg-brand-cta/5 cursor-pointer">{t('contactImageButton')}</label>
+            <label for="contact-image" id="contact-image-btn" class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 bg-white text-sm font-medium text-brand-text/80 dark:bg-surface-300 dark:text-brand-text-dark/80 hover:bg-brand-cta/5 cursor-pointer">{t('contactImageButton')}</label>
             <span id="contact-image-filename" class="text-sm text-brand-text/70 dark:text-brand-text-dark/70"></span>
           </div>
           <p id="contact-image-help" class="mt-2 text-xs text-brand-text/60 dark:text-brand-text-dark/60">{t('contactImageHelp')}</p>

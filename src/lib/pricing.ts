@@ -26,6 +26,7 @@ export interface Plan {
 }
 
 export const POPULAR_PLAN = "Growth";
+export const POPULAR_POSITION = 3;
 
 export const FALLBACK_PLANS: Plan[] = [
   {
@@ -150,6 +151,7 @@ export interface PlanLabels {
   billedAnnually: string;
   perMonth: string;
   perYear: string;
+  free: string;
 }
 export const DEFAULT_LABELS: PlanLabels = {
   startFree: "Start free",
@@ -159,51 +161,56 @@ export const DEFAULT_LABELS: PlanLabels = {
   billedAnnually: "Billed annually · save 10%",
   perMonth: "/mo",
   perYear: "/yr",
+  free: "Free",
 };
 
 function priceHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   const price = plan.prices.find((p) => p.billingCycle === cycle) ?? plan.prices[0];
   const amount = price?.value.majorAmount ?? 0;
   if (amount === 0) {
-    return `<div class="mt-4 text-3xl sm:text-4xl font-bold leading-none text-brand-cta-text dark:text-brand-text-dark">Free</div>
-      <div class="mt-2 text-sm text-brand-text/60 dark:text-brand-text-dark/60">${esc(L.noCard)}</div>`;
+    return `<div class="text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight text-brand-text dark:text-brand-text-dark">${esc(L.free)}</div>
+      <div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.noCard)}</div>`;
   }
   const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
-  const note = cycle === "yearly" ? `<div class="mt-2 text-sm text-brand-text/60 dark:text-brand-text-dark/60">${esc(L.billedAnnually)}</div>` : "";
-  return `<div class="mt-4 flex items-baseline gap-1 whitespace-nowrap">
-      <span class="price-amount text-2xl sm:text-3xl font-bold leading-none tracking-tight tabular-nums text-brand-cta-text dark:text-brand-text-dark" data-usd="${amount}" data-display="${esc(price!.value.display)}">${esc(price!.value.display)}</span>
-      <span class="text-sm font-normal text-brand-text/60 dark:text-brand-text-dark/60">${esc(suffix)}</span>
+  const note = cycle === "yearly" ? `<div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.billedAnnually)}</div>` : "";
+  return `<div class="flex flex-wrap items-baseline gap-x-1.5">
+      <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-brand-text dark:text-brand-text-dark" data-usd="${amount}" data-display="${esc(price!.value.display)}">${esc(price!.value.display)}</span>
+      <span class="text-sm font-medium text-brand-text/55 dark:text-brand-text-dark/55">${esc(suffix)}</span>
     </div>${note}`;
 }
 
 const QUANTITY = /\d|unlimited|up to|max\b/i;
 
+function featureLi(f: Feature): string {
+  const showDesc = f.description && QUANTITY.test(f.description);
+  return `<li class="flex items-start gap-2.5">${CHECK}<span class="text-brand-text/85 dark:text-brand-text-dark/85"><span class="font-medium text-brand-text dark:text-brand-text-dark">${esc(f.name)}</span>${
+    showDesc ? ` <span class="opacity-60">— ${esc(f.description)}</span>` : ""
+  }</span></li>`;
+}
+
 function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
-  const popular = plan.name === POPULAR_PLAN;
+  const popular = plan.name === POPULAR_PLAN || plan.position === POPULAR_POSITION;
   const isFree = (plan.prices.find((p) => p.billingCycle === cycle)?.value.majorAmount ?? 0) === 0;
-  const ring = popular ? " ring-2 ring-brand-cta/60" : "";
-  const ribbon = popular
-    ? `<span class="pro-ribbon px-3 py-1 text-xs font-semibold">${esc(L.mostPopular)}</span>`
+
+  const cardCls = popular
+    ? "card relative flex flex-col p-6 ring-2 ring-brand-cta shadow-[0_44px_90px_-52px_rgba(20,60,20,0.5)] dark:shadow-[0_44px_90px_-44px_rgba(0,0,0,0.85)]"
+    : "card flex flex-col p-6";
+  const badge = popular
+    ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-bright-green px-4 py-1 text-xs font-semibold text-dark-green shadow-md">${esc(L.mostPopular)}</span>`
     : "";
+  const nameCls = popular
+    ? "text-xs font-semibold uppercase tracking-[0.3em] text-dark-green dark:text-brand-cta"
+    : "text-xs font-semibold uppercase tracking-[0.3em] text-brand-text/50 dark:text-brand-text-dark/50";
   const btnClass = popular ? "pro-cta" : "btn-ghost";
   const cta = isFree ? L.startFree : L.getStarted;
-  const features = plan.features
-    .map((f) => {
-      const showDesc = f.description && QUANTITY.test(f.description);
-      return `<li class="flex items-start gap-2.5">${CHECK}<span class="text-brand-text/85 dark:text-brand-text-dark/85"><span class="font-medium text-brand-text dark:text-brand-text-dark">${esc(f.name)}</span>${
-        showDesc ? ` <span class="opacity-60">— ${esc(f.description)}</span>` : ""
-      }</span></li>`;
-    })
-    .join("");
-  return `<div class="surface-card flex flex-col p-6 text-left text-brand-text dark:text-brand-text-dark${ring}">
-    <div class="flex items-center justify-between gap-2">
-      <div class="text-xs font-semibold uppercase tracking-[0.3em] text-brand-cta-text dark:text-brand-cta-text-dark">${esc(plan.name)}</div>
-      ${ribbon}
-    </div>
-    ${priceHtml(plan, cycle, L)}
-    <p class="mt-3 min-h-[3rem] text-sm leading-relaxed text-brand-text/70 dark:text-brand-text-dark/70">${esc(plan.description)}</p>
+
+  return `<div class="${cardCls} text-left text-brand-text dark:text-brand-text-dark">
+    ${badge}
+    <div class="${nameCls}">${esc(plan.name)}</div>
+    <div class="mt-4 min-h-[4.25rem]">${priceHtml(plan, cycle, L)}</div>
+    <p class="mt-1 min-h-[4.5rem] text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65">${esc(plan.description)}</p>
     <button type="button" data-plan-trigger="${esc(plan.name.toLowerCase())}" class="${btnClass} mt-6 w-full py-3 text-sm font-semibold">${esc(cta)}</button>
-    <ul class="mt-6 space-y-2 border-t border-brand-cta/10 pt-6 text-sm leading-snug">${features}</ul>
+    <ul class="mt-7 space-y-2.5 border-t border-border-secondary pt-7 text-sm leading-snug">${plan.features.map(featureLi).join("")}</ul>
   </div>`;
 }
 

@@ -1,0 +1,22 @@
+---
+interface Props {
+  color?: 'green' | 'yellow' | 'blue' | 'neutral' | 'red';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { color = 'neutral', class: extra = '', ...rest } = Astro.props;
+
+const base = 'font-semibold text-sm rounded-full max-w-fit px-2.5 py-1';
+
+const colors = {
+  green: 'bg-bright-green text-dark-green',
+  yellow: 'bg-bright-yellow text-dark-yellow',
+  blue: 'text-dark-blue bg-bright-blue',
+  neutral: 'bg-neutral',
+  red: 'bg-error-bright text-on-error-bright',
+};
+
+const cls = [base, colors[color], extra].filter(Boolean).join(' ');
+---
+<span class={cls} {...rest}><slot /></span>

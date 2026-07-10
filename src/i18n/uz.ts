@@ -5,6 +5,12 @@ export const uz = {
   navFaq: "SAVOLLAR",
   navThemeToggle: "Mavzuni almashtirish",
 
+  seoTitle: "Octopos — restoranni avtomatlashtirish: POS, oshxona ekrani, QR menyu",
+  seoDescription:
+    "Oʻzbekiston va Markaziy Osiyo restoran va kafelari uchun avtomatlashtirish platformasi — POS, oshxona ekrani, QR menyu, buyurtmalar tablosi va analitika. Bepul boshlang.",
+  seoKeywords:
+    "restoran avtomatlashtirish, restoran uchun dastur, kafe uchun dastur, POS tizim, kassa dasturi, oshxona ekrani, QR menyu, restoran dasturi Oʻzbekiston, POS Toshkent, umumiy ovqatlanish dasturi, restoran avtomatlashtirish Markaziy Osiyo",
+
   heroBadge: "Restoran uchun operatsion tizim",
   heroHeading: "Butun restoraningizni bitta platformada boshqaring",
   heroBody: "Beshta bogʻlangan ilova — Guest, POS, Kitchen, Order Display va Dash — har bir buyurtmani stol QR-kodini birinchi skanerlashdan yakuniy hisobotgacha xizmat davomida sinxron olib boradi.",
@@ -137,6 +143,10 @@ export const uz = {
   pricingBody:
     "Yashirin to‘lovlar yo‘q. Chalkash darajalar yo‘q. Hammasi ichida.",
 
+  pricingHelpHeading: "Franshiza yuritasizmi yoki sozlashda yordam kerakmi?",
+  pricingHelpBody:
+    "Barcha joylar bo‘yicha menyu, inventar va hisobotlarni markazlashtiramiz — hamda menyuni raqamlashtirish, zal rejasini chizish va xodimlarni o‘qitishda yordam beramiz.",
+
   pricingStarterCta: "Bepul sinovni boshlang",
 
 
@@ -168,20 +178,8 @@ export const uz = {
   contactSuccessCta: "Tugatish",
   contactImageRemove: "Rasmni olib tashlash",
 
-  pricingEnterpriseTitle: "Ko‘p joylar",
-  pricingEnterpriseRibbon: "Maxsus",
-  pricingEnterpriseHeading: "Franshiza yuritasizmi?",
-  pricingEnterpriseBody:
-    "Barcha joylar bo‘yicha menyu, inventar va hisobotlarni markazlashtiring.",
   pricingEnterpriseCta: "Sotuv bilan bog‘lanish",
 
-  pricingImplementTag: "Mos onboarding kerakmi?",
-  pricingImplementHeading: "Sozlashda yordam kerakmi?",
-  pricingImplementBody:
-    "Menyuni raqamlashtirish, zal rejasini chizish va xodimlarni o‘qitishda yordam beramiz.",
-  pricingImplementB1: "Menyu raqamlashtirish xizmati",
-  pricingImplementB2: "Uskuna bo‘yicha tavsiyalar",
-  pricingImplementB3: "Xodimlar uchun treninglar",
 
   pricingFinalHeading: "Restorani zamonaviylashtirishga tayyormisiz?",
   pricingFinalCta: "Bugun Octopos oling",
@@ -251,43 +249,92 @@ export const uz = {
 
   termsBadge: "Huquqiy",
   termsHeading: "Xizmat ko‘rsatish shartlari",
+
+  termsEffective: "Oxirgi yangilanish: 2026-yil 10-iyul",
   termsIntro:
-    "Bu shartlar Octopos platformaga qanday kirish berishini va jamoalardan nimalar kutilishini tushuntiradi. Matn oddiy yozilgan, shuning uchun operatorlar huquqiy lug‘atsiz ham o‘qib chiqishi mumkin.",
-  termsSection1Title: "1. Akkauntlar va kirish",
+    "Ushbu Foydalanish shartlari («Shartlar») Octopos veb-saytlari va ilovalari — Guest, POS, Kitchen, Order Display va Dash — hamda tegishli xizmatlardan (birgalikda — «Xizmatlar») foydalanishingizni tartibga soladi. Xizmatlardan foydalanish orqali siz ushbu Shartlarni qabul qilasiz. Rozi boʻlmasangiz, Xizmatlardan foydalanmang.",
+  termsSection1Title: "1. Qabul qilish va qoʻllanish doirasi",
   termsSection1Body:
-    "Har bir restoran uchun alohida loginlar yaratiladi. Ularni xavfsiz saqlash va ruxsatsiz kirishdan shubhalansangiz bizga xabar berish sizning zimangizda. Bir nechta lokatsiyani boshqarayotgan bo‘lsangiz, support@octopos.uz manziliga yozib SSO yoki batafsil rollarni so‘rashingiz mumkin.",
-  termsSection2Title: "2. To‘g‘ri foydalanish",
+    "Ushbu Shartlar siz bilan Octopos oʻrtasidagi majburiy kelishuvdir. Ular octopos.uz saytiga kirganingizda va istalgan Octopos mahsulotidan foydalanganingizda qoʻllanadi. Ayrim Xizmatlar uchun qoʻshimcha shartlar boʻlishi mumkin; ular ushbu Shartlar bilan birga amal qiladi, ziddiyat boʻlsa oʻsha Xizmat uchun qoʻshimcha shartlar ustuvor boʻladi.",
+  termsSection2Title: "2. Biz kimmiz",
   termsSection2Body:
-    "Octoposni joylaringizni boshqarish uchun ishlating. Infratuzilmani sinash, kirishni qayta sotish yoki bildirishnomalar orqali haqoratomuz xabarlar jo‘natish taqiqlanadi. Platformani yoki boshqa mijozlarni xavf ostiga qo‘yadigan akkauntlar vaqtincha to‘xtatilishi mumkin.",
-  termsSection3Title: "3. To‘lovlar",
+    "Xizmatlar Octopos Soft MChJ tomonidan taqdim etiladi — Oʻzbekiston Respublikasi qonunchiligiga muvofiq Navoiy koʻchasi, 12, Namangan shahri, 160100, Oʻzbekiston manzilida roʻyxatdan oʻtgan («Octopos», «biz»). Biz bilan support@octopos.uz orqali bogʻlanishingiz mumkin.",
+  termsSection3Title: "3. Octopos Xizmatlari",
   termsSection3Body:
-     "Starter rejasi birinchi oy bepul. Pullik rejalar har oy yangilanadi va yetti kun oldin bekor qilinishi mumkin. Uskuna xaridlari alohida hisob-faktura bilan yuboriladi. Offline to‘lov kerak bo‘lsa, billing@octopos.uz ga yozing.",
-  termsSection4Title: "4. Ma’lumotlar kimga tegishli",
+    "Octopos — restoran uchun yaxlit platforma: Guest (QR menyu va mustaqil buyurtma), POS (kassa va zalni boshqarish), Kitchen (oshxona ekrani), Order Display (buyurtma tayyorligi tablosi) va Dash (bek-ofis: tahlil, ombor, moliya va xodimlar). Biz Xizmatlarni yaxshilash uchun imkoniyatlarni qoʻshishimiz, oʻzgartirishimiz yoki toʻxtatishimiz mumkin.",
+  termsSection4Title: "4. Hisoblar va kirish",
   termsSection4Body:
-    "Octoposda saqlanadigan menyu, inventar, savdo va mehmon ma’lumotlari sizga tegishli. Biz ular ustida faqat xizmatni taqdim etish va yaxshilash uchun ishlaymiz. So‘rovga binoan besh ish kuni ichida ma’lumotlarni ko‘chma formatda yuboramiz.",
-  termsSection5Title: "5. Yangilanishlar",
+    "Aksariyat Xizmatlardan foydalanish uchun muassasangiz uchun hisob yaratasiz. Roʻyxatdan oʻtish maʼlumotlarining toʻgʻriligi, hisob maʼlumotlaringiz xavfsizligi hamda hisobingiz va xodim loginlari ostidagi barcha harakatlar uchun siz javobgarsiz. Ruxsatsiz kirishga shubha qilsangiz, support@octopos.uz manziliga xabar bering. Siz ushbu Shartlarni tuzishga va biznes yuritishga qonuniy haqli boʻlishingiz kerak.",
+  termsSection5Title: "5. Bepul davr, tariflar va toʻlov",
   termsSection5Body:
-    "Biz tez yangilanamiz. Agar o‘zgarishlar foydalanishingizga sezilarli ta’sir etsa, billing kontaktini email orqali ogohlantiramiz. Octoposdan foydalanishni davom ettirsangiz, yangilangan shartlarni qabul qilgan bo‘lasiz.",
+    "Yangi muassasalar birinchi oyni bepul boshlashi mumkin. Pulli tariflar bekor qilinmaguncha har oy uzaytiriladi; hisobingiz orqali yoki biz bilan bogʻlanib, oqilona muddatda bekor qilishingiz mumkin. Narxlar toʻlov paytida koʻrsatiladi va tarif, valyuta hamda hududga qarab farq qilishi mumkin; jihozlar alohida hisob-kitob qilinadi. Narxlar oldindan xabar berilgan holda oʻzgarishi va keyingi hisob-kitob davridan kuchga kirishi mumkin.",
+  termsSection6Title: "6. Maqbul foydalanish",
+  termsSection6Body:
+    "Xizmatlardan muassasangizni qonuniy yuritish uchun foydalaning. Quyidagilar taqiqlanadi: qonunni buzish; Xizmatlar yoki ularning xavfsizligini tekshirish, buzish yoki teskari muhandislik qilish; roziligimizsiz uchinchi shaxslarga qayta sotish yoki kirish berish; zararli kod yuklash; kanallarimiz orqali haqoratli, firibgar yoki huquqbuzar kontent yuborish. Xizmatlar, boshqa mijozlar yoki uchinchi shaxslar uchun xavf tugʻdiradigan foydalanishni cheklashimiz yoki toʻxtatishimiz mumkin.",
+  termsSection7Title: "7. Kontentingiz va maʼlumotlaringiz",
+  termsSection7Body:
+    "Octopos’ga joylaydigan kontent — menyu, ombor, buyurtmalar, savdo va mehmon maʼlumotlari — sizniki boʻlib qoladi. Ushbu kontentni Xizmatlarni taqdim etish uchun joylashtirish va qayta ishlashga zarur huquqlarni bizga berasiz. Shaxsiy maʼlumotlarni Maxfiylik siyosatimizga muvofiq qayta ishlaymiz. Yuklaydigan kontentga huquqingiz boʻlishi va muassasangiz hamda mehmonlaringizga oid qonunlarga rioya qilish siz zimmangizda.",
+  termsSection8Title: "8. Uchinchi tomon integratsiyalari",
+  termsSection8Body:
+    "Xizmatlar siz yoqadigan uchinchi tomon vositalariga (masalan, toʻlovlar, yetkazib berish, xabarlar yoki hisob) ulanishi mumkin. Bunday vositalar oʻz shartlari bilan tartibga solinadi va biz uchinchi tomon xizmatlari uchun javobgar emasmiz. Integratsiyani yoqqaningizda, uning ishlashi uchun zarur maʼlumot almashinuviga ruxsat berasiz.",
+  termsSection9Title: "9. Mavjudlik va qoʻllab-quvvatlash",
+  termsSection9Body:
+    "Octopos ilovalari offline-first tarzda ishlaydi va qisqa tarmoq uzilishlarida ishlashda davom etib, ulanish tiklangach sinxronlashadi. Biz Xizmatlar mavjudligini taʼminlashga intilamiz, lekin uzluksiz ishlashni kafolatlamaymiz va texnik xizmat yoki yangilanishlar oʻtkazishimiz mumkin. Qoʻllab-quvvatlash tarifingiz uchun belgilangan kanallar orqali koʻrsatiladi.",
+  termsSection10Title: "10. Intellektual mulk",
+  termsSection10Body:
+    "Octopos, uning dasturiy taʼminoti, dizayni, logotiplari va kontenti bizga yoki litsenziarlarimizga tegishli va qonun bilan himoyalangan. Ushbu Shartlar intellektual mulkimizni sizga oʻtkazmaydi; biz faqat hisobingiz faol va yaxshi holatda boʻlganda Xizmatlardan foydalanishning cheklangan, eksklyuziv boʻlmagan va boshqaga oʻtkazilmaydigan huquqini beramiz.",
+  termsSection11Title: "11. Kafolatlardan voz kechish va javobgarlik",
+  termsSection11Body:
+    "Oʻzbekiston Respublikasi qonunchiligi ruxsat etgan eng yuqori darajada Xizmatlar «boricha» va «mavjud holicha», hech qanday kafolatsiz taqdim etiladi. Biz Xizmatlardan foydalanish natijasidagi bilvosita, tasodifiy yoki keyingi zararlar, shuningdek boy berilgan foyda yoki maʼlumot yoʻqolishi uchun javobgar emasmiz. Ushbu Shartlardagi hech narsa qonun boʻyicha cheklab boʻlmaydigan javobgarlikni cheklamaydi.",
+  termsSection12Title: "12. Toʻxtatib turish, tugatish va amaldagi huquq",
+  termsSection12Body:
+    "Siz istalgan vaqtda Xizmatlardan foydalanishni toʻxtatishingiz mumkin. Shartlarni buzsangiz yoki qonun talab qilsa, biz kirishni toʻxtatib turishimiz yoki tugatishimiz mumkin. Tugatilganda Xizmatlardan foydalanish huquqingiz tugaydi; tugatishdan keyin maʼlumotlar bilan ishlash Maxfiylik siyosatimizga boʻysunadi. Ushbu Shartlar Oʻzbekiston Respublikasi qonunchiligiga boʻysunadi, nizolar esa Oʻzbekistonning vakolatli sudlarida koʻrib chiqiladi.",
+  termsSection13Title: "13. Oʻzgarishlar va aloqa",
+  termsSection13Body:
+    "Biz ushbu Shartlarni vaqti-vaqti bilan yangilashimiz mumkin — masalan, qonun yoki Xizmatlardagi oʻzgarishlarni aks ettirish uchun. Muhim oʻzgarishlar haqida Saytlarda yoki elektron pochta orqali tegishli tarzda xabar beramiz; oʻzgarishlar kuchga kirgandan keyin foydalanishda davom etsangiz, ularni qabul qilgan boʻlasiz. Savol va soʻrovlarni support@octopos.uz manziliga yuborishingiz mumkin.",
 
   privacyBadge: "Maxfiylik",
   privacyHeading: "Maxfiylik siyosati",
+
+  privacyEffective: "Oxirgi yangilanish: 2026-yil 10-iyul",
   privacyIntro:
-    "Bu sahifa qanday ma’lumotlarni yig‘ishimiz, nima uchun kerakligi va jamoalar ularni qanday boshqarishi yoki o‘chirishi mumkinligini qisqacha bayon qiladi.",
-  privacySection1Title: "1. Yig‘iladigan ma’lumotlar",
+    "Ushbu Maxfiylik siyosati Octopos veb-saytlari va ilovalari — Guest, POS, Kitchen, Order Display va Dash — hamda tegishli xizmatlardan (birgalikda — «Xizmatlar») foydalanganingizda shaxsiy maʼlumotlaringiz bilan qanday ish tutishimizni tushuntiradi. Biz shaxsiy maʼlumotlarni Oʻzbekiston Respublikasi qonunchiligiga, jumladan «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonunga muvofiq qayta ishlaymiz.",
+  privacySection1Title: "1. Siyosat nimani qamrab oladi",
   privacySection1Body:
-    "Operatorlarning aloqa ma’lumotlari, joy haqidagi ma’lumot, menyu elementlari, inventar sanog‘i, buyurtmalar va qurilma telemetriyasini yig‘amiz. Telegram yoki KakaoTalk kabi ixtiyoriy kanallar faqat siz berganingizda saqlanadi.",
-  privacySection2Title: "2. Ma’lumotlardan foydalanish",
+    "Siyosat octopos.uz saytiga tashrif buyurganingizda yoki istalgan Octopos mahsulotidan — Guest QR-buyurtma, POS, Kitchen oshxona ekrani, Order Display buyurtmalar tablosi va Dash bek-ofisidan — foydalanganingizda toʻplanadigan, sizni aniqlashi mumkin boʻlgan maʼlumotlarni («shaxsiy maʼlumot») qamrab oladi. Ayrim maʼlumotlar bizga hamkorlar — sizga xizmat koʻrsatish uchun Octopos’dan foydalanadigan restoran va kafelar — orqali, ularni qonuniy uzatishni talab qiluvchi shartnomalar asosida yetib keladi.",
+  privacySection2Title: "2. Maʼlumotlaringiz uchun kim javobgar",
   privacySection2Body:
-    "Bu ma’lumotlar boshqaruv panellari, ogohlantirishlar va avtomatlashtirishni quvvatlaydi. Prognoz va barqarorlikni yaxshilash uchun foydalanish naqshlarini anonimlashtirishimiz mumkin, lekin shaxsni aniqlovchi ma’lumotlarni uchinchi tomonga sotmaymiz.",
-  privacySection3Title: "3. Integratsiyalar va protsessorlar",
+    "Octopos Octopos Soft MChJ tomonidan boshqariladi — Oʻzbekiston Respublikasi qonunchiligiga muvofiq Navoiy koʻchasi, 12, Namangan shahri, 160100, Oʻzbekiston Respublikasi manzilida roʻyxatdan oʻtgan kompaniya («Octopos», «biz»). Shaxsiy maʼlumotlaringiz nima uchun va qanday qayta ishlanishini biz belgilaymiz. Maxfiylik boʻyicha savollar uchun support@octopos.uz manziliga yozing.",
+  privacySection3Title: "3. Ushbu Siyosatning maqsadi",
   privacySection3Body:
-    "To‘lov, yetkazib berish yoki buxgalteriya integratsiyalarini yoqsangiz, hamkorlarga faqat kerakli minimal maydonlar yuboriladi. Amaldagi sub-protsessorlar va hududlar SOC 2 paketimizda keltirilgan — compliance@octopos.uz manziliga yozib so‘rashingiz mumkin.",
-  privacySection4Title: "4. Saqlash va o‘chirish",
+    "Maxfiyligingiz biz uchun muhim. Ushbu Siyosat qanday shaxsiy maʼlumot toʻplashimizni, uni nima uchun va qanday ishlatishimizni, qanday himoya qilishimizni, sizdagi tanlov imkoniyatlari va Oʻzbekiston qonunchiligidagi huquqlaringizni shaffof tushuntiradi.",
+  privacySection4Title: "4. Qanday maʼlumot toʻplaymiz",
   privacySection4Body:
-    "Obuna faol bo‘lganida operatsion ma’lumotlar ham faol qoladi. Bekor qilingach, zaxiralar 30 kun saqlanadi va regulatorlar talab qilmasa, o‘chiriladi. Istalgan payt o‘chirishni so‘rashingiz mumkin — bajarilgach xabar beramiz.",
-  privacySection5Title: "5. Savollar",
+    "Xizmatlardan qanday foydalanishingizga qarab biz quyidagilarni toʻplashimiz mumkin: siz taqdim etadigan hisob maʼlumotlari (ism, telefon raqami, restoran yoki biznes nomi); texnik maʼlumotlar (IP-manzil, qurilma va brauzer haqidagi maʼlumot, cookie va shunga oʻxshash identifikatorlar); foydalanish maʼlumotlari (berilgan buyurtmalar, koʻrilgan menyu taomlari, ilovalardagi harakatlar, kirish sanasi va vaqti); zarur boʻlganda taxminiy joylashuv; hamda hamkorlar shartnoma asosida uzatadigan maʼlumotlar. Mehmonlar hisob yaratmasdan QR-kod orqali menyuni koʻrishi va buyurtma berishi mumkin — bunda biz faqat buyurtmani bajarish uchun zarur maʼlumotni qayta ishlaymiz. Biz maxsus toifadagi maʼlumotlarni ataylab toʻplamaymiz va siz uchun huquqiy oqibat keltiruvchi profillashtirishni amalga oshirmaymiz.",
+  privacySection5Title: "5. Maʼlumotni nima uchun qayta ishlaymiz",
   privacySection5Body:
-    "Imzolangan DPA kerak bo‘lsa, kontaktlarni yangilamoqchi bo‘lsangiz yoki moslik bo‘yicha savollaringiz bo‘lsa, privacy@octopos.uz ga yozing. Odatda bir ish kuni ichida javob beramiz.",
+    "Biz shaxsiy maʼlumotni faqat Oʻzbekiston Respublikasi qonunchiligidagi qonuniy asos boʻlganda qayta ishlaymiz: siz bilan tuzilgan shartnomani bajarish va Xizmatlarni taqdim etish uchun; qonun talablariga rioya qilish uchun; qonuniy manfaatlarimiz uchun (Xizmatlar xavfsizligi, mavjudligi va yaxshilanishi); yoki talab etilganda roziligingiz bilan. Maʼlumotdan Xizmatlarni ishlatish; hisoblarni yaratish va boshqarish; Guest, POS, Kitchen va Order Display boʻylab buyurtmalarni qabul qilish, yoʻnaltirish va koʻrsatish; Dash’da tahlil va hisobotlar tayyorlash; qoʻllab-quvvatlash; xavfsizlikni taʼminlash; va yangi imkoniyatlar yaratish uchun foydalanamiz. Shaxsiy maʼlumot berish ixtiyoriy, lekin usiz ayrim Xizmatlar mavjud boʻlmasligi mumkin.",
+  privacySection6Title: "6. Maʼlumotni kimga beramiz",
+  privacySection6Body:
+    "Biz shaxsiy maʼlumotni faqat Xizmatlar ishlashi uchun zarur hajmda ulashamiz: siz muloqot qilayotgan hamkor restoran yoki kafe bilan; bizning topshirigʻimiz asosida ishlaydigan xizmat provayderlari bilan (masalan, hosting, SMS va bildirishnomalar, toʻlov va yetkazib berish integratsiyalari, botlarga qarshi/kapcha va tahlil), ular faqat oʻz vazifasi uchun zarur maʼlumotni qayta ishlaydi; hamda qonun talab qilganda davlat organlari yoki sudlar bilan. Shuningdek, kompaniyani qayta tashkil etishda yoki roziligingiz boʻlganda uchinchi shaxslarga maʼlumot uzatishimiz mumkin. Biz shaxsiy maʼlumotingizni sotmaymiz.",
+  privacySection7Title: "7. Maʼlumot qayerda saqlanadi",
+  privacySection7Body:
+    "Oʻzbekiston Respublikasining shaxsga doir maʼlumotlar toʻgʻrisidagi qonunchiligiga muvofiq, Oʻzbekistondagi foydalanuvchilarning shaxsiy maʼlumotlari Oʻzbekiston Respublikasi hududida joylashgan maʼlumotlar bazalaridan foydalangan holda yoziladi va saqlanadi.",
+  privacySection8Title: "8. Maʼlumotni qancha saqlaymiz",
+  privacySection8Body:
+    "Biz shaxsiy maʼlumotni faqat yuqoridagi maqsadlar uchun zarur boʻlgan yoki qonun talab qilgan muddatgacha saqlaymiz. Hisobingizga bogʻliq maʼlumotlar hisob faol boʻlgunicha saqlanadi; kontent yoki hisobni istalgan vaqtda ilovadan oʻchirishingiz mumkin. Hisob yopilgach, qonun uzoqroq muddatni talab qilmasa, maʼlumotlarni oʻchiramiz yoki anonimlashtiramiz.",
+  privacySection9Title: "9. Maʼlumotni qanday himoya qilamiz",
+  privacySection9Body:
+    "Qayta ishlashning aksariyati xodimlar aralashuvisiz avtomatik amalga oshiriladi. Kirish zarur boʻlganda, maʼlumotlaringizga faqat maxfiylik majburiyatiga bogʻlangan vakolatli xodimlar, faqat belgilangan vazifalar uchun kira oladi. Biz shaxsiy maʼlumotni ruxsatsiz kirish, yoʻqotish, oʻzgartirish yoki oshkor qilishdan himoya qilish uchun xavfga mos tashkiliy va texnik choralarni qoʻllaymiz.",
+  privacySection10Title: "10. Sizning huquqlaringiz",
+  privacySection10Body:
+    "Amaldagi qonunchilikka muvofiq siz oʻzingiz haqingizdagi shaxsiy maʼlumotdan foydalanishingiz, uni toʻgʻrilashingiz, oʻchirishni talab qilishingiz, rozilikni qaytarib olishingiz yoki qayta ishlashni cheklashni soʻrashingiz mumkin. Maʼlumotning katta qismini toʻgʻridan-toʻgʻri hisobingizda boshqarasiz. Huquqlaringizdan foydalanish yoki muammo boʻyicha support@octopos.uz manziliga murojaat qiling. Javobimizdan qoniqmasangiz, Oʻzbekiston Respublikasining shaxsiy maʼlumotlarni himoya qilish boʻyicha vakolatli organiga shikoyat qilishingiz mumkin.",
+  privacySection11Title: "11. Cookie va shunga oʻxshash texnologiyalar",
+  privacySection11Body:
+    "Biz Saytlarni ishlatish, sozlamalaringizni (til va mavzu) eslab qolish, foydalanishni oʻlchash va Xizmatlarni yaxshilash, hamda ruxsat etilgan joyda tegishli reklamani koʻrsatish uchun cookie va shunga oʻxshash texnologiyalardan (masalan, piksellar) foydalanamiz. Majburiy boʻlmagan cookie’larni qabul qilishingiz yoki rad etishingiz va ularni brauzer sozlamalarida boshqarishingiz mumkin; ayrim cookie’larni oʻchirish baʼzi funksiyalarni cheklashi mumkin.",
+  privacySection12Title: "12. Oʻzgarishlar va aloqa",
+  privacySection12Body:
+    "Biz ushbu Siyosatni vaqti-vaqti bilan yangilashimiz mumkin — masalan, qonun yoki Xizmatlardagi oʻzgarishlarni aks ettirish uchun. Tegishli xabar bermasdan huquqlaringizni qisqartirmaymiz; bunday xabarni Saytlarda yoki elektron pochta orqali berishimiz mumkin. Savollar, soʻrovlar va takliflarni support@octopos.uz manziliga yuborishingiz mumkin.",
   themeLight: "Yorug‘",
   themeDark: "Qorong‘i",
   stepLabel: "Bosqich",
@@ -302,6 +349,7 @@ export const uz = {
   planBilledAnnually: "Yillik to'lov · −10%",
   planPerMonth: "/oy",
   planPerYear: "/yil",
+  planFree: "Bepul",
   suiteBadge: "Ilovalar toʻplami",
   suiteHeading: "Beshta ilova. Bitta platforma.",
   suiteBody: "Har bir ilova oʻz sohasida eng yaxshisi. Birgalikda ular buyurtma hayotiy siklining har bir bosqichini qamrab oladi — yagona login, menyu va maʼlumot manbasini baham koʻradi.",

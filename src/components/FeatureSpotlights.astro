@@ -1,0 +1,65 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+import { Image } from 'astro:assets';
+import Tag from './ui/Tag.astro';
+import Button from './ui/Button.astro';
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof SUPPORTED_LANGS)[number])
+  ? pathSegments[0]
+  : 'en';
+const t = createT(currentLang);
+const tk = (k: string) => t(k as Parameters<typeof t>[0]);
+const featuresHref = currentLang === 'en' ? '/features' : `/${currentLang}/features`;
+
+const spots = [
+  { key: 'Pos', accent: 'blue' as const, img: '/app_images/TABLE_MOCKUP_POS_MENU_VIEW.png', w: 2710, h: 1920 },
+  { key: 'Kitchen', accent: 'yellow' as const, img: '/app_images/TABLE_MOCKUP_KITCHEN_ORDER_VIEW.png', w: 2710, h: 1920 },
+  { key: 'Dash', accent: 'green' as const, img: '/app_images/PC_MOCKUP_DASH_VIEW.png', w: 5620, h: 4684 },
+];
+---
+<section class="w-full px-4 sm:px-6 py-8 sm:py-12">
+  <div class="mx-auto max-w-7xl space-y-16 sm:space-y-20">
+    {spots.map((s, i) => (
+      <div id={`app-${s.key.toLowerCase()}`} class="grid items-center gap-10 scroll-mt-28 lg:grid-cols-2 lg:gap-16">
+        <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
+          <Tag color={s.accent} data-i18n={`journey${s.key}Stage`}>{tk(`journey${s.key}Stage`)}</Tag>
+          <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.05] text-brand-text dark:text-brand-text-dark" data-i18n={`journey${s.key}Name`}>{tk(`journey${s.key}Name`)}</h2>
+          <p class="mt-3 text-base font-medium text-brand-cta-text dark:text-brand-cta" data-i18n={`journey${s.key}Tagline`}>{tk(`journey${s.key}Tagline`)}</p>
+          <p class="mt-4 text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={`journey${s.key}Body`}>{tk(`journey${s.key}Body`)}</p>
+          <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+            {[1, 2, 3, 4].map((b) => (
+              <li class="flex items-start gap-2.5 text-sm text-brand-text/80 dark:text-brand-text-dark/80">
+                <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-cta" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n={`journey${s.key}B${b}`}>{tk(`journey${s.key}B${b}`)}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8">
+            <Button href={featuresHref} color="neutral" size="lg">
+              <span data-i18n="heroSecondaryCta">{t('heroSecondaryCta')}</span>
+            </Button>
+          </div>
+        </div>
+
+        <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
+          <div class="relative">
+            <div class="pointer-events-none absolute -inset-4 -z-10 rounded-2xl bg-gradient-to-br from-brand-cta/15 to-transparent blur-2xl"></div>
+            <div class="overflow-hidden rounded-xl border border-border-secondary bg-surface-100 shadow-[0_50px_100px_-60px_rgba(0,0,0,0.5)]">
+              <Image
+                src={s.img}
+                alt={tk(`journey${s.key}Name`) + ' — ' + tk(`journey${s.key}Tagline`)}
+                width={s.w}
+                height={s.h}
+                sizes="(max-width: 1024px) 100vw, 620px"
+                class="w-full h-auto object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

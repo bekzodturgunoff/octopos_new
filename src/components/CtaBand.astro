@@ -1,0 +1,26 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof SUPPORTED_LANGS)[number])
+  ? pathSegments[0]
+  : 'en';
+const t = createT(currentLang);
+---
+<section class="w-full px-4 sm:px-6 py-10 sm:py-14">
+  <div class="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-bright-green px-6 py-12 text-center text-dark-green sm:px-12 sm:py-16">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-dark-green/10 blur-2xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-dark-green/10 blur-2xl"></div>
+    <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]" data-i18n="pricingFinalHeading">{t('pricingFinalHeading')}</h2>
+    <p class="relative mx-auto mt-5 max-w-xl text-base sm:text-lg text-dark-green/75" data-i18n="planNoCard">{t('planNoCard')}</p>
+    <div class="relative mt-10 flex justify-center">
+      <button
+        type="button"
+        data-plan-trigger="starter"
+        class="inline-flex h-14 items-center justify-center rounded-full bg-dark-green px-10 text-base font-semibold text-bright-green transition-transform duration-300 hover:opacity-90 active:scale-95"
+      >
+        <span data-i18n="pricingFinalCta">{t('pricingFinalCta')}</span>
+      </button>
+    </div>
+  </div>
+</section>

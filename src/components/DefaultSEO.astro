@@ -1,34 +1,43 @@
 ---
 const {
   canonical = '',
-  title = '',
-  description = 'Fast POS system for restaurants, cafes, and retail in Uzbekistan.',
+  title = 'Octopos — Restaurant POS, Kitchen Display & QR Menu System',
+  description = 'All-in-one restaurant management platform for Uzbekistan & Central Asia — POS, kitchen display, QR-menu ordering, order display and back-office analytics.',
+  keywords = '',
   image = '',
+  lang = 'en',
 } = Astro.props;
 
-const defaultTitle = 'Octopos | Run every shift in sync';
-const pageTitle = title ? `${title} | Octopos` : defaultTitle;
+const pageTitle = title;
+
 let ogImageRaw = '/og.png';
 if (image) {
   ogImageRaw = typeof image === 'string' ? image : (image && image.src) ? image.src : '/og.png';
 }
 const siteOrigin = typeof Astro !== 'undefined' && Astro.site ? String(Astro.site) : '';
 const ogImage = ogImageRaw && siteOrigin && ogImageRaw.startsWith('/') ? new URL(ogImageRaw, siteOrigin).toString() : ogImageRaw;
+
+const ogLocaleMap = { en: 'en_US', ru: 'ru_RU', uz: 'uz_UZ', ko: 'ko_KR' };
+const ogLocale = ogLocaleMap[lang] || 'en_US';
+const altLocales = Object.entries(ogLocaleMap).filter(([code]) => code !== lang).map(([, v]) => v);
 ---
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
+{keywords ? <meta name="keywords" content={keywords} /> : null}
+<meta name="robots" content="index, follow, max-image-preview:large" />
 {canonical ? <link rel="canonical" href={canonical} /> : null}
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Octopos" />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={ogLocale} />
+{altLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 {canonical ? <meta property="og:url" content={canonical} /> : null}
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content="Octopos — All-in-one POS system for restaurants" />
+<meta property="og:image:alt" content="Octopos — restaurant POS, kitchen display and QR menu system" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 
@@ -38,5 +47,4 @@ const ogImage = ogImageRaw && siteOrigin && ogImageRaw.startsWith('/') ? new URL
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:image:alt" content="Octopos — All-in-one POS system for restaurants" />
-
+<meta name="twitter:image:alt" content="Octopos — restaurant POS, kitchen display and QR menu system" />

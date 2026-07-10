@@ -16,7 +16,7 @@ const ready = [
         <div class="text-sm font-semibold">Pickup display</div>
         <div class="flex gap-1.5 text-[0.6rem]">
           <span class="rounded-full bg-neutral px-2 py-0.5">Preparing</span>
-          <span class="rounded-full bg-brand-cta px-2 py-0.5 font-semibold text-brand-cta-text">Now ready</span>
+          <span class="rounded-full bg-brand-cta px-2 py-0.5 font-semibold text-dark-green">Now ready</span>
         </div>
       </header>
 
@@ -34,7 +34,7 @@ const ready = [
         <div class="space-y-2">
           <div class="text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-brand-cta-text dark:text-brand-cta">Now ready</div>
           {ready.map((o) => (
-            <div class={`rounded-xl px-3 py-2.5 ${o.glow ? 'animate-ready-glow bg-brand-cta text-brand-cta-text' : 'bg-brand-cta/20 text-brand-cta-text dark:text-brand-cta'}`}>
+            <div class={`rounded-xl px-3 py-2.5 ${o.glow ? 'animate-ready-glow bg-brand-cta text-dark-green' : 'bg-brand-cta/20 text-brand-cta-text dark:text-brand-cta'}`}>
               <div class="text-base font-bold tracking-tight">#{o.id}</div>
               <div class="text-[0.62rem] opacity-80">{o.label}</div>
             </div>

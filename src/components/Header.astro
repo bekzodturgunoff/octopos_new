@@ -55,7 +55,7 @@ const faqPageHref = `${prefix}/faq`;
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium uppercase tracking-[0.35em] text-brand-text/80 dark:text-brand-text-dark/70" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-4 text-xs font-medium uppercase tracking-[0.35em] text-brand-text/80 dark:text-brand-text-dark/70" aria-label="Primary">
         <a href={featuresHref} data-scroll class="group relative transition-colors duration-300 hover:text-brand-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cta" data-i18n="navFeatures">
           <span class="inline-block">{t('navFeatures')}</span>
           <span class="absolute -bottom-2 left-0 h-[2px] w-full origin-left scale-x-0 bg-brand-cta transition-transform duration-300 group-hover:scale-x-100"></span>
@@ -302,7 +302,7 @@ const faqPageHref = `${prefix}/faq`;
           const val = btn.getAttribute('data-theme-option');
           const active = val === mode;
           btn.classList.toggle('bg-brand-cta', active);
-          btn.classList.toggle('text-brand-cta-text', active);
+          btn.classList.toggle('text-dark-green', active);
           btn.classList.toggle('shadow', active);
         });
 

@@ -1,0 +1,60 @@
+---
+interface Props {
+  variant?: 'fill' | 'outline' | 'ghost' | 'link';
+  color?: 'brand' | 'neutral' | 'danger';
+  shape?: 'pill' | 'square';
+  size?: 'none' | 'xss' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+  href?: string;
+  as?: 'button' | 'a';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'fill',
+  color = 'brand',
+  shape = 'pill',
+  size = 'lg',
+  href,
+  as,
+  class: extra = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center whitespace-nowrap text-sm font-semibold duration-300 transition-colors disabled:pointer-events-none disabled:opacity-50 relative ' +
+  '[--border-color:var(--color-transparent)] bg-[var(--bg)] text-[var(--color)] hover:bg-[var(--bg-hover)] active:scale-95';
+
+const colors = {
+  brand: '[--bg:var(--color-bright-green)] [--color:var(--color-dark-green)] [--bg-hover:var(--color-bright-green-active)] [--border-color:var(--color-border-bright)]',
+  neutral: '[--bg:var(--color-neutral)] [--color:var(--color-text-bright)] [--bg-hover:var(--color-neutral-active)]',
+  danger: '[--bg:var(--color-error-bright)] [--color:var(--color-on-error-bright)] [--bg-hover:var(--color-error-bright-active)]',
+};
+
+const variants = {
+  fill: 'bg-[var(--bg)] text-[var(--color)] hover:bg-[var(--bg-hover)]',
+  outline: '[--bg:var(--color-transparent)] border border-[var(--border-color)]',
+  ghost: '[--bg:var(--color-transparent)]',
+  link: 'bg-transparent text-on-surface-bright hover:bg-transparent',
+};
+
+const shapes = { square: 'rounded-md', pill: 'rounded-full' };
+
+const sizes = {
+  none: 'h-auto py-0.5 px-2 -my-0.5 -mx-2',
+  xss: 'h-7 px-2',
+  xs: 'h-8 px-3',
+  sm: 'h-9 px-3',
+  md: 'h-10 px-[0.875rem]',
+  lg: 'h-11 px-4',
+  xl: 'h-12 px-[1.125rem]',
+  '2xl': 'h-14 px-[1.375rem]',
+};
+
+const cls = [base, colors[color], variants[variant], shapes[shape], sizes[size], extra]
+  .filter(Boolean)
+  .join(' ');
+
+const Tag = as ?? (href ? 'a' : 'button');
+---
+<Tag class={cls} href={href} {...rest}><slot /></Tag>

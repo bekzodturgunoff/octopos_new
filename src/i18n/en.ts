@@ -5,6 +5,12 @@ export const en = {
   navFaq: "FAQ",
   navThemeToggle: "Toggle theme",
 
+  seoTitle: "Octopos — Restaurant POS, Kitchen Display & QR Menu System",
+  seoDescription:
+    "All-in-one restaurant management platform for Uzbekistan & Central Asia — POS, kitchen display (KDS), QR-menu ordering, order display and back-office analytics. Start free.",
+  seoKeywords:
+    "restaurant POS, restaurant management software, POS system for restaurants, cafe POS, kitchen display system, KDS, QR menu ordering, restaurant automation, restaurant software Uzbekistan, POS Tashkent, restaurant software Central Asia",
+
   heroBadge: "The restaurant operating system",
   heroHeading: "Run your whole restaurant on one platform",
   heroBody:
@@ -143,6 +149,10 @@ export const en = {
   pricingHeading: "One transparent subscription",
   pricingBody: "No hidden fees. No confusing tiers. Everything included.",
 
+  pricingHelpHeading: "Running a franchise or need a hand setting up?",
+  pricingHelpBody:
+    "We centralize menus, inventory, and reporting across locations — and help you digitize menus, build floor plans, and train your staff.",
+
   pricingStarterCta: "Start Free Trial",
 
 
@@ -174,20 +184,8 @@ export const en = {
   contactSuccessCta: "Done",
   contactImageRemove: "Remove image",
 
-  pricingEnterpriseTitle: "Multi-Location",
-  pricingEnterpriseRibbon: "Custom",
-  pricingEnterpriseHeading: "Running a franchise?",
-  pricingEnterpriseBody:
-    "Centralize menus, inventory, and reporting across all your locations.",
   pricingEnterpriseCta: "Contact Sales",
 
-  pricingImplementTag: "Need tailored onboarding?",
-  pricingImplementHeading: "Need help setting up?",
-  pricingImplementBody:
-    "We can help you digitize menus, build floor plans, and train your staff.",
-  pricingImplementB1: "Menu digitization service",
-  pricingImplementB2: "Hardware recommendations",
-  pricingImplementB3: "Staff training sessions",
 
   pricingFinalHeading: "Ready to modernize your restaurant?",
   pricingFinalCta: "Get Octopos Today",
@@ -259,43 +257,92 @@ export const en = {
 
   termsBadge: "Legal",
   termsHeading: "Terms of Service",
+
+  termsEffective: "Last updated: 10 July 2026",
   termsIntro:
-    "These terms outline how Octopos provides access to the platform and what we expect from teams using it. We kept the language plain so operators can review it without a legal dictionary.",
-  termsSection1Title: "1. Accounts & access",
+    "These Terms of Use (the “Terms”) govern your access to and use of the Octopos websites and apps — Guest, POS, Kitchen, Order Display and Dash — and related services (together, the “Services”). By using the Services you agree to these Terms. If you do not agree, please do not use the Services.",
+  termsSection1Title: "1. Acceptance and scope",
   termsSection1Body:
-    "Each restaurant is provisioned with unique logins. You are responsible for keeping credentials safe and notifying us if you suspect unauthorized access. Multi-location operators can request SSO or granular role controls by emailing support@octopos.uz.",
-  termsSection2Title: "2. Acceptable use",
+    "These Terms form a binding agreement between you and Octopos. They apply whenever you access octopos.uz or use any Octopos product. Some Services may have additional terms that apply together with these Terms; if there is a conflict, the additional terms prevail for that Service.",
+  termsSection2Title: "2. Who we are",
   termsSection2Body:
-    "Use Octopos to operate your venues, not to probe infrastructure, resell access, or send abusive content through our notification channels. We may suspend accounts that put the platform or other customers at risk.",
-  termsSection3Title: "3. Billing",
+    "The Services are provided by Octopos Soft LLC, a company incorporated under the laws of the Republic of Uzbekistan, registered at 12 Navoiy Street, Namangan 160100, Uzbekistan (“Octopos”, “we”). You can reach us at support@octopos.uz.",
+  termsSection3Title: "3. The Octopos Services",
   termsSection3Body:
-    "Starter is free for the first month. Paid plans renew monthly and can be cancelled with seven days notice. Hardware purchases are invoiced separately. Contact billing@octopos.uz if you need offline payment options.",
-  termsSection4Title: "4. Data ownership",
+    "Octopos is an all-in-one restaurant platform: Guest (QR menu and self-ordering), POS (point of sale and floor management), Kitchen (kitchen display), Order Display (pickup status screen) and Dash (back-office analytics, inventory, finance and staff). We may add, change or discontinue features to improve the Services.",
+  termsSection4Title: "4. Accounts and access",
   termsSection4Body:
-    "You retain ownership of menus, inventory, sales data, and guest information you store in Octopos. We act as a processor, only using the data to provide and improve the service. Upon request we will export your data in a portable format within five business days.",
-  termsSection5Title: "5. Updates",
+    "To use most Services you create an account for your venue. You are responsible for the accuracy of your registration details, for keeping your credentials secure, and for all activity under your account and staff logins. Notify us at support@octopos.uz if you suspect unauthorised access. You must be legally able to enter into these Terms and operate a business.",
+  termsSection5Title: "5. Free trial, plans and billing",
   termsSection5Body:
-    "We iterate quickly. When we roll out changes that materially affect your use of the platform we will notify the billing contact via email. Your continued use of Octopos after updates constitutes acceptance of the revised terms.",
+    "New venues may start with a free first month. Paid plans renew monthly unless cancelled, and you can cancel with reasonable notice through your account or by contacting us. Fees are shown at checkout and may vary by plan, currency and location; hardware is invoiced separately. Prices may change with prior notice, taking effect from your next billing cycle.",
+  termsSection6Title: "6. Acceptable use",
+  termsSection6Body:
+    "Use the Services to operate your venue lawfully. You must not: break any law; probe, disrupt or reverse-engineer the Services or their security; resell or provide access to third parties without our consent; upload malicious code; or send abusive, fraudulent or infringing content through our channels. We may limit or suspend use that puts the Services, other customers or third parties at risk.",
+  termsSection7Title: "7. Your content and data",
+  termsSection7Body:
+    "You retain ownership of the content you put into Octopos — menus, inventory, orders, sales data and guest information. You grant us the rights needed to host and process this content to provide the Services. We handle personal data as described in our Privacy Policy. You are responsible for having the right to use the content you upload and for complying with the laws that apply to your venue and guests.",
+  termsSection8Title: "8. Third-party integrations",
+  termsSection8Body:
+    "The Services may connect to third-party tools you choose to enable (for example payments, delivery, messaging or accounting). Those tools are governed by their own terms, and we are not responsible for third-party services. When you enable an integration, you authorise the exchange of the data needed to make it work.",
+  termsSection9Title: "9. Availability and support",
+  termsSection9Body:
+    "Octopos apps are offline-first and keep working through short network interruptions, syncing when the connection returns. We aim to keep the Services available but do not guarantee uninterrupted operation, and we may perform maintenance or updates. We provide support through the channels stated for your plan.",
+  termsSection10Title: "10. Intellectual property",
+  termsSection10Body:
+    "Octopos, its software, design, logos and content are owned by us or our licensors and are protected by law. These Terms do not transfer any of our intellectual property to you; we grant only a limited, non-exclusive, non-transferable right to use the Services while your account is active and in good standing.",
+  termsSection11Title: "11. Disclaimers and liability",
+  termsSection11Body:
+    "To the maximum extent permitted by the law of the Republic of Uzbekistan, the Services are provided “as is” and “as available” without warranties of any kind. We are not liable for indirect, incidental or consequential losses, or for loss of profit or data, arising from your use of the Services. Nothing in these Terms limits liability that cannot be limited by law.",
+  termsSection12Title: "12. Suspension, termination and governing law",
+  termsSection12Body:
+    "You may stop using the Services at any time. We may suspend or terminate access if you breach these Terms or if required by law. On termination your right to use the Services ends; data handling after termination follows our Privacy Policy. These Terms are governed by the law of the Republic of Uzbekistan, and disputes are subject to the competent courts of Uzbekistan.",
+  termsSection13Title: "13. Changes and contact",
+  termsSection13Body:
+    "We may update these Terms from time to time — for example to reflect changes in the law or the Services. We will give appropriate notice of material changes on the Sites or by email, and continued use after changes take effect means you accept them. Questions and requests are welcome at support@octopos.uz.",
 
   privacyBadge: "Privacy",
   privacyHeading: "Privacy Policy",
+
+  privacyEffective: "Last updated: 10 July 2026",
   privacyIntro:
-    "This page summarizes the data we collect, why we collect it, and how restaurant teams can control or remove their information.",
-  privacySection1Title: "1. Information we collect",
+    "This Privacy Policy explains how Octopos handles your personal information when you use our websites and apps — Guest, POS, Kitchen, Order Display and Dash — and related services (together, the “Services”). We process personal data in accordance with the legislation of the Republic of Uzbekistan, including the Law “On Personal Data”.",
+  privacySection1Title: "1. What this Policy covers",
   privacySection1Body:
-    "We gather operator contact details, venue metadata, menu items, inventory counts, orders, and device telemetry. Optional channels like Telegram or KakaoTalk are stored only when you provide them.",
-  privacySection2Title: "2. How we use data",
+    "This Policy covers information that may identify you (“personal information”) collected when you visit octopos.uz or use any Octopos product — Guest QR ordering, POS, Kitchen Display, Order Display and the Dash back office. Some data reaches us through our partners — the restaurants and cafés that use Octopos to serve you — under agreements that require them to share it lawfully.",
+  privacySection2Title: "2. Who is responsible for your data",
   privacySection2Body:
-    "Data powers dashboards, alerts, and automations. We may anonymize usage patterns to improve forecasting and reliability but never sell identifiable information to third parties.",
-  privacySection3Title: "3. Integrations & processors",
+    "Octopos is operated by Octopos Soft LLC, a company incorporated under the laws of the Republic of Uzbekistan, registered at 12 Navoiy Street, Namangan 160100, Republic of Uzbekistan (“Octopos”, “we”). We decide why and how your personal information is processed. For any privacy question, write to support@octopos.uz.",
+  privacySection3Title: "3. Purpose of this Policy",
   privacySection3Body:
-    "When you enable payments, delivery, or accounting integrations we send only the minimum fields those partners require. Current sub-processors and regions are listed in our SOC 2 packet — request it at compliance@octopos.uz.",
-  privacySection4Title: "4. Retention & deletion",
+    "Your privacy matters to us. This Policy transparently explains what personal information we collect, why and how we use it, how we protect it, the choices you have and your rights under the law of Uzbekistan.",
+  privacySection4Title: "4. Information we collect",
   privacySection4Body:
-    "Operational data stays active while your subscription is live. We retain backups for 30 days after cancellation, then purge them unless regulators require a longer window. You can request deletion at any time and we will confirm once complete.",
-  privacySection5Title: "5. Questions",
+    "Depending on how you use the Services, we may collect: account details you provide (name, mobile number, restaurant or business name); technical data (IP address, device and browser information, cookies and similar identifiers); usage data (orders placed, menu items viewed, actions in the apps, and access dates and times); approximate location where relevant; and information partners share with us under our agreements. Guests can browse and order via a QR code without creating an account — in that case we process only the data needed to complete the order. We do not intentionally collect special categories of data and do not carry out profiling that produces legal effects for you.",
+  privacySection5Title: "5. Why we process your data",
   privacySection5Body:
-    "Email privacy@octopos.uz if you need a signed DPA, want to update contacts, or have compliance questions. We typically respond within one business day.",
+    "We process personal information only where we have a lawful basis under the legislation of the Republic of Uzbekistan: to perform our agreement with you and deliver the Services; to comply with legal obligations; for our legitimate interests (keeping the Services secure, available and improving them); or with your consent where it is required. We use your data to operate the Services; create and manage accounts; take, route and display orders across Guest, POS, Kitchen and Order Display; produce analytics and reports in Dash; provide support; keep the Services safe; and build new features. Providing personal information is voluntary, but without it some Services may be unavailable.",
+  privacySection6Title: "6. How we share your data",
+  privacySection6Body:
+    "We share personal information only as needed to run the Services: with the partner restaurant or café you interact with; with service providers acting on our behalf (such as hosting, SMS and notifications, payment and delivery integrations, anti-bot/captcha and analytics), who may process only the data required for their task; and with state bodies or courts where the law requires. We may also transfer data as part of a corporate reorganisation, or to third parties where you have given your consent. We do not sell your personal information.",
+  privacySection7Title: "7. Where we store your data",
+  privacySection7Body:
+    "In accordance with the personal-data legislation of the Republic of Uzbekistan, personal information of users in Uzbekistan is recorded and stored using databases located in the territory of the Republic of Uzbekistan.",
+  privacySection8Title: "8. How long we keep your data",
+  privacySection8Body:
+    "We keep personal information only for as long as necessary for the purposes described above or as required by law. Data linked to your account is kept while the account is active; you can delete content or your account at any time from the app. After closure we delete or anonymise the data unless a longer period is legally required.",
+  privacySection9Title: "9. How we protect your data",
+  privacySection9Body:
+    "Most processing is automated, without staff access. Where access is necessary, only authorised employees who are bound by confidentiality may access your data, and only for defined tasks. We apply organisational and technical safeguards appropriate to the risk to protect personal information from unauthorised access, loss, alteration or disclosure.",
+  privacySection10Title: "10. Your rights",
+  privacySection10Body:
+    "Subject to applicable law, you may access the personal information we hold about you, correct it, request its deletion, withdraw your consent, or ask us to restrict its processing. You can manage much of your data directly in your account. To exercise your rights, or if you have a concern, contact support@octopos.uz. If you are not satisfied with our response, you may lodge a complaint with the competent data-protection authority of the Republic of Uzbekistan.",
+  privacySection11Title: "11. Cookies and similar technologies",
+  privacySection11Body:
+    "We use cookies and similar technologies (such as pixels) to run the Sites, remember your preferences (like language and theme), measure usage and improve the Services, and — where permitted — to show relevant advertising. You can accept or decline non-essential cookies and manage them in your browser settings; disabling some cookies may limit certain features.",
+  privacySection12Title: "12. Changes and contact",
+  privacySection12Body:
+    "We may update this Policy from time to time — for example to reflect changes in the law or in the Services. We will not reduce your rights without appropriate notice, which we may give on the Sites or by email. Questions, requests and suggestions are welcome at support@octopos.uz.",
 
   // ── Suite strip (5 products overview) ──
   suiteBadge: "The suite",
@@ -385,6 +432,7 @@ export const en = {
   planBilledAnnually: "Billed annually · save 10%",
   planPerMonth: "/mo",
   planPerYear: "/yr",
+  planFree: "Free",
 } as const;
 
 export type TranslationKey = keyof typeof en;
