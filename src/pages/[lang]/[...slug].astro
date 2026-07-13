@@ -2,12 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import HomeSections from '../../components/HomeSections.astro';
-import BentoSuite from '../../components/BentoSuite.astro';
-import FeatureSpotlights from '../../components/FeatureSpotlights.astro';
-import GuestExperience from '../../components/GuestExperience.astro';
-import BusinessSection from '../../components/BusinessSection.astro';
-import FeaturesSection from '../../components/FeaturesSection.astro';
-import HowItWorks from '../../components/HowItWorks.astro';
 import PricingTable from '../../components/PricingTable.astro';
 import FAQ from '../../components/FAQ.astro';
 import { createT, SUPPORTED_LANGS } from '../../i18n';
@@ -15,7 +9,6 @@ import { createT, SUPPORTED_LANGS } from '../../i18n';
 export const prerender = true;
 
 const pageTitles: Record<string, string | undefined> = {
-  features: 'Features',
   pricing: 'Pricing',
   faq: 'FAQ',
   privacy: 'Privacy Policy',
@@ -23,7 +16,7 @@ const pageTitles: Record<string, string | undefined> = {
 };
 
 export async function getStaticPaths() {
-  const validPages = ['home', 'features', 'pricing', 'faq', 'privacy', 'terms'] as const;
+  const validPages = ['home', 'pricing', 'faq', 'privacy', 'terms'] as const;
   return SUPPORTED_LANGS.flatMap((lang) =>
     validPages.map((page) => ({
       params: { lang, slug: page === 'home' ? undefined : page },
@@ -34,7 +27,7 @@ export async function getStaticPaths() {
 const { lang, slug } = Astro.params;
 const langCode = String(lang || '');
 const slugPath = slug || '';
-const page = (slugPath || 'home') as 'home' | 'features' | 'pricing' | 'faq' | 'privacy' | 'terms';
+const page = (slugPath || 'home') as 'home' | 'pricing' | 'faq' | 'privacy' | 'terms';
 const t = createT(langCode);
 const tk = (k: string) => t(k as Parameters<typeof t>[0]);
 ---
@@ -45,17 +38,6 @@ const tk = (k: string) => t(k as Parameters<typeof t>[0]);
   {page === 'home' && (
     <main id="main-content" class="space-y-0">
       <HomeSections />
-    </main>
-  )}
-
-  {page === 'features' && (
-    <main id="main-content" class="space-y-0">
-      <BentoSuite />
-      <FeatureSpotlights />
-      <GuestExperience />
-      <BusinessSection />
-      <FeaturesSection />
-      <HowItWorks />
     </main>
   )}
 

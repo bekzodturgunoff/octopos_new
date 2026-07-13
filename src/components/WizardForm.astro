@@ -5,7 +5,7 @@ const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
 const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || "") as (typeof SUPPORTED_LANGS)[number]) ? pathSegments[0] : "en";
 const t = createT(currentLang);
 
-const trialAPIBaseURL = (import.meta.env.PUBLIC_VITE_API_URL);
+const trialAPIBaseURL = (import.meta.env.PUBLIC_TRIAL_API_BASE_URL) || "https://api.octopos.uz";
 ---
 
 <div id="plan-wizard" class="fixed inset-0 z-[60] hidden" data-api-base={trialAPIBaseURL}>
@@ -81,7 +81,7 @@ const trialAPIBaseURL = (import.meta.env.PUBLIC_VITE_API_URL);
 
     if (!modal || !form || !submitBtn) return;
 
-    const apiBaseURL = (modal.getAttribute("data-api-base")).replace(/\/$/, "");
+    const apiBaseURL = (modal.getAttribute("data-api-base") || "https://api.octopos.uz").replace(/\/$/, "");
 
     let lastActive = null;
     let keydownHandler = null;

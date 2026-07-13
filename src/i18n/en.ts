@@ -378,13 +378,13 @@ export const en = {
 
   journeyPosStage: "POS",
   journeyPosName: "POS",
-  journeyPosTagline: "The front-of-house command center",
+  journeyPosTagline: "Take control of every table, every ticket",
   journeyPosBody:
-    "Servers take dine-in, delivery, and takeout orders on a fast grid, manage the floor plan, and check out with split payments and printed receipts.",
-  journeyPosB1: "Visual floor & table plan",
-  journeyPosB2: "Dine-in, delivery & takeout",
-  journeyPosB3: "Split, void & comp with reasons",
-  journeyPosB4: "Cash, card & pay-later checkout",
+    "See your floor plan, take orders in seconds, and handle split checks without leaving the table. From dine-in to delivery, every order hits the right station instantly.",
+  journeyPosB1: "Live visual floor plan",
+  journeyPosB2: "Dine-in, takeout & delivery",
+  journeyPosB3: "Split bills & void with reason codes",
+  journeyPosB4: "Cash, card & pay-later options",
 
   journeyKitchenStage: "Kitchen",
   journeyKitchenName: "Kitchen",

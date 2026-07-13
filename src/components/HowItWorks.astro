@@ -21,15 +21,20 @@ const steps = [
       <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="howBody">{t('howBody')}</p>
     </div>
 
-    <div class="mt-12 grid gap-5 md:grid-cols-3">
-      {steps.map((s) => (
-        <div class="card p-5 sm:p-6 text-brand-text dark:text-brand-text-dark">
-          <div class="flex items-center justify-between">
-            <span class="text-3xl font-bold tracking-tight text-brand-cta">{s.n}</span>
+    <div class="mt-12 relative flex flex-col md:flex-row items-start justify-between gap-8">
+      <!-- Connecting line - desktop only -->
+      <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+
+      {steps.map((s, i) => (
+        <div class="relative z-10 w-full md:w-1/3">
+          <div class="card p-6 sm:p-7 text-center text-brand-text dark:text-brand-text-dark">
+            <div class={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-brand-text dark:text-brand-text-dark border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+              {s.n}
+            </div>
             <span class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-text/45 dark:text-brand-text-dark/45" data-i18n={s.tag}>{t(s.tag)}</span>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight" data-i18n={s.title}>{t(s.title)}</h3>
+            <p class="mt-3 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={s.body}>{t(s.body)}</p>
           </div>
-          <h3 class="mt-6 text-lg font-semibold tracking-tight" data-i18n={s.title}>{t(s.title)}</h3>
-          <p class="mt-3 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={s.body}>{t(s.body)}</p>
         </div>
       ))}
     </div>

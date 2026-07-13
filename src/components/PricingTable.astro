@@ -36,9 +36,10 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
     </div>
 
     <div class="mt-8 flex items-center justify-center">
-      <div class="inline-flex rounded-full border border-border-secondary bg-surface-200 p-1" role="group" aria-label="Billing cycle">
-        <button type="button" data-cycle="monthly" aria-pressed="true" class="cycle-btn rounded-full bg-brand-cta px-5 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
-        <button type="button" data-cycle="yearly" aria-pressed="false" class="cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
+      <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Billing cycle">
+        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-brand-cta shadow transition-all duration-200 ease-in-out"></span>
+        <button type="button" data-cycle="monthly" aria-pressed="true" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
+        <button type="button" data-cycle="yearly" aria-pressed="false" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
       </div>
     </div>
 
@@ -105,20 +106,34 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
       grid.innerHTML = renderPlansHtml(plans, cycle, labels);
     }
 
+    const moveBillingSlider = (cycle) => {
+      const group = document.querySelector('[role="group"][aria-label="Billing cycle"]');
+      if (!group) return;
+      const slider = group.querySelector('[data-slider]');
+      const btn = group.querySelector(`[data-cycle="${cycle}"]`);
+      if (slider && btn) {
+        const gr = group.getBoundingClientRect();
+        const br = btn.getBoundingClientRect();
+        slider.style.left = `${br.left - gr.left}px`;
+        slider.style.width = `${br.width}px`;
+      }
+    };
+
     document.querySelectorAll('[data-cycle]').forEach((btn) => {
       btn.addEventListener('click', () => {
         cycle = btn.getAttribute('data-cycle');
         document.querySelectorAll('[data-cycle]').forEach((b) => {
           const active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('bg-brand-cta', active);
           b.classList.toggle('text-dark-green', active);
           b.classList.toggle('text-brand-text/70', !active);
           b.classList.toggle('dark:text-brand-text-dark/70', !active);
         });
+        moveBillingSlider(cycle);
         paint();
       });
     });
+    moveBillingSlider('monthly');
 
     fetch(`${API_URL}/plans.get`, { headers: { accept: 'application/json', 'Accept-Language': pageLang } })
       .then((r) => (r.ok ? r.json() : null))

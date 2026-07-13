@@ -34,13 +34,58 @@ const faqSchema = {
       <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="faqBody">{t('faqBody')}</p>
     </div>
 
-    <div class="mt-12 grid gap-4 md:grid-cols-2">
+    <div class="mt-12 mx-auto rounded-xl border border-border-secondary bg-white dark:bg-surface-200 divide-y divide-border-secondary">
       {qas.map((x, i) => (
-        <div class={`card p-5 text-left ${i === qas.length - 1 ? 'md:col-span-2' : ''}`}>
-          <h3 class="text-lg font-semibold text-brand-text dark:text-brand-text-dark leading-snug" data-i18n={x.q}>{t(x.q)}</h3>
-          <p class="mt-3 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={x.a}>{t(x.a)}</p>
+        <div>
+          <button
+            data-faq-id={i}
+            class="faq-btn flex w-full items-center justify-between gap-4 px-5 sm:px-7 py-5 text-left transition-colors duration-150 hover:bg-surface-muted/40 dark:hover:bg-surface-muted/20 rounded-[inherit]"
+            aria-expanded="false"
+            aria-controls={`faq-answer-${i}`}
+          >
+            <h3 class="text-base sm:text-lg font-semibold leading-snug text-brand-text dark:text-brand-text-dark" data-i18n={x.q}>{t(x.q)}</h3>
+            <svg class="faq-chevron h-5 w-5 flex-shrink-0 text-brand-text/50 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div
+            id={`faq-answer-${i}`}
+            data-faq-panel={i}
+            class="faq-panel overflow-hidden max-h-0 transition-all duration-200 ease-in-out"
+            role="region"
+          >
+            <div class="px-5 sm:px-7 pb-6 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={x.a}>{t(x.a)}</div>
+          </div>
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  (function setupFaq() {
+    const buttons = document.querySelectorAll('.faq-btn');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-faq-id');
+        const panel = document.querySelector(`[data-faq-panel="${id}"]`);
+        const isOpen = panel.classList.contains('max-h-[600px]');
+
+        buttons.forEach((b) => {
+          const p = document.querySelector(`[data-faq-panel="${b.getAttribute('data-faq-id')}"]`);
+          p.classList.remove('max-h-[600px]');
+          p.classList.add('max-h-0');
+          b.querySelector('.faq-chevron').classList.remove('rotate-180');
+          b.setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          panel.classList.remove('max-h-0');
+          panel.classList.add('max-h-[600px]');
+          btn.querySelector('.faq-chevron').classList.add('rotate-180');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+</script>

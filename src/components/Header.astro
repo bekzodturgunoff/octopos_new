@@ -14,9 +14,6 @@ const homeHref = prefix || '/';
 const featuresHref = `${prefix || '/'}#suite`;
 const pricingHref = `${prefix || '/'}#pricing`;
 const faqHref = `${prefix || '/'}#faq`;
-const featuresPageHref = `${prefix}/features`;
-const pricingPageHref = `${prefix}/pricing`;
-const faqPageHref = `${prefix}/faq`;
 ---
 <header class="sticky top-0 z-50 px-2 sm:px-6">
   <div class="max-w-7xl mx-auto">
@@ -88,8 +85,8 @@ const faqPageHref = `${prefix}/faq`;
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22L5.64 5.64m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78L5.64 18.36m12.72-12.72l1.42-1.42" stroke-linecap="round"/></svg>
             <span data-i18n="themeLight">{t('themeLight')}</span>
           </button>
-          <button data-theme-option="dark" type="button" aria-label="Use dark theme" class="group flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-brand-text/80 transition-colors duration-200 hover:bg-brand-cta/10 dark:hover:bg-[rgba(var(--color-green-dark-rgb)/0.22)] dark:text-[var(--color-green-dark)] dark:hover:text-brand-cta-text-dark dark:group-hover:text-brand-cta-text-dark">
-            <svg class="h-4 w-4 dark:group-hover:text-brand-cta-text-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <button data-theme-option="dark" type="button" aria-label="Use dark theme" class="group flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-200 hover:bg-brand-cta/10 dark:hover:bg-[rgba(var(--color-green-dark-rgb)/0.22)] text-[var(--color)] [--color:var(--color-dark-green)] dark:hover:text-brand-text-dark">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span data-i18n="themeDark">{t('themeDark')}</span>
           </button>
         </div>
@@ -122,9 +119,9 @@ const faqPageHref = `${prefix}/faq`;
 
   <div id="mobile-menu" class="md:hidden hidden px-4 sm:px-6">
     <nav class="mx-auto mt-3 flex max-w-7xl flex-col gap-2 rounded-3xl surface-surface px-4 py-5 text-base font-medium text-brand-text shadow-lg">
-      <a href={featuresPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFeatures">{t('navFeatures')}</a>
-      <a href={pricingPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navPricing">{t('navPricing')}</a>
-      <a href={faqPageHref} class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFaq">{t('navFaq')}</a>
+      <a href={featuresHref} data-scroll class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFeatures">{t('navFeatures')}</a>
+      <a href={pricingHref} data-scroll class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navPricing">{t('navPricing')}</a>
+      <a href={faqHref} data-scroll class="flex items-center justify-between rounded-2xl px-5 py-4 uppercase tracking-[0.25em] transition-colors duration-200 hover:bg-brand-cta/10 active:bg-brand-cta/20" data-i18n="navFaq">{t('navFaq')}</a>
 
       <div class="rounded-2xl border border-brand-cta-text/12 bg-white/80 p-4 shadow-inner dark:border-brand-cta-text-dark/20 dark:bg-white/10">
         <div class="flex items-center justify-between gap-3">
@@ -400,6 +397,53 @@ const faqPageHref = `${prefix}/faq`;
         (a)._boundScroll = true;
       });
     })();
+    (function bindNavbarScroll() {
+      const navbar = document.querySelector('.surface-navbar');
+      if (!navbar) return;
+      const handleScroll = () => {
+        navbar.classList.toggle('navbar-scrolled', window.scrollY > 50);
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+    })();
+
+    (function bindActiveSection() {
+      const links = document.querySelectorAll('nav a[data-scroll]');
+      if (!links.length) return;
+      const sections = ['suite', 'pricing', 'faq'];
+      const observers = [];
+      let activeId = null;
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                activeId = id;
+                links.forEach((link) => {
+                  const href = link.getAttribute('href') || '';
+                  const isMatch = href.includes(id);
+                  link.classList.toggle('text-brand-cta', isMatch);
+                  link.classList.toggle('dark:text-brand-cta', isMatch);
+                  link.classList.toggle('font-semibold', isMatch);
+                  link.classList.toggle('text-brand-text/80', !isMatch);
+                });
+              }
+            });
+          },
+          { threshold: 0.3, rootMargin: '-80px 0px -30% 0px' }
+        );
+        observer.observe(el);
+        observers.push(observer);
+      });
+
+      window.addEventListener('beforeunload', () => {
+        observers.forEach((o) => o.disconnect());
+      });
+    })();
+
     window.addEventListener('pageshow', () => {
       bindTheme();
       bindMenu();

@@ -28,7 +28,7 @@ const stats = [
     </div>
 
     <h1
-      class="mt-7 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.05] text-brand-text dark:text-brand-text-dark"
+      class="mt-7 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] text-brand-text dark:text-brand-text-dark"
       data-i18n="heroHeading"
     >{t('heroHeading')}</h1>
 
@@ -40,10 +40,6 @@ const stats = [
     <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
       <Button data-plan-trigger="starter" color="brand" size="2xl" class="w-full sm:w-auto">
         <span data-i18n="heroPrimaryCta">{t('heroPrimaryCta')}</span>
-      </Button>
-      <Button href="#suite" variant="link" color="brand" size="xl" class="group w-full sm:w-auto gap-1.5">
-        <span class="underline-offset-4 group-hover:underline" data-i18n="heroSecondaryCta">{t('heroSecondaryCta')}</span>
-        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">→</span>
       </Button>
     </div>
 
@@ -60,13 +56,13 @@ const stats = [
   </div>
 
   <div class="relative mx-auto mt-10 sm:mt-20 max-w-6xl">
-    <div class="pointer-events-none absolute -inset-6 -z-10 rounded-2xl bg-gradient-to-b from-brand-cta/15 to-transparent blur-2xl"></div>
-    <div class="overflow-hidden rounded-xl border border-border-secondary bg-surface-100 shadow-[0_60px_120px_-60px_rgba(0,0,0,0.5)]">
+    <div class="hero-glow"></div>
+    <div class="relative rounded-xl float-animation mockup-shadow" style="z-index: 1;">
       <Image
-        src="/app_images/PC_TABLET_PHONE_MOCKUPS_KDSX_APP.png"
-        alt="The Octopos suite running across desktop, tablet, and phone"
-        width={2400}
-        height={1500}
+        src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.png"
+        alt="Point of Sale tablet — the front-of-house command center"
+        width={2710}
+        height={1920}
         sizes="(max-width: 640px) 100vw, 1150px"
         class="w-full h-auto object-contain"
         loading="eager"
