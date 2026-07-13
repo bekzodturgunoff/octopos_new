@@ -348,6 +348,12 @@ export const ko = {
   mockOdsPreparing: "준비 중",
   mockOdsNowReady: "준비 완료",
   mockOdsReadyLabel: "수령 준비 완료",
+  mockOdsItems: "항목",
+
+  // Mockup item descriptions
+  mockGuestDescPho: "쌀국수 · 허브",
+  mockGuestDescRolls: "바삭 · 스위트 칠리",
+  mockGuestDescLatte: "더블 샷",
 
   // Plan names
   planNameFree: "무료",

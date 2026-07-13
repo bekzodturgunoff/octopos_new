@@ -357,6 +357,12 @@ export const ru = {
   mockOdsPreparing: "Готовится",
   mockOdsNowReady: "Готово",
   mockOdsReadyLabel: "Готов к выдаче",
+  mockOdsItems: "товаров",
+
+  // Mockup item descriptions
+  mockGuestDescPho: "Рисовая лапша · травы",
+  mockGuestDescRolls: "Хрустящие · сладкий чили",
+  mockGuestDescLatte: "Двойная порция",
 
   // Plan names
   planNameFree: "Бесплатный",

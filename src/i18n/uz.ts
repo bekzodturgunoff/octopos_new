@@ -351,6 +351,12 @@ export const uz = {
   mockOdsPreparing: "Tayyorlanmoqda",
   mockOdsNowReady: "Tayyor",
   mockOdsReadyLabel: "Olishga tayyor",
+  mockOdsItems: "ta",
+
+  // Mockup item descriptions
+  mockGuestDescPho: "Guruchli noodle · o'tlar",
+  mockGuestDescRolls: "Qarsildoq · shirin chili",
+  mockGuestDescLatte: "Ikki porsiya",
 
   // Plan names
   planNameFree: "Bepul",

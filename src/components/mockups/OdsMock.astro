@@ -8,13 +8,13 @@ const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof 
 const t = createT(currentLang);
 
 const preparing = [
-  { id: 'A-121', items: '3 items' },
-  { id: 'A-120', items: '1 item' },
-  { id: 'A-119', items: '5 items' },
+  { id: 'A-121', count: 3 },
+  { id: 'A-120', count: 1 },
+  { id: 'A-119', count: 5 },
 ];
 const ready = [
-  { id: 'A-118', label: 'Ready for pickup', glow: true },
-  { id: 'A-117', label: 'Ready for pickup', glow: false },
+  { id: 'A-118', glow: true },
+  { id: 'A-117', glow: false },
 ];
 ---
 <div class="screen-frame">
@@ -34,7 +34,7 @@ const ready = [
           {preparing.map((o) => (
             <div class="flex items-center justify-between rounded-xl bg-surface-200 px-3 py-2.5 dark:bg-surface-400 lg:px-4 lg:py-3">
               <span class="text-base font-bold tracking-tight lg:text-lg">#{o.id}</span>
-              <span class="text-[0.62rem] text-brand-text/55 dark:text-brand-text-dark/55 lg:text-xs">{o.items}</span>
+              <span class="text-[0.62rem] text-brand-text/55 dark:text-brand-text-dark/55 lg:text-xs">{o.count} {t('mockOdsItems')}</span>
             </div>
           ))}
         </div>
@@ -44,7 +44,7 @@ const ready = [
           {ready.map((o) => (
             <div class={`rounded-xl px-3 py-2.5 lg:px-4 lg:py-3 ${o.glow ? 'animate-ready-glow bg-brand-cta text-dark-green' : 'bg-brand-cta/20 text-brand-cta-text dark:text-brand-cta'}`}>
               <div class="text-base font-bold tracking-tight lg:text-lg">#{o.id}</div>
-              <div class="text-[0.62rem] opacity-80 lg:text-xs">{o.label}</div>
+              <div class="text-[0.62rem] opacity-80 lg:text-xs" data-i18n="mockOdsReadyLabel">{t('mockOdsReadyLabel')}</div>
             </div>
           ))}
         </div>

@@ -9,21 +9,18 @@ const t = createT(currentLang);
 
 const items = [
   {
-    name: 'Beef Pho', desc: 'Rice noodles · herbs', price: '$12',
+    name: 'Beef Pho', desc: t('mockGuestDescPho'), price: '$12',
     dot: 'bg-amber-400', ink: 'text-amber-900',
-    // soup bowl with steam
     icon: '<path d="M4 12h16"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M8.5 8c.5-.8.5-1.6 0-2.4M12 8c.5-.8.5-1.6 0-2.4M15.5 8c.5-.8.5-1.6 0-2.4"/>',
   },
   {
-    name: 'Spring Rolls', desc: 'Crispy · sweet chili', price: '$6',
+    name: 'Spring Rolls', desc: t('mockGuestDescRolls'), price: '$6',
     dot: 'bg-rose-400', ink: 'text-rose-900',
-    // fresh leaf
     icon: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8a10 10 0 0 1-9 8z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
   },
   {
-    name: 'Iced Latte', desc: 'Double shot', price: '$4',
+    name: 'Iced Latte', desc: t('mockGuestDescLatte'), price: '$4',
     dot: 'bg-emerald-400', ink: 'text-emerald-900',
-    // to-go cup with steam
     icon: '<path d="M8 3c.4.5.4 1 0 1.6M12 3c.4.5.4 1 0 1.6M16 3c.4.5.4 1 0 1.6"/><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M4.5 8h15"/>',
   },
 ];

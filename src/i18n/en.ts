@@ -434,6 +434,12 @@ export const en = {
   mockOdsPreparing: "Preparing",
   mockOdsNowReady: "Now ready",
   mockOdsReadyLabel: "Ready for pickup",
+  mockOdsItems: "items",
+
+  // Mockup item descriptions
+  mockGuestDescPho: "Rice noodles · herbs",
+  mockGuestDescRolls: "Crispy · sweet chili",
+  mockGuestDescLatte: "Double shot",
 
   // Plan names
   planNameFree: "Free",
