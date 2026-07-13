@@ -20,6 +20,10 @@ const planLabels: PlanLabels = {
   perMonth: t('planPerMonth'),
   perYear: t('planPerYear'),
   free: t('planFree'),
+  planNameFree: t('planNameFree'),
+  planNameStarter: t('planNameStarter'),
+  planNameGrowth: t('planNameGrowth'),
+  planNameScale: t('planNameScale'),
 };
 const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
 ---
@@ -74,7 +78,7 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
 <ContactWizard />
 
 <script>
-  import { FALLBACK_PLANS, renderPlansHtml, API_URL } from '../lib/pricing';
+  import { FALLBACK_PLANS, renderPlansHtml, API_URL, PlanLabels } from '../lib/pricing';
 
   const grid = document.getElementById('pricing-grid');
   if (grid) {
@@ -91,7 +95,7 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
       enDict = all.en || {};
     } catch (e) {}
     const L = (k) => dict[k] ?? enDict[k] ?? '';
-    const labels = {
+    const labels: PlanLabels = {
       startFree: L('planStartFree'),
       getStarted: L('planGetStarted'),
       mostPopular: L('planMostPopular'),
@@ -100,6 +104,10 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
       perMonth: L('planPerMonth'),
       perYear: L('planPerYear'),
       free: L('planFree'),
+      planNameFree: L('planNameFree'),
+      planNameStarter: L('planNameStarter'),
+      planNameGrowth: L('planNameGrowth'),
+      planNameScale: L('planNameScale'),
     };
 
     function paint() {

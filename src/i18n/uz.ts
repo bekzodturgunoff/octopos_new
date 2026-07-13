@@ -340,6 +340,24 @@ export const uz = {
   themeDark: "Qorong‘i",
   stepLabel: "Bosqich",
 
+  // Mockup labels
+  mockGuestMenu: "Menyu",
+  mockGuestPopular: "Mashhur",
+  mockGuestMains: "Asosiy",
+  mockGuestDrinks: "Ichimliklar",
+  mockGuestCartItems: "2 ta mahsulot",
+  mockGuestViewCart: "Savat",
+  mockOdsTitle: "Buyurtmalar tablosi",
+  mockOdsPreparing: "Tayyorlanmoqda",
+  mockOdsNowReady: "Tayyor",
+  mockOdsReadyLabel: "Olishga tayyor",
+
+  // Plan names
+  planNameFree: "Bepul",
+  planNameStarter: "Boshlang'ich",
+  planNameGrowth: "O'sish",
+  planNameScale: "Kengayish",
+
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "Oylik",
   pricingBillingYearly: "Yillik",

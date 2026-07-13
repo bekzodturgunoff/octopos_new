@@ -152,6 +152,10 @@ export interface PlanLabels {
   perMonth: string;
   perYear: string;
   free: string;
+  planNameFree?: string;
+  planNameStarter?: string;
+  planNameGrowth?: string;
+  planNameScale?: string;
 }
 export const DEFAULT_LABELS: PlanLabels = {
   startFree: "Start free",
@@ -168,8 +172,12 @@ function priceHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   const price = plan.prices.find((p) => p.billingCycle === cycle) ?? plan.prices[0];
   const amount = price?.value.majorAmount ?? 0;
   if (amount === 0) {
-    return `<div class="text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight text-brand-text dark:text-brand-text-dark">${esc(L.free)}</div>
-      <div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.noCard)}</div>`;
+    const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
+    return `<div class="flex flex-wrap items-baseline gap-x-1.5">
+      <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-brand-text dark:text-brand-text-dark">$0</span>
+      <span class="text-sm font-medium text-brand-text/55 dark:text-brand-text-dark/55">${esc(suffix)}</span>
+    </div>
+    <div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.noCard)}</div>`;
   }
   const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
   const note = cycle === "yearly" ? `<div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.billedAnnually)}</div>` : "";
@@ -192,6 +200,14 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   const popular = plan.name === POPULAR_PLAN || plan.position === POPULAR_POSITION;
   const isFree = (plan.prices.find((p) => p.billingCycle === cycle)?.value.majorAmount ?? 0) === 0;
 
+  const nameKeys: Record<number, keyof PlanLabels> = {
+    1: 'planNameFree',
+    2: 'planNameStarter',
+    3: 'planNameGrowth',
+    4: 'planNameScale',
+  };
+  const planName = (nameKeys[plan.position] ? L[nameKeys[plan.position]] : undefined) || plan.name;
+
   const cardCls = popular
     ? "card relative flex flex-col p-6 ring-2 ring-brand-cta shadow-[0_44px_90px_-52px_rgba(20,60,20,0.5)] dark:shadow-[0_44px_90px_-44px_rgba(0,0,0,0.85)]"
     : "card flex flex-col p-6";
@@ -206,7 +222,7 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
 
   return `<div class="${cardCls} text-left text-brand-text dark:text-brand-text-dark">
     ${badge}
-    <div class="${nameCls}">${esc(plan.name)}</div>
+    <div class="${nameCls}">${esc(planName)}</div>
     <div class="mt-4 min-h-[4.25rem]">${priceHtml(plan, cycle, L)}</div>
     <p class="mt-1 min-h-[4.5rem] text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65">${esc(plan.description)}</p>
     <button type="button" data-plan-trigger="${esc(plan.name.toLowerCase())}" class="${btnClass} mt-6 w-full py-3 text-sm font-semibold">${esc(cta)}</button>

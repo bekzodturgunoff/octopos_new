@@ -423,6 +423,24 @@ export const en = {
   // Step labels
   stepLabel: "Step",
 
+  // Mockup labels
+  mockGuestMenu: "Menu",
+  mockGuestPopular: "Popular",
+  mockGuestMains: "Mains",
+  mockGuestDrinks: "Drinks",
+  mockGuestCartItems: "2 items",
+  mockGuestViewCart: "View cart",
+  mockOdsTitle: "Pickup display",
+  mockOdsPreparing: "Preparing",
+  mockOdsNowReady: "Now ready",
+  mockOdsReadyLabel: "Ready for pickup",
+
+  // Plan names
+  planNameFree: "Free",
+  planNameStarter: "Starter",
+  planNameGrowth: "Growth",
+  planNameScale: "Scale",
+
   pricingBillingMonthly: "Monthly",
   pricingBillingYearly: "Yearly",
   planStartFree: "Start free",

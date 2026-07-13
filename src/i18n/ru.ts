@@ -346,6 +346,24 @@ export const ru = {
   // Step labels
   stepLabel: "Шаг",
 
+  // Mockup labels
+  mockGuestMenu: "Меню",
+  mockGuestPopular: "Популярное",
+  mockGuestMains: "Основное",
+  mockGuestDrinks: "Напитки",
+  mockGuestCartItems: "2 товара",
+  mockGuestViewCart: "Корзина",
+  mockOdsTitle: "Табло заказов",
+  mockOdsPreparing: "Готовится",
+  mockOdsNowReady: "Готово",
+  mockOdsReadyLabel: "Готов к выдаче",
+
+  // Plan names
+  planNameFree: "Бесплатный",
+  planNameStarter: "Стартер",
+  planNameGrowth: "Рост",
+  planNameScale: "Масштаб",
+
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "Ежемесячно",
   pricingBillingYearly: "Ежегодно",

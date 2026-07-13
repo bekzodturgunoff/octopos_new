@@ -337,6 +337,24 @@ export const ko = {
   // Step labels
   stepLabel: "단계",
 
+  // Mockup labels
+  mockGuestMenu: "메뉴",
+  mockGuestPopular: "인기",
+  mockGuestMains: "메인",
+  mockGuestDrinks: "음료",
+  mockGuestCartItems: "2개 항목",
+  mockGuestViewCart: "장바구니",
+  mockOdsTitle: "픽업 디스플레이",
+  mockOdsPreparing: "준비 중",
+  mockOdsNowReady: "준비 완료",
+  mockOdsReadyLabel: "수령 준비 완료",
+
+  // Plan names
+  planNameFree: "무료",
+  planNameStarter: "스타터",
+  planNameGrowth: "성장",
+  planNameScale: "확장",
+
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "월간",
   pricingBillingYearly: "연간",

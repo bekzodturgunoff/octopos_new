@@ -1,4 +1,12 @@
 ---
+import { createT, SUPPORTED_LANGS } from '../../i18n';
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof SUPPORTED_LANGS)[number])
+  ? pathSegments[0]
+  : 'en';
+const t = createT(currentLang);
+
 const items = [
   {
     name: 'Beef Pho', desc: 'Rice noodles · herbs', price: '$12',
@@ -27,7 +35,7 @@ const items = [
       <header class="flex items-center justify-between px-4 pt-7 pb-3">
         <div>
           <div class="text-[0.58rem] font-semibold uppercase tracking-[0.22em] text-brand-text/50 dark:text-brand-text-dark/50">Table 12</div>
-          <div class="text-sm font-semibold">Menu</div>
+          <div class="text-sm font-semibold" data-i18n="mockGuestMenu">{t('mockGuestMenu')}</div>
         </div>
         <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-cta/20 text-brand-cta-text dark:text-brand-cta">
           <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -35,9 +43,9 @@ const items = [
       </header>
 
       <div class="flex gap-1.5 px-4 pb-2 text-[0.6rem]">
-        <span class="rounded-full bg-brand-cta px-2 py-0.5 font-semibold text-dark-green">Popular</span>
-        <span class="rounded-full bg-neutral px-2 py-0.5">Mains</span>
-        <span class="rounded-full bg-neutral px-2 py-0.5">Drinks</span>
+        <span class="rounded-full bg-brand-cta px-2 py-0.5 font-semibold text-dark-green" data-i18n="mockGuestPopular">{t('mockGuestPopular')}</span>
+        <span class="rounded-full bg-neutral px-2 py-0.5" data-i18n="mockGuestMains">{t('mockGuestMains')}</span>
+        <span class="rounded-full bg-neutral px-2 py-0.5" data-i18n="mockGuestDrinks">{t('mockGuestDrinks')}</span>
       </div>
 
       <div class="flex-1 space-y-2 overflow-hidden px-3 py-1">
@@ -59,8 +67,8 @@ const items = [
       </div>
 
       <div class="m-3 flex items-center justify-between rounded-2xl bg-brand-cta px-4 py-3 text-dark-green">
-        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] opacity-80">2 items</span>
-        <span class="text-sm font-bold">View cart · $22</span>
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] opacity-80" data-i18n="mockGuestCartItems">{t('mockGuestCartItems')}</span>
+        <span class="text-sm font-bold" data-i18n="mockGuestViewCart">{t('mockGuestViewCart')} · $22</span>
       </div>
     </div>
   </div>
