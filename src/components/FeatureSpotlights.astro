@@ -39,7 +39,7 @@ const tagClasses = {
           </ul>
         </div>
 
-        <div class={`${i % 2 === 1 ? 'lg:order-1' : ''} p-6`}>
+        <div class={`${i % 2 === 1 ? 'lg:order-1' : ''}`}>
           <div class="rounded-xl mockup-shadow">
             <Image
               src={s.img}
@@ -47,7 +47,7 @@ const tagClasses = {
               width={s.w}
               height={s.h}
               sizes="(max-width: 1024px) 100vw, 620px"
-              class="w-full max-h-[600px] object-contain"
+              class="w-full h-auto object-contain"
               loading="lazy"
               decoding="async"
             />
