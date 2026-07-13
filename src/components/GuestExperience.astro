@@ -27,13 +27,15 @@ const t = createT(currentLang);
         </div>
       </div>
 
-      <div id="app-ods" class="flex flex-col items-center justify-between scroll-mt-28 rounded-2xl border border-border-secondary bg-surface-200/60 px-6 py-12 dark:bg-surface-200/40">
-        <div class="w-full max-w-md">
-          <OdsMock />
+      <div id="app-ods" class="flex flex-col items-center justify-between scroll-mt-28 rounded-2xl border border-border-secondary bg-surface-200/60 px-6 pb-12 pt-6 dark:bg-surface-200/40">
+        <div class="flex w-full grow items-center justify-center min-h-0">
+          <div class="w-full">
+            <OdsMock />
+          </div>
         </div>
-        <div class="mt-9 text-center">
+        <div class="text-center">
           <Tag color="blue" data-i18n="journeyOdsStage">{t('journeyOdsStage')}</Tag>
-          <p class="mt-3 max-w-xs text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="journeyOdsTagline">{t('journeyOdsTagline')}</p>
+          <p class="mt-3 text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="journeyOdsTagline">{t('journeyOdsTagline')}</p>
         </div>
       </div>
     </div>
