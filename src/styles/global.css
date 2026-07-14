@@ -13,9 +13,14 @@
 
 html {
   font-family: "Inter", system-ui, sans-serif;
-  scroll-behavior: smooth;
   
   scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 :root {
@@ -825,5 +830,12 @@ cap-widget {
 
   .dark .mockup-shadow {
     filter: drop-shadow(0 20px 40px rgba(0,0,0,0.30)) drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-animation,
+  .animate-ready-glow {
+    animation: none !important;
   }
 }

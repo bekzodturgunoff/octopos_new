@@ -17,7 +17,7 @@ const pageTitles: Record<string, string | undefined> = {
 
 export async function getStaticPaths() {
   const validPages = ['home', 'pricing', 'faq', 'privacy', 'terms'] as const;
-  return SUPPORTED_LANGS.flatMap((lang) =>
+  return SUPPORTED_LANGS.filter((lang) => lang !== 'en').flatMap((lang) =>
     validPages.map((page) => ({
       params: { lang, slug: page === 'home' ? undefined : page },
     }))
