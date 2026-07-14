@@ -3,6 +3,7 @@ export const uz = {
   navFeatures: "Ilovalar",
   navPricing: "Narxlar",
   navFaq: "SAVOLLAR",
+  navDocs: "Hujjatlar",
   navThemeToggle: "Mavzuni almashtirish",
 
   seoTitle: "Octopos — restoranni avtomatlashtirish: POS, oshxona ekrani, QR menyu",

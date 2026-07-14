@@ -3,6 +3,7 @@ export const ru = {
   navFeatures: "Приложения",
   navPricing: "Тарифы",
   navFaq: "ВОПРОСЫ",
+  navDocs: "Документация",
   navThemeToggle: "Переключить тему",
 
   seoTitle: "Octopos — автоматизация ресторана: POS, кухонный экран, QR-меню",
