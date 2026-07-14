@@ -1,0 +1,16 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const currentLang = SUPPORTED_LANGS.includes(pathSegments[0] || '') ? pathSegments[0] : 'en';
+const t = createT(currentLang);
+---
+<ul class="flex items-center gap-3 justify-center" aria-label={t('paymentMethodsLabel')}>
+  <li>
+    <img src="/payments/click.png" alt="Click" class="h-5 w-auto block dark:hidden" width="79" height="20" loading="lazy" />
+    <img src="/payments/click-dark.svg" alt="Click" class="h-5 w-auto hidden dark:block" width="79" height="20" loading="lazy" />
+  </li>
+  <li>
+    <img src="/payments/payme.png" alt="Payme" class="h-5 w-auto block" width="62" height="20" loading="lazy" />
+  </li>
+</ul>

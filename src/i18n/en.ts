@@ -3,6 +3,7 @@ export const en = {
   navFeatures: "Apps",
   navPricing: "Pricing",
   navFaq: "FAQ",
+  navDocs: "Docs",
   navThemeToggle: "Toggle theme",
 
   seoTitle: "Octopos — Restaurant POS, Kitchen Display & QR Menu System",
@@ -148,6 +149,8 @@ export const en = {
   pricingBadge: "Pricing",
   pricingHeading: "One transparent subscription",
   pricingBody: "No hidden fees. No confusing tiers. Everything included.",
+  paymentMethodsLabel: "We accept",
+  posPaymentNote: "You can pay with your preferred payment processor, like Click or Payme.",
 
   pricingHelpHeading: "Running a franchise or need a hand setting up?",
   pricingHelpBody:

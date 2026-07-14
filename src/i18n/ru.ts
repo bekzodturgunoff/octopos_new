@@ -3,6 +3,7 @@ export const ru = {
   navFeatures: "Приложения",
   navPricing: "Тарифы",
   navFaq: "ВОПРОСЫ",
+  navDocs: "Документация",
   navThemeToggle: "Переключить тему",
 
   seoTitle: "Octopos — автоматизация ресторана: POS, кухонный экран, QR-меню",
@@ -144,6 +145,8 @@ export const ru = {
   pricingHeading: "Одна прозрачная подписка",
   pricingBody:
     "Никаких скрытых комиссий. Никаких запутанных уровней. Всё включено.",
+  paymentMethodsLabel: "Мы принимаем",
+  posPaymentNote: "Вы можете оплачивать удобным для вас платёжным сервисом — например, Click или Payme.",
 
   pricingHelpHeading: "Управляете франшизой или нужна помощь с настройкой?",
   pricingHelpBody:

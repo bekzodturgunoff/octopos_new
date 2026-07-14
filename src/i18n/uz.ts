@@ -3,6 +3,7 @@ export const uz = {
   navFeatures: "Ilovalar",
   navPricing: "Narxlar",
   navFaq: "SAVOLLAR",
+  navDocs: "Hujjatlar",
   navThemeToggle: "Mavzuni almashtirish",
 
   seoTitle: "Octopos — restoranni avtomatlashtirish: POS, oshxona ekrani, QR menyu",
@@ -142,6 +143,8 @@ export const uz = {
   pricingHeading: "Bitta shaffof obuna",
   pricingBody:
     "Yashirin to‘lovlar yo‘q. Chalkash darajalar yo‘q. Hammasi ichida.",
+  paymentMethodsLabel: "Biz qabul qilamiz",
+  posPaymentNote: "To‘lovni o‘zingizga qulay to‘lov tizimi — masalan, Click yoki Payme orqali amalga oshirishingiz mumkin.",
 
   pricingHelpHeading: "Franshiza yuritasizmi yoki sozlashda yordam kerakmi?",
   pricingHelpBody:

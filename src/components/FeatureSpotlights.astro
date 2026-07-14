@@ -37,6 +37,9 @@ const tagClasses = {
               </li>
             ))}
           </ul>
+          {s.key === 'Pos' && (
+            <p class="mt-6 text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="posPaymentNote">{tk('posPaymentNote')}</p>
+          )}
         </div>
 
         <div class={`${i % 2 === 1 ? 'lg:order-1' : ''}`}>

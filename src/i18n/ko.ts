@@ -3,6 +3,7 @@ export const ko = {
   navFeatures: "앱",
   navPricing: "요금제",
   navFaq: "질문",
+  navDocs: "문서",
   navThemeToggle: "테마 전환",
 
   seoTitle: "Octopos — 레스토랑 POS·주방 디스플레이·QR 메뉴 시스템",
@@ -137,6 +138,8 @@ export const ko = {
   pricingBadge: "요금",
   pricingHeading: "하나의 투명한 구독",
   pricingBody: "숨겨진 비용 없음. 복잡한 티어 없음. 모두 포함.",
+  paymentMethodsLabel: "결제 수단",
+  posPaymentNote: "Click 또는 Payme와 같이 편리한 결제 수단으로 결제할 수 있습니다.",
 
   pricingHelpHeading: "프랜차이즈를 운영하거나 설정에 도움이 필요하세요?",
   pricingHelpBody:
