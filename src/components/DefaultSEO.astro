@@ -6,13 +6,14 @@ const {
   keywords = '',
   image = '',
   lang = 'en',
+  robots = 'index, follow, max-image-preview:large',
 } = Astro.props;
 
 const pageTitle = title;
 
-let ogImageRaw = '/og.png';
+let ogImageRaw = '/og.jpg';
 if (image) {
-  ogImageRaw = typeof image === 'string' ? image : (image && image.src) ? image.src : '/og.png';
+  ogImageRaw = typeof image === 'string' ? image : (image && image.src) ? image.src : '/og.jpg';
 }
 const siteOrigin = typeof Astro !== 'undefined' && Astro.site ? String(Astro.site) : '';
 const ogImage = ogImageRaw && siteOrigin && ogImageRaw.startsWith('/') ? new URL(ogImageRaw, siteOrigin).toString() : ogImageRaw;
@@ -25,7 +26,8 @@ const altLocales = Object.entries(ogLocaleMap).filter(([code]) => code !== lang)
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 {keywords ? <meta name="keywords" content={keywords} /> : null}
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Octopos" />
+<meta name="robots" content={robots} />
 {canonical ? <link rel="canonical" href={canonical} /> : null}
 
 <!-- Open Graph -->

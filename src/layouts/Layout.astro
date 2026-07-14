@@ -13,9 +13,11 @@ const supportedLangs = SUPPORTED_LANGS;
 interface Props {
   lang?: string;
   title?: string;
+  robots?: string;
+  showHreflang?: boolean;
 }
 
-const { lang: propLang, title: propTitle } = Astro.props as Props;
+const { lang: propLang, title: propTitle, robots: propRobots, showHreflang = true } = Astro.props as Props;
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const pathLang = supportedLangs.includes(pathSegments[0] as SupportedLang)
   ? (pathSegments[0] as SupportedLang)
@@ -27,15 +29,18 @@ const t = createT(activeLang);
 
 const remainderSegments = pathLang ? pathSegments.slice(1) : pathSegments;
 const remainderPath = remainderSegments.join('/');
-const localizedPath = (langCode: SupportedLang) =>
-  `/${langCode}${remainderPath ? `/${remainderPath}` : ''}`;
+const localizedPath = (langCode: SupportedLang) => {
+  if (langCode === DEFAULT_LANGUAGE) {
+    return `/${remainderPath}` || '/';
+  }
+  return `/${langCode}${remainderPath ? `/${remainderPath}` : ''}`;
+};
 const canonicalPath = localizedPath(activeLang);
 
 const translationsJSON = JSON.stringify(translations);
 const canonicalHref = Astro.site ? new URL(canonicalPath, Astro.site).toString() : canonicalPath;
-const HONEYBADGER_KEY = import.meta.env.PUBLIC_HONEYBADGER_API_KEY || '';
 const currentYear = new Date().getFullYear();
-const localeBase = `/${activeLang}`;
+const localeBase = activeLang === DEFAULT_LANGUAGE ? '/' : `/${activeLang}`;
 const homePrefix = activeLang === DEFAULT_LANGUAGE ? '' : `/${activeLang}`;
 
 const seoDescription = t('seoDescription');
@@ -49,21 +54,20 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
     <meta name="yandex-verification" content="6b8a1f9f108bb1c4" />
-    <link rel="canonical" href={canonicalHref} />
-    {supportedLangs.map((langCode) => (
+    {showHreflang && supportedLangs.map((langCode) => (
       <link
         rel="alternate"
         hreflang={langCode}
         href={Astro.site ? new URL(localizedPath(langCode), Astro.site).toString() : localizedPath(langCode)}
       />
     ))}
-    <link rel="alternate" hreflang="x-default" href={Astro.site ? new URL(localizedPath(DEFAULT_LANGUAGE), Astro.site).toString() : localizedPath(DEFAULT_LANGUAGE)}/>
+    {showHreflang && <link rel="alternate" hreflang="x-default" href={Astro.site ? new URL(localizedPath(DEFAULT_LANGUAGE), Astro.site).toString() : localizedPath(DEFAULT_LANGUAGE)}/>}
     <link rel="icon" href="/favicon.ico" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <meta name="color-scheme" content="light" />
-    <link rel="preconnect" href="https://js.honeybadger.io" />
+    <link rel="preconnect" href="https://api.octopos.uz" />
     <link rel="preload" href="/fonts/Inter.var.woff2" as="font" type="font/woff2" crossorigin />
-    <DefaultSEO canonical={canonicalHref} image={'/og.png'} title={pageTitle} description={seoDescription} keywords={seoKeywords} lang={activeLang} />
+    <DefaultSEO canonical={canonicalHref} image={'/og.jpg'} title={pageTitle} description={seoDescription} keywords={seoKeywords} lang={activeLang} robots={propRobots} />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -73,6 +77,7 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
       "operatingSystem": "Web, iOS, Android",
       "inLanguage": ["en", "ru", "uz", "ko"],
       "description": "The restaurant operating system: five connected apps — Guest (QR ordering), POS, Kitchen Display, Order Display (ODS), and Dash (back office) — run your entire order lifecycle in sync.",
+      "dateModified": "2025-07-13",
       "offers": {
         "@type": "Offer",
         "price": "30.00",
@@ -104,7 +109,7 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
       "@type": "Organization",
       "name": "Octopos",
       "url": "https://octopos.uz",
-      "logo": "https://octopos.uz/og.png",
+      "logo": "https://octopos.uz/og.jpg",
       "areaServed": ["UZ", "KZ", "KG", "TJ", "TM"],
       "sameAs": [
         "https://t.me/octopos_uz",
@@ -125,6 +130,28 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
           "contactType": "customer support",
           "areaServed": ["UZ", "KZ", "KG", "TJ", "TM"],
           "availableLanguage": ["uz", "ru", "en"]
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Octopos",
+      "url": "https://octopos.uz"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://octopos.uz"
         }
       ]
     }

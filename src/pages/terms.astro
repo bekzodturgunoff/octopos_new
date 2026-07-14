@@ -5,7 +5,6 @@ import { createT } from '../i18n';
 
 const t = createT('en');
 const tk = (k: string) => t(k as Parameters<typeof t>[0]);
-const sections = Array.from({ length: 13 }, (_, i) => i + 1);
 ---
 
 <Layout lang="en" title="Terms of Service">
@@ -15,10 +14,12 @@ const sections = Array.from({ length: 13 }, (_, i) => i + 1);
       <span class="badge-pill" data-i18n="termsBadge">{t('termsBadge')}</span>
       <h1 class="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight" data-i18n="termsHeading">{t('termsHeading')}</h1>
       <p class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55" data-i18n="termsEffective">{t('termsEffective')}</p>
-      <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/80 dark:text-brand-text-dark/75" data-i18n="termsIntro">{t('termsIntro')}</p>
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/80 dark:text-brand-text-dark/75" data-i18n="termsIntro">
+        {t('termsIntro')}
+      </p>
 
       <div class="mt-8 space-y-6">
-        {sections.map((n) => (
+        {Array.from({ length: 13 }, (_, i) => i + 1).map((n) => (
           <div>
             <h2 class="text-lg font-semibold" data-i18n={`termsSection${n}Title`}>{tk(`termsSection${n}Title`)}</h2>
             <p class="mt-2 text-sm sm:text-base leading-relaxed text-brand-text/75 dark:text-brand-text-dark/75" data-i18n={`termsSection${n}Body`}>{tk(`termsSection${n}Body`)}</p>
