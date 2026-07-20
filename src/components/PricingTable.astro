@@ -1,6 +1,6 @@
 ---
 import { createT, SUPPORTED_LANGS } from '../i18n';
-import { FALLBACK_PLANS, renderPlansHtml, type PlanLabels } from '../lib/pricing';
+import { type PlanLabels } from '../lib/pricing';
 import ContactWizard from './ContactWizard.astro';
 import Button from './ui/Button.astro';
 import { Image } from 'astro:assets';
@@ -25,9 +25,8 @@ const planLabels: PlanLabels = {
   planNameGrowth: t('planNameGrowth'),
   planNameScale: t('planNameScale'),
 };
-const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
 ---
-<section id="pricing" class="w-full px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
+<section id="pricing" hidden class="w-full px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
   <div class="max-w-7xl mx-auto">
     <div class="max-w-2xl">
   <span class="eyebrow" data-i18n="pricingBadge">{t('pricingBadge')}</span>
@@ -47,7 +46,8 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
       </div>
     </div>
 
-    <div id="pricing-grid" class="mt-10 grid items-start gap-5 md:grid-cols-2 lg:gap-4 xl:grid-cols-4" set:html={initialPlansHtml}></div>
+    <script type="application/json" id="pricing-data" set:html={JSON.stringify({ labels: planLabels })}></script>
+    <div id="pricing-grid" class="mt-10 grid items-start gap-5 md:grid-cols-2 lg:gap-4 xl:grid-cols-4"></div>
 
     <div class="mt-10 panel flex flex-col items-start gap-4 p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10 text-left text-brand-text dark:text-brand-text-dark">
       <div class="max-w-2xl">
@@ -78,37 +78,14 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
 <ContactWizard />
 
 <script>
-  import { FALLBACK_PLANS, renderPlansHtml, API_URL, PlanLabels } from '../lib/pricing';
+  import { renderPlansHtml, API_URL } from '../lib/pricing';
 
   const grid = document.getElementById('pricing-grid');
   if (grid) {
-    let plans = FALLBACK_PLANS;
+    const data = JSON.parse(document.getElementById('pricing-data')?.textContent || '{}');
+    let plans = [];
+    const labels = data.labels || {};
     let cycle = 'monthly';
-
-    const SUPPORTED = ['en', 'ru', 'ko', 'uz'];
-    const seg = location.pathname.split('/').filter(Boolean)[0];
-    const pageLang = SUPPORTED.includes(seg) ? seg : 'en';
-    let dict = {}, enDict = {};
-    try {
-      const all = JSON.parse(document.getElementById('translations-data')?.textContent || '{}');
-      dict = all[pageLang] || {};
-      enDict = all.en || {};
-    } catch (e) {}
-    const L = (k) => dict[k] ?? enDict[k] ?? '';
-    const labels: PlanLabels = {
-      startFree: L('planStartFree'),
-      getStarted: L('planGetStarted'),
-      mostPopular: L('planMostPopular'),
-      noCard: L('planNoCard'),
-      billedAnnually: L('planBilledAnnually'),
-      perMonth: L('planPerMonth'),
-      perYear: L('planPerYear'),
-      free: L('planFree'),
-      planNameFree: L('planNameFree'),
-      planNameStarter: L('planNameStarter'),
-      planNameGrowth: L('planNameGrowth'),
-      planNameScale: L('planNameScale'),
-    };
 
     function paint() {
       grid.innerHTML = renderPlansHtml(plans, cycle, labels);
@@ -143,12 +120,20 @@ const initialPlansHtml = renderPlansHtml(FALLBACK_PLANS, 'monthly', planLabels);
     });
     moveBillingSlider('monthly');
 
-    fetch(`${API_URL}/plans.get`, { headers: { accept: 'application/json', 'Accept-Language': pageLang } })
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    const pageLang = ['en', 'ru', 'ko', 'uz'].includes(seg) ? seg : 'en';
+    const section = document.getElementById('pricing');
+    fetch(`${API_URL}/plans.get?lang=${pageLang}`, {
+      cache: 'no-store',
+      headers: { accept: 'application/json', 'Accept-Language': pageLang },
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d && Array.isArray(d.plans) && d.plans.length) {
           plans = d.plans;
           paint();
+          if (section) section.hidden = false;
+          moveBillingSlider(cycle);
         }
       })
       .catch(() => {});
