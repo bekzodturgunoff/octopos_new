@@ -238,6 +238,11 @@ export const en = {
   wizardErrorBody:
     "Oops! Something broke on our end. We're working on it, but for a fast fix, please email us directly at support@octopos.uz",
 
+  wizardWelcomeBackTitle: "Welcome back",
+  wizardWelcomeBackBody: 'You already created a trial account for "{name}".',
+  wizardContinue: "Continue to your dashboard",
+  wizardStartFresh: "Create a new account instead",
+
 
   faqBadge: "FAQ",
   faqHeading: "Common Questions",

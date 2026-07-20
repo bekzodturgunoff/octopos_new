@@ -230,6 +230,11 @@ export const uz = {
   wizardErrorBody:
     "Afsus, bizda nosozlik. Tez yechim uchun support@octopos.uz manziliga yozing",
 
+  wizardWelcomeBackTitle: "Yana xush kelibsiz",
+  wizardWelcomeBackBody: "Siz allaqachon «{name}» uchun sinov akkauntini yaratgansiz.",
+  wizardContinue: "Boshqaruv paneliga o‘tish",
+  wizardStartFresh: "Yangi akkaunt yaratish",
+
 
   faqBadge: "SAVOLLAR",
   faqHeading: "Ko‘p so‘raladigan savollar",
