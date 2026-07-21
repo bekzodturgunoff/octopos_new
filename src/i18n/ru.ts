@@ -233,6 +233,11 @@ export const ru = {
   wizardErrorBody:
     "Упс! У нас возникла ошибка. Для быстрого решения напишите на support@octopos.uz",
 
+  wizardWelcomeBackTitle: "С возвращением",
+  wizardWelcomeBackBody: "У вас уже есть пробный аккаунт для «{name}».",
+  wizardContinue: "Перейти в панель управления",
+  wizardStartFresh: "Создать новый аккаунт",
+
 
   faqBadge: "ВОПРОСЫ",
   faqHeading: "Частые вопросы",

@@ -224,6 +224,11 @@ export const ko = {
   wizardErrorBody:
     "문제가 발생했습니다. 빠른 처리 원하시면 support@octopos.uz 로 메일 주세요",
 
+  wizardWelcomeBackTitle: "다시 오신 것을 환영합니다",
+  wizardWelcomeBackBody: '"{name}" 체험 계정이 이미 생성되어 있습니다.',
+  wizardContinue: "대시보드로 이동",
+  wizardStartFresh: "새 계정 만들기",
+
 
   faqBadge: "자주 묻는 질문",
   faqHeading: "공통 질문",
