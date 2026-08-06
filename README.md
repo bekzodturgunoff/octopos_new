@@ -1,129 +1,72 @@
 # Octopos Landing
 
 ![Astro](https://img.shields.io/badge/Astro-5.0-FF5D01?style=for-the-badge&logo=astro&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Resend](https://img.shields.io/badge/Resend-Email_API-black?style=for-the-badge&logo=resend&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-A high-performance, professional marketing site built with Astro 5 and Tailwind CSS v4. Deployed on Vercel, integrating an instant-bootstrapping wizard that allows new restaurants to create trials and immediately deploy into their dashboard.
+Marketing site for Octopos (octopos.uz) built with Astro 5. The site is fully static and prerendered — there is no server output, no API routes, and no serverless adapter. All interactive features talk to external APIs directly from the browser.
 
-## ✨ Features
+## Features
 
-- **Blazing Fast Performance:** Leverages Astro 5 with mostly prerendered static pages.
-- **Modern Styling:** Designed with the latest Tailwind CSS v4 for a responsive, sleek UI.
-- **Instant Account Bootstrap:** Onboarding wizard connects directly to the backend to generate fully functional trial accounts in real-time.
-- **Standalone API Support:** Retains `/api/lead` compatibility with Resend via the Vercel serverless adapter.
+- **Fully static build:** `output: "static"` with prerendered pages and a generated sitemap.
+- **Localized copy:** English, Russian, Korean, and Uzbek via `src/i18n/{en,ru,ko,uz}.ts`.
+- **Instant trial wizard (`WizardForm.astro`):** Collects a restaurant name, validates a captcha (`cap-widget`), and provisions a trial tenant by calling `PUBLIC_TRIAL_API_BASE_URL/tenants.create`. On success the response's `apps.dash` URL is stored in `localStorage` and opened in a new tab.
+- **Sales/support contact wizard (`ContactWizard.astro`):** Client-side validation and a localized success message only. It does not send anything to a backend.
+- **Live pricing:** Fetched client-side from `https://api.octopos.uz/plans.get` with a static fallback; USD prices are converted client-side with `Intl.NumberFormat`.
+- **Octopos Agent downloads (`AgentDownload.astro`):** Per-OS (Windows/Linux/macOS) download buttons with an x64/ARM64 toggle, linking to release artifacts on `https://artifacts.octopos.uz/`.
 
-## 🚀 Getting Started
+## Getting Started
 
-### Prerequisites
+Prerequisites: Node.js 18+ and `pnpm` (the repo is tracked with `pnpm-lock.yaml`).
 
-Make sure you have Node.js installed. Node 18+ is supported (Node 22 is also fine and matches some serverless runtimes).
-
-> Recommended package manager: `pnpm` (this repository is tracked with `pnpm-lock.yaml`).
-
-### Local Development Flow
-
-1. **Install dependencies:**
-   ```bash
-   pnpm install
-   ```
-2. **Set up environment variables:**
-   Copy the example environment file and fill in your credentials.
-   ```bash
-   cp .env.example .env.local
-   ```
-3. **Start the development server:**
-   ```bash
-   pnpm dev
-   ```
-   *Open [http://localhost:4321](http://localhost:4321) in your browser to view the site.*
-
-### Build for Production
-
-To build the project locally or verify the build step:
 ```bash
-pnpm build
+pnpm install
+cp .env.example .env.local
+pnpm dev
 ```
-*Note: The project uses the Vercel adapter (`@astrojs/vercel`) with mostly prerendered pages and a small server output for API routes.*
 
-## 🏗️ Architecture Flow
+Open [http://localhost:4321](http://localhost:4321).
 
-The core interactive feature of the landing page is the onboarding wizard. Data flow currently happens as follows:
+## Scripts
 
-1. **Client Submission (`WizardForm.astro`)**: The user fills out the instant trial wizard, collecting the business name, email, and password. 
-2. **Instant Trial Bootstrap**: Once submitted, the form automatically executes a `POST` request to the backend service (defined via `PUBLIC_TRIAL_API_BASE_URL/bootstrap`) to provision a trial kitchen/restaurant right away.
-3. **Auto-Login and Redirect**: Upon successful account bootstrap, the form immediately invokes `PUBLIC_TRIAL_API_BASE_URL/auth.signInWithPassword`. When authentication completes, the user is redirected smoothly into the web application at the URL defined by `PUBLIC_DASH_APP_URL`. 
-4. **Standalone Lead API (`api/lead.ts`)**: While the primary wizard executes immediate account generation, the repository additionally ships a standalone `/api/lead` serverless endpoint that can route raw leads via email alerts using Resend. 
+| Command | Description |
+| :--- | :--- |
+| `pnpm dev` | Start the Astro dev server |
+| `pnpm build` | Production build (static output in `dist/`) |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm lint` | Run ESLint |
 
-## 🔐 Current Onboarding Architecture
+There is no test suite.
 
-> **Security Note regarding Password Handling:**
-> For operator onboarding convenience within the standalone `/api/lead` endpoint, the current architectural implementation intentionally transports and includes plaintext password values within lead notifications. This is a deliberate product decision and is not considered an immediate blocker for this repository. Please ensure that access to the notification inbox is strictly controlled and handled accordingly.
+## Environment Variables
 
-## ⚙️ Environment Variables
-
-To configure the serverless API, external service integration, and email notifications, you need to set up the following environment variables. In Vercel, navigate to **Project → Settings → Environment Variables**. Locally, add these to your `.env.local` file.
-
-| Variable | Description | Where to get it |
+| Variable | Used by | Notes |
 | :--- | :--- | :--- |
-| `PUBLIC_TRIAL_API_BASE_URL` | The external REST API base URL used for the bootstrap and sign-in processes (e.g. `https://api.Octopos.com`). | Developer configuration |
-| `PUBLIC_DASH_APP_URL` | The URL structure where the dashboard frontend is hosted, used for post-signup redirection (e.g. `https://dash.Octopos.com`). | Developer configuration |
-| `RESEND_API_KEY` | API Key used to authenticate with Resend for legacy/standalone lead emails. **(Keep secure)** | [Resend Dashboard](https://resend.com) → API Keys |
-| `FROM_EMAIL` | The verified sender email address configured in your Resend account (e.g., `leads@yourdomain.com`). | [Resend Dashboard](https://resend.com) → Domains |
-| `TO_EMAIL` | The designated recipient(s) for lead notifications. Can be a single email or a comma-separated list. | Your choice (e.g., `bekzodturgunoff@gmail.com`) |
+| `PUBLIC_TRIAL_API_BASE_URL` | `WizardForm.astro` | Base URL for the trial bootstrap API. Defaults to `https://api.octopos.uz` when unset. |
 
-## 🧪 Testing the Endpoint
+The remaining entries in `.env.example` (`RESEND_API_KEY`, `FROM_EMAIL`, `TO_EMAIL`, `PUBLIC_DASH_APP_URL`) are legacy leftovers and are not referenced by the source code. The trial wizard receives the dashboard URL from the `tenants.create` response, not from an env var.
 
-Once deployed (or running locally), you can test the serverless endpoint using `curl`. 
+## Architecture Flow
 
-Ensure the `RESEND_API_KEY`, `FROM_EMAIL`, and `TO_EMAIL` are securely configured on Vercel before testing production.
+1. The user opens the trial wizard and enters a restaurant name.
+2. `cap-widget` issues a captcha token, sent as the `X-Cap-Token` header.
+3. The form POSTs `{ "name": <businessName> }` to `${PUBLIC_TRIAL_API_BASE_URL}/tenants.create` (JSON, `credentials: "include"`).
+4. On a successful response containing `id`, the returned `apps.dash` URL is persisted to `localStorage` and the button turns into "Proceed"; clicking it opens the dashboard in a new tab.
 
-```bash
-curl -s -X POST https://<your-domain>/api/lead \
-	-H "Content-Type: application/json" \
-	-d '{
-		"businessName": "Test Bistro",
-		"email": "test@example.com",
-		"password": "secretpassword123",
-		"timestamp": "2025-10-28T12:00:00Z"
-	}'
-```
-
-**Expected Results:**
-- **HTTP 200:** Successful delivery via configured channel(s).
-- **HTTP 501:** API not configured.
-- **HTTP 400:** Bad Request (e.g., invalid JSON or missing Content-Type).
-
----
-*Note: All legacy or archived components have been removed to keep the repository lean.*
-
-## Behavior Notes (what changed recently)
-
-- **Contact wizards show success messages:** All contact/lead modals (the sales/support contact modal) now display a localized success confirmation after submitting the form. The exception is the instant trial `WizardForm.astro` — that component performs an immediate bootstrap + sign-in and redirects the user into the dashboard instead of rendering a local success panel.
-- **Contact image uploader:** The contact modal supports attaching an image (client-side only). Images are previewed in the modal and validated client-side (must be an image and ≤ 5MB). There is no server-side image upload in this component by default.
-- **Enterprise CTA → Contact modal:** The Enterprise/CUSTOM plan CTA opens the contact modal instead of bootstrapping an account.
-- **Default theme:** The site defaults to light theme on first visit; users can toggle and the chosen theme is persisted.
+The contact/sales wizard and the pricing table are the other client-side integrations; both are static-friendly and need no server.
 
 ## Localization & Pricing
 
-- **Region-based language & currency:** The landing page infers region/language from the URL segments and the browser environment (where available) and displays localized copy from `src/i18n/*`.
-- **Localized price display:** Prices are stored as a USD base value (e.g. `data-base-usd="30"`) and converted client-side for the visitor using `Intl.NumberFormat` and an exchange-rate fallback map. Pretty rounding and compact formatting are applied so prices render as readable localized strings (for example: `359,000 сум`).
-- **Strings & translations:** All UI strings are externalized into `src/i18n/` (`en.ts`, `ru.ts`, `ko.ts`, `uz.ts`). Add or update keys there to change copy displayed across the site.
+- Region/language is inferred from the URL segments (and the browser where available) and localized copy is served from `src/i18n/*`.
+- Prices are stored as USD base values (e.g. `data-base-usd="30"`) and converted client-side using `Intl.NumberFormat` with an exchange-rate fallback map.
+- Add or update UI strings by editing `src/i18n/en.ts` first, then mirroring the change in `ru.ts`, `ko.ts`, and `uz.ts`.
 
 ## Branding & Fonts
 
-- The repository references licensed fonts (Circular Std) but the `@font-face` `src` entries are commented out by default to avoid build-time errors if you don't have the licensed font files. To re-enable Circular, place the licensed `.woff2` files into `public/fonts/` and uncomment the `@font-face` `src` values in `src/styles/global.css`.
-- Logo assets were standardized: `logo_light.png` / `logo_dark.png` are used depending on theme. Old `/logo.png` references were replaced.
-
-## Testing & Scripts
-
-- **Run tests:** `pnpm test` (Vitest) — unit/integration tests for the landing page. The onboarding wizard tests expect legacy compatibility markers (e.g., `data-step` spans and hidden inputs) which are preserved.
-- **Lint:** `pnpm lint`
-- **Dev server:** `pnpm dev`
-- **Build:** `pnpm build`
+- Font: the Inter variable font, served from `public/fonts/Inter.var.woff2` and declared in `src/styles/global.css`.
+- Logos: `src/assets/logo_light.png` and `src/assets/logo_dark.png`, imported by `Header.astro` and switched by theme.
 
 ## Known Gotchas
 
-- `.vercel` / build artifacts: If you find a committed `.vercel` folder or other build outputs in the repo, remove them from source control. The repo should not contain build artifacts.
-- **Contact wizard image uploads:** Intentional client-only preview; if you want to persist uploads, wire the form to your upload endpoint and handle multipart/form-data on the server.
+- The contact/sales wizard shows success without sending a message. To make it real you need a backend endpoint and to POST from the form's submit handler.
+- `public/os_images/` holds the per-OS SVG icons used by the agent download section; `public/app_images/` and `public/payments/` hold app and payment images.
+- Build artifacts (`dist/`) and the `node_modules`-cached copies of these docs are not tracked in source control.
