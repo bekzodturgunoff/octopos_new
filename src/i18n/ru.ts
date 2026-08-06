@@ -118,6 +118,24 @@ export const ru = {
   howStep3Body:
     "Установите кухонный экран и наблюдайте, как заказы идут без задержек.",
 
+  dlBadge: "Загрузки",
+  dlHeading: "Установите Octopos Agent",
+  dlBody:
+    "Octopos Agent работает на компьютере в вашем ресторане и поддерживает связь касс, принтеров и кухонных экранов — даже при обрыве интернета. Установите один раз; обновлениями управляем удалённо.",
+  dlWindows: "Windows",
+  dlWindowsBody: "Устанавливает агент и локальный сервер как службы Windows.",
+  dlLinux: "Linux",
+  dlLinuxBody: "Содержит агент, локальный сервер и файлы служб.",
+  dlMacos: "macOS",
+  dlMacosBody: "Содержит агент, локальный сервер и файлы служб.",
+  dlWinX64: "x64",
+  dlWinArm: "ARM64",
+  dlLinX64: "AMD64",
+  dlLinArm: "ARM64",
+  dlMacX64: "Intel",
+  dlMacArm: "Apple Silicon",
+  dlDownload: "Скачать",
+
   testimonialsBadge: "От наших пользователей",
   testimonialsHeading: "Что говорят владельцы ресторанов",
 

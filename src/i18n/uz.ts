@@ -116,6 +116,24 @@ export const uz = {
   howStep3Body:
     "Oshxona displeyini o‘rnating va buyurtmalar kechikmasdan oqishini kuzating.",
 
+  dlBadge: "Yuklab olish",
+  dlHeading: "Octopos Agent-ni o‘rnating",
+  dlBody:
+    "Octopos Agent restorandagi kompyuterda ishlaydi va internet uzilganda ham kassalar, printerlar va oshxona displeylarini bog‘lab turadi. Bir marta o‘rnating; yangilanishlarni masofadan boshqaramiz.",
+  dlWindows: "Windows",
+  dlWindowsBody: "Agent va lokal serverni Windows xizmatlari sifatida o‘rnatadi.",
+  dlLinux: "Linux",
+  dlLinuxBody: "Agent, lokal server va xizmat fayllarini o‘z ichiga oladi.",
+  dlMacos: "macOS",
+  dlMacosBody: "Agent, lokal server va xizmat fayllarini o‘z ichiga oladi.",
+  dlWinX64: "x64",
+  dlWinArm: "ARM64",
+  dlLinX64: "AMD64",
+  dlLinArm: "ARM64",
+  dlMacX64: "Intel",
+  dlMacArm: "Apple Silicon",
+  dlDownload: "Yuklab olish",
+
   testimonialsBadge: "Foydalanuvchilardan",
   testimonialsHeading: "Restoran egalari nimalar deyishmoqda",
 

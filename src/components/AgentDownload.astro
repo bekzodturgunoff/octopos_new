@@ -1,0 +1,151 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+import Button from './ui/Button.astro';
+
+const VERSION = 'v0.0.24';
+const BASE_URL = `https://artifacts.octopos.uz/releases/octopos-api-spoke/${VERSION}`;
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof SUPPORTED_LANGS)[number])
+  ? pathSegments[0]
+  : 'en';
+const t = createT(currentLang);
+
+const platforms = [
+  {
+    key: 'windows',
+    nameKey: 'dlWindows',
+    bodyKey: 'dlWindowsBody',
+    img: '/os_images/icons8-windows-10.svg',
+    arch: { x64: 'dlWinX64', arm64: 'dlWinArm' },
+    files: {
+      x64: 'octopos-api-spoke-x64.msi',
+      arm64: 'octopos-api-spoke-arm64.msi',
+    },
+  },
+  {
+    key: 'linux',
+    nameKey: 'dlLinux',
+    bodyKey: 'dlLinuxBody',
+    img: '/os_images/icons8-linux.svg',
+    arch: { x64: 'dlLinX64', arm64: 'dlLinArm' },
+    files: {
+      x64: 'octopos-api-spoke-linux-amd64.tar.gz',
+      arm64: 'octopos-api-spoke-linux-arm64.tar.gz',
+    },
+  },
+  {
+    key: 'macos',
+    nameKey: 'dlMacos',
+    bodyKey: 'dlMacosBody',
+    img: '/os_images/icons8-apple-inc.svg',
+    invert: true,
+    arch: { x64: 'dlMacX64', arm64: 'dlMacArm' },
+    files: {
+      x64: 'octopos-api-spoke-darwin-amd64.tar.gz',
+      arm64: 'octopos-api-spoke-darwin-arm64.tar.gz',
+    },
+  },
+] as const;
+---
+<section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl">
+    <div class="max-w-2xl">
+      <span class="eyebrow" data-i18n="dlBadge">{t('dlBadge')}</span>
+      <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-brand-text dark:text-brand-text-dark" data-i18n="dlHeading">{t('dlHeading')}</h2>
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="dlBody">{t('dlBody')}</p>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {platforms.map((p) => (
+        <div class="card flex flex-col p-5 sm:p-6 text-brand-text dark:text-brand-text-dark">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-200">
+            <img src={p.img} alt={t(p.nameKey)} width="24" height="24" class={['h-6 w-6 object-contain', p.invert ? 'dark:invert' : ''].filter(Boolean).join(' ')} loading="lazy" />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold tracking-tight" data-i18n={p.nameKey}>{t(p.nameKey)}</h3>
+          <p class="mt-2 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={p.bodyKey}>{t(p.bodyKey)}</p>
+
+          <div class="mt-auto pt-6">
+            <div class="flex items-center justify-center">
+              <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Processor architecture">
+                <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-brand-cta shadow transition-all duration-200 ease-in-out"></span>
+                <button type="button" data-arch="x64" aria-pressed="true" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n={p.arch.x64}>{t(p.arch.x64)}</button>
+                <button type="button" data-arch="arm64" aria-pressed="false" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70" data-i18n={p.arch.arm64}>{t(p.arch.arm64)}</button>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-center">
+              <Button
+                as="a"
+                href={`${BASE_URL}/${p.files.x64}`}
+                color="brand"
+                size="md"
+                target="_blank"
+                rel="noopener"
+                class="w-full sm:w-auto"
+                data-dl-link
+                data-arch-url-x64={`${BASE_URL}/${p.files.x64}`}
+                data-arch-url-arm64={`${BASE_URL}/${p.files.arm64}`}
+              >
+                <svg class="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span data-i18n="dlDownload">{t('dlDownload')}</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function positionSlider(card) {
+    const group = card.querySelector('[role="group"]');
+    const slider = card.querySelector('[data-slider]');
+    const btn = card.querySelector('[data-arch][aria-pressed="true"]');
+    if (!group || !slider || !btn) return;
+    const gr = group.getBoundingClientRect();
+    const br = btn.getBoundingClientRect();
+    slider.style.left = `${br.left - gr.left}px`;
+    slider.style.width = `${br.width}px`;
+  }
+
+  document.querySelectorAll('[data-dl-link]').forEach((link) => {
+    const card = link.closest('.card');
+    if (!card) return;
+
+    const applyArch = () => {
+      const active = card.querySelector('[data-arch][aria-pressed="true"]');
+      const arch = active ? active.getAttribute('data-arch') : 'x64';
+      const url = link.getAttribute(`data-arch-url-${arch}`);
+      if (url) link.setAttribute('href', url);
+    };
+
+    card.querySelectorAll('[data-arch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        card.querySelectorAll('[data-arch]').forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          b.classList.toggle('text-dark-green', isActive);
+          b.classList.toggle('text-brand-text/70', !isActive);
+          b.classList.toggle('dark:text-brand-text-dark/70', !isActive);
+        });
+        applyArch();
+        positionSlider(card);
+      });
+    });
+
+    applyArch();
+    positionSlider(card);
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      document.querySelectorAll('[data-dl-link]').forEach((link) => {
+        const card = link.closest('.card');
+        if (card) positionSlider(card);
+      });
+    }, 150);
+  });
+</script>

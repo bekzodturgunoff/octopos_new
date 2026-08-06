@@ -112,6 +112,24 @@ export const ko = {
   howStep3Title: "주방 활성화",
   howStep3Body: "주방 디스플레이를 설치하고 끊김없이 흐르는 주문을 확인하세요.",
 
+  dlBadge: "다운로드",
+  dlHeading: "Octopos Agent 설치하기",
+  dlBody:
+    "Octopos Agent는 매장의 컴퓨터에서 실행되며 인터넷이 끊겨도 POS, 프린터, 주방 디스플레이 연결을 유지합니다. 한 번만 설치하면 업데이트는 원격으로 관리됩니다.",
+  dlWindows: "Windows",
+  dlWindowsBody: "에이전트와 로컬 서버를 Windows 서비스로 설치합니다.",
+  dlLinux: "Linux",
+  dlLinuxBody: "에이전트, 로컬 서버, 서비스 유닛을 포함합니다.",
+  dlMacos: "macOS",
+  dlMacosBody: "에이전트, 로컬 서버, 서비스 유닛을 포함합니다.",
+  dlWinX64: "x64",
+  dlWinArm: "ARM64",
+  dlLinX64: "AMD64",
+  dlLinArm: "ARM64",
+  dlMacX64: "Intel",
+  dlMacArm: "Apple Silicon",
+  dlDownload: "다운로드",
+
   testimonialsBadge: "고객의 말",
   testimonialsHeading: "레스토랑 운영자들이 말하는 변화",
 

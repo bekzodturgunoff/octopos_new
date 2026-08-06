@@ -121,6 +121,24 @@ export const en = {
   howStep3Body:
     "Mount your kitchen display and watch orders flow in without delays.",
 
+  dlBadge: "Downloads",
+  dlHeading: "Install the Octopos Agent",
+  dlBody:
+    "The Octopos Agent runs on a computer in your restaurant and keeps your tills, printers and kitchen displays connected — even if the internet drops. Install it once; we manage updates remotely.",
+  dlWindows: "Windows",
+  dlWindowsBody: "Installs the agent and local server as Windows services.",
+  dlLinux: "Linux",
+  dlLinuxBody: "Contains the agent, local server, and service units.",
+  dlMacos: "macOS",
+  dlMacosBody: "Contains the agent, local server, and service units.",
+  dlWinX64: "x64",
+  dlWinArm: "ARM64",
+  dlLinX64: "AMD64",
+  dlLinArm: "ARM64",
+  dlMacX64: "Intel",
+  dlMacArm: "Apple Silicon",
+  dlDownload: "Download",
+
   testimonialsBadge: "From our users",
   testimonialsHeading: "What restaurant owners are saying",
 
