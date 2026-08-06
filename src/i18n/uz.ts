@@ -457,4 +457,25 @@ export const uz = {
   journeyDashB2: "Ombor, moliya va ish haqi",
   journeyDashB3: "Xodim rollari va ruxsatlari",
   journeyDashB4: "Koʻp filialli boshqaruv",
+
+  // ── Integrations ──
+  integrationsBadge: "Integratsiyalar",
+  integrationsHeading: "Mehmonlaringiz allaqachon ishlatadigan xizmatlar bilan ishlaydi",
+  integrationsBody:
+    "Octopos sizning shahringizga tanish boʻlgan toʻlov, yetkazib berish va messenjer ilovalariga ulanadi — har bir buyurtma oshxonaga aynan kerakli joyga yetib boradi.",
+
+  integrationsFeatureTag: "Yetkazib berish marketpleysi",
+  integrationsFeatureTitle: "Yandex Eats yetkazib berish buyurtmalari toʻgʻridan-toʻgʻri oshxonangizga keladi",
+  integrationsFeatureBody:
+    "Mijoz Yandex Eats orqali buyurtma berganida, tiket oshxona ekranida zal buyurtmalari bilan birga paydo boʻladi — qoʻngʻiroq, qayta kiritish yoki yoʻqolgan buyurtmalarsiz.",
+  integrationsFeatureBullet1: "Buyurtmalar oshxona ekranida avtomatik paydo boʻladi",
+  integrationsFeatureBullet2: "Yetkazib berish uchun alohida planshet yoki xodim kerak emas",
+  integrationsFeatureBullet3: "Kuryer holati avtomatik sinxronlanadi",
+
+  integrationsTelegramName: "Telegram",
+  integrationsTelegramDesc: "Buyurtma ogohlantirishlari, xodimlar bildirishnomalari va kunlik hisobotlar biznes chattingizga.",
+  integrationsYandexEatsName: "Yandex Eats",
+  integrationsYandexEatsDesc: "Menyu va yetkazib berish buyurtmalari qoʻlda kiritishsiz POS va oshxonaga sinxronlanadi.",
+  integrationsUzumName: "Uzum Tezkor",
+  integrationsUzumDesc: "Uzum Tezkor yetkazib berish buyurtmalari oshxona ekranida real vaqtda paydo boʻladi.",
 } as const;
