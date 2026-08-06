@@ -28,6 +28,7 @@ const platforms = [
     nameKey: 'dlLinux',
     bodyKey: 'dlLinuxBody',
     img: '/os_images/icons8-linux.svg',
+    imgForDark: '/os_images/icons8-linux-light.svg',
     arch: { x64: 'dlLinX64', arm64: 'dlLinArm' },
     files: {
       x64: 'octopos-api-spoke-linux-amd64.tar.gz',
@@ -59,8 +60,16 @@ const platforms = [
     <div class="mt-12 grid gap-5 md:grid-cols-3">
       {platforms.map((p) => (
         <div class="card flex flex-col p-5 sm:p-6 text-brand-text dark:text-brand-text-dark">
-          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-200">
-            <img src={p.img} alt={t(p.nameKey)} width="24" height="24" class={['h-6 w-6 object-contain', p.invert ? 'dark:invert' : ''].filter(Boolean).join(' ')} loading="lazy" />
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-200 dark:bg-surface-400">
+            <img
+              src={p.img}
+              alt={t(p.nameKey)}
+              width="24"
+              height="24"
+              class={['h-6 w-6 object-contain', p.invert ? 'dark:invert' : ''].filter(Boolean).join(' ')}
+              loading="lazy"
+              {...(p.imgForDark ? { 'data-logo-for-light': p.img, 'data-logo-for-dark': p.imgForDark } : {})}
+            />
           </span>
           <h3 class="mt-5 text-lg font-semibold tracking-tight" data-i18n={p.nameKey}>{t(p.nameKey)}</h3>
           <p class="mt-2 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={p.bodyKey}>{t(p.bodyKey)}</p>
