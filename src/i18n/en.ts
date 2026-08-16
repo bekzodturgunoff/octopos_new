@@ -442,6 +442,27 @@ export const en = {
   journeyDashB3: "Staff roles & permissions",
   journeyDashB4: "Multi-location management",
 
+  // ── Integrations ──
+  integrationsBadge: "Integrations",
+  integrationsHeading: "Works with the tools your guests already use",
+  integrationsBody:
+    "Octopos plugs into the payment, delivery, and messaging apps your city knows — so every order lands in your kitchen exactly where it should.",
+
+  integrationsFeatureTag: "Delivery marketplace",
+  integrationsFeatureTitle: "Yandex Eats delivery orders flow straight into your kitchen",
+  integrationsFeatureBody:
+    "When a customer orders through Yandex Eats, the ticket appears on your kitchen display alongside dine-in orders — no phone calls, no re-typing, no lost orders.",
+  integrationsFeatureBullet1: "Orders arrive on the kitchen screen automatically",
+  integrationsFeatureBullet2: "No extra tablet or staff needed to handle delivery",
+  integrationsFeatureBullet3: "Courier status stays in sync automatically",
+
+  integrationsTelegramName: "Telegram",
+  integrationsTelegramDesc: "Order alerts, staff notifications and daily summaries straight to your business chat.",
+  integrationsYandexEatsName: "Yandex Eats",
+  integrationsYandexEatsDesc: "Menu and delivery orders sync into your POS and kitchen without manual entry.",
+  integrationsUzumName: "Uzum Tezkor",
+  integrationsUzumDesc: "Uzum Tezkor delivery orders appear on your kitchen display in real time.",
+
   // Theme toggle
   themeLight: "Light",
   themeDark: "Dark",

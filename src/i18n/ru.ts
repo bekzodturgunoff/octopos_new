@@ -463,4 +463,25 @@ export const ru = {
   journeyDashB2: "Склад, финансы и зарплата",
   journeyDashB3: "Роли и права сотрудников",
   journeyDashB4: "Управление несколькими точками",
+
+  // ── Integrations ──
+  integrationsBadge: "Интеграции",
+  integrationsHeading: "Работает с сервисами, которыми уже пользуются ваши гости",
+  integrationsBody:
+    "Octopos подключается к платёжным, доставочным и мессенджер-сервисам, которые знает ваш город, — и каждый заказ попадает на кухню туда, где должен.",
+
+  integrationsFeatureTag: "Маркетплейс доставки",
+  integrationsFeatureTitle: "Заказы Yandex Eats поступают прямо на кухню",
+  integrationsFeatureBody:
+    "Когда клиент заказывает через Yandex Eats, тикет появляется на кухонном экране рядом с заказами в зале — без звонков, без повторного ввода, без потерянных заказов.",
+  integrationsFeatureBullet1: "Заказы появляются на кухонном экране автоматически",
+  integrationsFeatureBullet2: "Не нужен отдельный планшет или сотрудник для доставки",
+  integrationsFeatureBullet3: "Статус курьера синхронизируется автоматически",
+
+  integrationsTelegramName: "Telegram",
+  integrationsTelegramDesc: "Оповещения о заказах, уведомления персонала и ежедневные отчёты в ваш бизнес-чат.",
+  integrationsYandexEatsName: "Yandex Eats",
+  integrationsYandexEatsDesc: "Меню и заказы доставки синхронизируются с POS и кухней без ручного ввода.",
+  integrationsUzumName: "Uzum Tezkor",
+  integrationsUzumDesc: "Заказы доставки Uzum Tezkor появляются на кухонном экране в реальном времени.",
 } as const;

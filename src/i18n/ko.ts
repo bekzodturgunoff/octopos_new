@@ -454,4 +454,25 @@ export const ko = {
   journeyDashB2: "재고·재무·급여",
   journeyDashB3: "직원 역할과 권한",
   journeyDashB4: "다지점 관리",
+
+  // ── Integrations ──
+  integrationsBadge: "통합",
+  integrationsHeading: "고객이 이미 사용하는 앱과 연동됩니다",
+  integrationsBody:
+    "Octopos는 고객이 아는 결제·배달·메신저 앱과 연결되어 모든 주문이 주방에서 정확하게 처리됩니다.",
+
+  integrationsFeatureTag: "배달 마켓플레이스",
+  integrationsFeatureTitle: "Yandex Eats 배달 주문이 바로 주방으로 들어옵니다",
+  integrationsFeatureBody:
+    "고객이 Yandex Eats로 주문하면 매장 주문과 함께 주방 디스플레이에 티켓이 표시됩니다 — 전화, 재입력, 유실된 주문이 없습니다.",
+  integrationsFeatureBullet1: "주문이 주방 화면에 자동으로 표시됩니다",
+  integrationsFeatureBullet2: "배달 처리를 위한 별도 태블릿이나 인력이 필요 없습니다",
+  integrationsFeatureBullet3: "라이더 상태가 자동으로 동기화됩니다",
+
+  integrationsTelegramName: "Telegram",
+  integrationsTelegramDesc: "주문 알림, 직원 알림, 일일 요약이 비즈니스 채팅으로 전송됩니다.",
+  integrationsYandexEatsName: "Yandex Eats",
+  integrationsYandexEatsDesc: "메뉴와 배달 주문이 수동 입력 없이 POS와 주방에 동기화됩니다.",
+  integrationsUzumName: "Uzum Tezkor",
+  integrationsUzumDesc: "Uzum Tezkor 배달 주문이 주방 디스플레이에 실시간으로 표시됩니다.",
 } as const;

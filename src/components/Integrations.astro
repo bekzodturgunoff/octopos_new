@@ -1,0 +1,49 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof SUPPORTED_LANGS)[number])
+  ? pathSegments[0]
+  : 'en';
+const t = createT(currentLang);
+const tk = (k: string) => t(k as Parameters<typeof t>[0]);
+
+const cards = [
+  { key: 'Telegram', logo: '/integrations/telegram.png' },
+  { key: 'Uzum', logo: '/integrations/uzum-tezkor.png' },
+] as const;
+---
+<section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl">
+    <div class="max-w-2xl">
+      <span class="eyebrow" data-i18n="integrationsBadge">{t('integrationsBadge')}</span>
+      <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-brand-text dark:text-brand-text-dark" data-i18n="integrationsHeading">{t('integrationsHeading')}</h2>
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="integrationsBody">{t('integrationsBody')}</p>
+    </div>
+
+    <div class="mt-12 card p-6 sm:p-8 text-brand-text dark:text-brand-text-dark">
+      <img src="/integrations/yandex-eats.png" alt="Yandex Eats" width="40" height="40" loading="lazy" decoding="async" class="h-10 w-auto" />
+      <div class="mt-6 text-xs font-semibold uppercase tracking-[0.28em] text-brand-cta-text dark:text-brand-cta" data-i18n="integrationsFeatureTag">{t('integrationsFeatureTag')}</div>
+      <h3 class="mt-3 text-lg sm:text-xl font-semibold tracking-tight" data-i18n="integrationsFeatureTitle">{t('integrationsFeatureTitle')}</h3>
+      <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="integrationsFeatureBody">{t('integrationsFeatureBody')}</p>
+      <ul class="mt-5 grid gap-2.5 sm:grid-cols-3">
+        {['integrationsFeatureBullet1', 'integrationsFeatureBullet2', 'integrationsFeatureBullet3'].map((k) => (
+          <li class="flex items-start gap-2 text-sm text-brand-text/75 dark:text-brand-text-dark/75">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-cta-text dark:text-brand-cta" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            <span data-i18n={k}>{tk(k)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
+      {cards.map((c) => (
+        <div class="card flex flex-col p-5">
+          <img src={c.logo} alt={tk(`integrations${c.key}Name`)} width="36" height="36" loading="lazy" decoding="async" class="h-9 w-auto self-start rounded-lg" />
+          <h3 class="mt-5 text-lg font-semibold text-brand-text dark:text-brand-text-dark" data-i18n={`integrations${c.key}Name`}>{tk(`integrations${c.key}Name`)}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-brand-text/60 dark:text-brand-text-dark/60" data-i18n={`integrations${c.key}Desc`}>{tk(`integrations${c.key}Desc`)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
