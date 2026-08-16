@@ -2,7 +2,24 @@
 import { createT, SUPPORTED_LANGS } from '../i18n';
 import Button from './ui/Button.astro';
 
-const VERSION = 'v0.0.24';
+const LATEST_VERSION_URL = 'https://artifacts.octopos.uz/releases/octopos-api-spoke/latest';
+const FALLBACK_VERSION = 'v0.0.24';
+
+// Fetch the latest published version at build time so download links always point
+// to the newest release. Falls back to a known-good version if the fetch fails.
+async function fetchLatestVersion(): Promise<string> {
+  try {
+    const res = await fetch(LATEST_VERSION_URL, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return FALLBACK_VERSION;
+    const text = (await res.text()).trim();
+    if (!/^v?\d+\.\d+\.\d+/.test(text)) return FALLBACK_VERSION;
+    return text.startsWith('v') ? text : `v${text}`;
+  } catch {
+    return FALLBACK_VERSION;
+  }
+}
+
+const VERSION = await fetchLatestVersion();
 const BASE_URL = `https://artifacts.octopos.uz/releases/octopos-api-spoke/${VERSION}`;
 
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
