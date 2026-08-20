@@ -36,7 +36,7 @@ function esc(s: unknown): string {
   );
 }
 
-const CHECK = `<svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-cta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECK = `<svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export interface PlanLabels {
   startFree: string;
@@ -66,19 +66,19 @@ function priceHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   if (amount === 0) {
     const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
     return `<div class="flex flex-wrap items-baseline gap-x-1.5">
-      <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-brand-text dark:text-brand-text-dark">$0</span>
-      <span class="text-sm font-medium">${esc(suffix)}</span>
+      <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-on-surface">$0</span>
+      <span class="text-sm font-medium text-on-surface-secondary">${esc(suffix)}</span>
     </div>
-    <div class="mt-2 text-sm">${esc(L.noCard)}</div>`;
+    <div class="mt-2 text-sm text-on-surface-secondary">${esc(L.noCard)}</div>`;
   }
   const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
   const note =
     cycle === "yearly"
-      ? `<div class="mt-2 text-sm font-medium">${esc(L.billedAnnually)}</div>`
+      ? `<div class="mt-2 text-sm font-medium text-on-surface-secondary">${esc(L.billedAnnually)}</div>`
       : "";
   return `<div class="flex flex-wrap items-baseline gap-x-1.5">
-      <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-brand-text dark:text-brand-text-dark" data-usd="${amount}" data-display="${esc(price!.value.display)}">${esc(price!.value.display)}</span>
-      <span class="text-sm font-medium text-brand-text/55 dark:text-brand-text-dark/55">${esc(suffix)}</span>
+      <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-on-surface" data-usd="${amount}" data-display="${esc(price!.value.display)}">${esc(price!.value.display)}</span>
+      <span class="text-sm font-medium text-on-surface-secondary">${esc(suffix)}</span>
     </div>${note}`;
 }
 
@@ -86,7 +86,7 @@ const QUANTITY = /\d|unlimited|up to|max\b/i;
 
 function featureLi(f: Feature): string {
   const showDesc = f.description && QUANTITY.test(f.description);
-  return `<li class="flex items-start gap-2.5">${CHECK}<span class="text-brand-text/85 dark:text-brand-text-dark/85"><span class="font-medium text-brand-text dark:text-brand-text-dark">${esc(f.name)}</span>${
+  return `<li class="flex items-start gap-2.5">${CHECK}<span class="text-on-surface-secondary"><span class="font-medium text-on-surface">${esc(f.name)}</span>${
     showDesc ? ` <span class="opacity-60">— ${esc(f.description)}</span>` : ""
   }</span></li>`;
 }

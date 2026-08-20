@@ -8,14 +8,14 @@ const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof 
 const t = createT(currentLang);
 ---
 <section class="w-full px-4 sm:px-6 py-10 sm:py-14">
-  <div class="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-accent px-6 py-12 text-center text-accent-emphasis sm:px-12 sm:py-16">
+  <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
     <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]" data-i18n="pricingFinalHeading">{t('pricingFinalHeading')}</h2>
-    <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg text-accent-emphasis opacity-80" data-i18n="planNoCard">{t('planNoCard')}</p>
+    <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80" data-i18n="planNoCard">{t('planNoCard')}</p>
     <div class="relative mt-8 flex justify-center">
       <button
         type="button"
         data-plan-trigger="starter"
-        class="inline-flex h-14 items-center justify-center rounded-full bg-accent-emphasis px-10 text-base font-semibold text-on-accent-surface transition-transform duration-300 hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="inline-flex h-14 items-center justify-center rounded-full bg-accent px-10 text-base font-semibold text-accent-emphasis transition-transform duration-300 hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span data-i18n="pricingFinalCta">{t('pricingFinalCta')}</span>
       </button>

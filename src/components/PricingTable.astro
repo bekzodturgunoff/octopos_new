@@ -1,6 +1,7 @@
 ---
 import { createT, SUPPORTED_LANGS } from '../i18n';
 import { type PlanLabels } from '../lib/pricing';
+import SectionHeader from './ui/SectionHeader.astro';
 import ContactWizard from './ContactWizard.astro';
 import Button from './ui/Button.astro';
 import { Image } from 'astro:assets';
@@ -24,18 +25,11 @@ const planLabels: PlanLabels = {
 ---
 <section id="pricing" hidden class="w-full px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
   <div class="max-w-7xl mx-auto">
-    <div class="max-w-2xl">
-  <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface" data-i18n="pricingHeading">
-        {t('pricingHeading')}
-      </h2>
-  <p class="mt-4 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="pricingBody">
-        {t('pricingBody')}
-      </p>
-    </div>
+    <SectionHeader heading={t('pricingHeading')} body={t('pricingBody')} headingKey="pricingHeading" bodyKey="pricingBody" />
 
     <div class="mt-8 flex items-center justify-center">
-      <div class="relative inline-flex rounded-full border border-border-secondary bg-surface p-0.5" role="group" aria-label="Billing cycle">
-        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-surface-400 shadow transition-all duration-200 ease-in-out"></span>
+      <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Billing cycle">
+        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-neutral transition-all duration-200 ease-in-out"></span>
         <button type="button" data-cycle="monthly" aria-pressed="true" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-on-surface transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
         <button type="button" data-cycle="yearly" aria-pressed="false" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-on-surface-secondary transition-colors"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
       </div>
