@@ -279,8 +279,6 @@ body {
     padding: 0.55rem 2.6rem 0.55rem 1.1rem;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
     color: var(--color-text-primary);
     cursor: pointer;
     transition:
@@ -537,35 +535,6 @@ body {
     box-shadow: 0 24px 80px -60px rgba(0, 0, 0, 0.75);
   }
 
-  .badge-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 999px;
-    border: 1px solid rgba(var(--color-grey-border-2-rgb) / 0.7);
-    background: rgba(var(--color-white-rgb) / 0.86);
-    box-shadow: 0 12px 32px -20px rgba(var(--color-green-dark-rgb) / 0.25);
-    padding: 0.5rem 1.25rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-  }
-
-  .badge-pill:focus {
-    outline: none;
-    box-shadow:
-      0 0 0 3px rgba(var(--color-green-accent-rgb) / 0.35),
-      inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.55);
-  }
-
-  .dark .badge-pill {
-    border-color: var(--color-border-soft);
-    background: var(--color-neutral);
-    color: var(--color-text-secondary);
-  }
-
   section[id] {
     scroll-margin-top: var(--scroll-offset-desktop);
     scroll-behavior: smooth;
@@ -574,75 +543,6 @@ body {
   @media (max-width: 767px) {
     section[id] {
       scroll-margin-top: var(--scroll-offset-mobile);
-    }
-  }
-
-  .enterprise-ribbon {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    background: rgba(var(--color-white-rgb) / 0.9);
-    border: 1px solid rgba(var(--color-grey-border-2-rgb) / 0.75);
-    box-shadow:
-      0 10px 28px -18px rgba(var(--color-green-dark-rgb) / 0.42),
-      inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.5);
-    color: var(--color-brand-cta-text);
-  }
-
-  .dark .enterprise-ribbon {
-    background: var(--color-neutral);
-    border-color: var(--color-border-soft);
-    color: var(--color-text-primary);
-    box-shadow: none;
-  }
-
-  .enterprise-ribbon:focus {
-    outline: none;
-    box-shadow:
-      0 0 0 3px rgba(var(--color-green-accent-rgb) / 0.35),
-      inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.55);
-  }
-
-  .enterprise-pill {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    padding: 0.55rem 0.95rem 0.5rem;
-    border-radius: 1.2rem;
-    background: rgba(var(--color-white-rgb) / 0.86);
-    border: 1px solid rgba(var(--color-grey-border-2-rgb) / 0.7);
-    box-shadow:
-      0 8px 22px -14px rgba(var(--color-green-dark-rgb) / 0.42),
-      inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.55);
-    color: var(--color-brand-cta-text);
-  }
-
-  .dark .enterprise-pill {
-    background: var(--color-neutral);
-    border-color: var(--color-border-soft);
-    color: var(--color-text-primary);
-    box-shadow: none;
-  }
-
-  .enterprise-pill:focus {
-    outline: none;
-    box-shadow:
-      0 0 0 3px rgba(var(--color-green-accent-rgb) / 0.35),
-      inset 0 0 0 1px rgba(var(--color-white-rgb) / 0.55);
-  }
-
-  @supports not (backdrop-filter: blur(10px)) {
-    .badge-pill {
-      background: rgba(var(--color-grey-card-rgb) / 1);
-      border: 1px solid rgba(var(--color-grey-border-3-rgb) / 0.9);
     }
   }
 }
@@ -775,32 +675,6 @@ cap-widget {
   }
   .dark .card:hover {
     box-shadow: 0 28px 70px -46px rgba(0, 0, 0, 0.8);
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-  }
-
-  .eyebrow-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
-    background: var(--color-surface-muted);
-    border: 1px solid var(--color-border-secondary);
-    border-radius: 9999px;
-    padding: 4px 14px;
   }
 
   .hero-glow {

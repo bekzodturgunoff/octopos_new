@@ -9,15 +9,15 @@ const t = createT(currentLang);
 
 const cards = [
   {
-    title: 'businessCard1Title', heading: 'businessCard1Heading', body: 'businessCard1Body',
+    heading: 'businessCard1Heading', body: 'businessCard1Body',
     icon: '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
   },
   {
-    title: 'businessCard2Title', heading: 'businessCard2Heading', body: 'businessCard2Body',
+    heading: 'businessCard2Heading', body: 'businessCard2Body',
     icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
   },
   {
-    title: 'businessCard3Title', heading: 'businessCard3Heading', body: 'businessCard3Body',
+    heading: 'businessCard3Heading', body: 'businessCard3Body',
     icon: '<path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2.01-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/>',
   },
 ] as const;
@@ -25,7 +25,6 @@ const cards = [
 <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
   <div class="mx-auto max-w-7xl">
     <div class="max-w-2xl">
-      <span class="eyebrow" data-i18n="businessBadge">{t('businessBadge')}</span>
       <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-brand-text dark:text-brand-text-dark" data-i18n="businessHeading">{t('businessHeading')}</h2>
       <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="businessBody">{t('businessBody')}</p>
     </div>
@@ -36,8 +35,7 @@ const cards = [
           <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" set:html={c.icon} />
           </span>
-          <div class="mt-6 text-xs font-semibold uppercase tracking-[0.28em] text-brand-cta-text dark:text-brand-cta" data-i18n={c.title}>{t(c.title)}</div>
-          <h3 class="mt-3 text-lg font-semibold tracking-tight" data-i18n={c.heading}>{t(c.heading)}</h3>
+          <h3 class="mt-5 text-lg font-semibold tracking-tight" data-i18n={c.heading}>{t(c.heading)}</h3>
           <p class="mt-3 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={c.body}>{t(c.body)}</p>
         </div>
       ))}

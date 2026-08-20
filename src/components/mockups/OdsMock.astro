@@ -30,7 +30,7 @@ const ready = [
 
       <div class="grid flex-1 grid-cols-2 gap-3 p-3 lg:gap-4 lg:p-4">
         <div class="space-y-2 lg:space-y-3">
-          <div class="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-brand-text/45 dark:text-brand-text-dark/45 lg:text-[0.75rem]" data-i18n="mockOdsPreparing">{t('mockOdsPreparing')}</div>
+          <div class="text-[0.75rem] font-semibold text-brand-text/60 dark:text-brand-text-dark/60 lg:text-[0.75rem]" data-i18n="mockOdsPreparing">{t('mockOdsPreparing')}</div>
           {preparing.map((o) => (
             <div class="flex items-center justify-between rounded-xl bg-surface-200 px-3 py-2.5 dark:bg-surface-400 lg:px-4 lg:py-3">
               <span class="text-base font-bold tracking-tight lg:text-lg">#{o.id}</span>
@@ -40,7 +40,7 @@ const ready = [
         </div>
 
         <div class="space-y-2 lg:space-y-3">
-          <div class="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-brand-cta-text dark:text-brand-cta lg:text-[0.75rem]" data-i18n="mockOdsNowReady">{t('mockOdsNowReady')}</div>
+          <div class="text-[0.75rem] font-semibold text-brand-cta-text dark:text-brand-cta lg:text-[0.75rem]" data-i18n="mockOdsNowReady">{t('mockOdsNowReady')}</div>
           {ready.map((o) => (
             <div class={`rounded-xl px-3 py-2.5 lg:px-4 lg:py-3 ${o.glow ? 'animate-ready-glow bg-brand-cta text-dark-green' : 'bg-brand-cta/20 text-brand-cta-text dark:text-brand-cta'}`}>
               <div class="text-base font-bold tracking-tight lg:text-lg">#{o.id}</div>

@@ -12,7 +12,6 @@ export const ko = {
   seoKeywords:
     "레스토랑 POS, 레스토랑 관리 소프트웨어, POS 시스템, 카페 POS, 주방 디스플레이, KDS, QR 메뉴 주문, 레스토랑 자동화",
 
-  heroBadge: "레스토랑 운영 체제",
   heroHeading: "레스토랑 전체를 하나의 플랫폼에서 운영하세요",
   heroBody: "다섯 개의 연결된 앱 — Guest, POS, Kitchen, Order Display, Dash — 이 첫 QR 스캔부터 마감 리포트까지 모든 주문을 동기화된 상태로 이어갑니다.",
   heroPrimaryCta: "무료 체험 시작",
@@ -29,20 +28,16 @@ export const ko = {
   heroMetricRoiCopy: "대부분의 레스토랑이 수주 내 투자 비용을 회수합니다",
 
 
-  businessBadge: "왜 하나의 플랫폼인가",
   businessHeading: "하나의 시스템처럼 작동하는 다섯 앱",
   businessBody: "분리된 도구는 주문을 놓치고 이중 입력을 만듭니다. 모든 Octopos 앱은 하나의 백본을 공유하므로 레스토랑 전체가 자동으로 동기화됩니다.",
 
   // BusinessSection Cards - Generic feature benefits
-  businessCard1Title: "실시간 동기화",
   businessCard1Heading: "단일 데이터 소스",
   businessCard1Body: "Guest나 POS에서 넣은 주문이 Kitchen과 Order Display에 즉시 나타나고, Dash의 재고와 리포트에 반영됩니다 — 새로고침도, 재입력도 없이.",
 
-  businessCard2Title: "하나의 계정, 하나의 청구",
   businessCard2Heading: "앱별 라이선스 없음",
   businessCard2Body: "구독 하나로 팀 전체가 다섯 앱을 모두 사용합니다. 하나의 로그인, 하나의 메뉴, 모든 지점을 한곳에서 관리.",
 
-  businessCard3Title: "오프라인 대응",
   businessCard3Heading: "Wi-Fi가 끊겨도 계속 작동",
   businessCard3Body: "모든 앱은 오프라인 우선 PWA입니다. 네트워크가 끊겨도 서비스가 이어지고, 연결되면 즉시 동기화됩니다.",
 
@@ -96,23 +91,18 @@ export const ko = {
   mobileContactHeading: "문의하기",
   mobileContactSub: "전화·이메일 24/7",
 
-  howBadge: "온보딩",
   howHeading: "세 단계로 시작",
   howBody: "Octopos 전환은 간단하고 가이드됩니다.",
 
-  howStep1Tag: "설정",
   howStep1Title: "대시보드 준비",
   howStep1Body: "상품 추가, 플로어 설계, 직원 권한 설정을 한 곳에서 합니다.",
 
-  howStep2Tag: "연결",
   howStep2Title: "POS 시작",
   howStep2Body: "단순한 그리드 레이아웃으로 팀이 즉시 주문을 받습니다.",
 
-  howStep3Tag: "조리",
   howStep3Title: "주방 활성화",
   howStep3Body: "주방 디스플레이를 설치하고 끊김없이 흐르는 주문을 확인하세요.",
 
-  dlBadge: "다운로드",
   dlHeading: "Octopos Agent 설치하기",
   dlBody:
     "Octopos Agent는 매장의 컴퓨터에서 실행되며 인터넷이 끊겨도 POS, 프린터, 주방 디스플레이 연결을 유지합니다. 한 번만 설치하면 업데이트는 원격으로 관리됩니다.",
@@ -130,7 +120,6 @@ export const ko = {
   dlMacArm: "Apple Silicon",
   dlDownload: "다운로드",
 
-  testimonialsBadge: "고객의 말",
   testimonialsHeading: "레스토랑 운영자들이 말하는 변화",
 
   testimonialsCard1Quote:
@@ -153,7 +142,6 @@ export const ko = {
     '"월 $30 가격에 다섯 배 비싼 시스템보다 더 큰 가치를 줍니다."',
   testimonialsCard5Author: "James K",
 
-  pricingBadge: "요금",
   pricingHeading: "하나의 투명한 구독",
   pricingBody: "숨겨진 비용 없음. 복잡한 티어 없음. 모두 포함.",
   paymentMethodsLabel: "결제 수단",
@@ -248,7 +236,6 @@ export const ko = {
   wizardStartFresh: "새 계정 만들기",
 
 
-  faqBadge: "자주 묻는 질문",
   faqHeading: "공통 질문",
   faqBody: "시작에 필요한 모든 정보를 담았습니다.",
   faqQ1: "얼마나 빨리 오픈할 수 있나요?",
@@ -267,7 +254,6 @@ export const ko = {
   faqA5:
     "모든 고객에게 빠른 지원을 제공합니다. 프로는 우선지원(채팅·전화)을 포함하고, 엔터프라이즈는 화이트글러브 서비스를 제공합니다.",
 
-  termsBadge: "법적 고지",
   termsHeading: "이용 약관",
 
   termsEffective: "최종 업데이트: 2026년 7월 10일",
@@ -313,7 +299,6 @@ export const ko = {
   termsSection13Body:
     "당사는 법률 또는 서비스 변경 등을 반영하기 위해 본 약관을 수시로 업데이트할 수 있습니다. 중요한 변경은 사이트 또는 이메일로 적절히 통지하며, 변경 발효 후 계속 이용하면 이에 동의하는 것으로 간주됩니다. 질문과 요청은 support@octopos.uz 로 환영합니다.",
 
-  privacyBadge: "개인정보",
   privacyHeading: "개인정보 처리방침",
 
   privacyEffective: "최종 업데이트: 2026년 7월 10일",
@@ -382,10 +367,6 @@ export const ko = {
   mockGuestDescLatte: "더블 샷",
 
   // Plan names
-  planNameFree: "무료",
-  planNameStarter: "스타터",
-  planNameGrowth: "성장",
-  planNameScale: "확장",
 
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "월간",
@@ -398,7 +379,6 @@ export const ko = {
   planPerMonth: "/월",
   planPerYear: "/년",
   planFree: "무료",
-  suiteBadge: "제품군",
   suiteHeading: "다섯 앱. 하나의 플랫폼.",
   suiteBody: "각 앱은 그 자체로 최고 수준입니다. 함께라면 주문 라이프사이클의 모든 단계를 아우르며, 하나의 로그인·메뉴·데이터 소스를 공유합니다.",
   suiteGuestName: "게스트",
@@ -411,7 +391,6 @@ export const ko = {
   suiteOdsOne: "픽업·상태 화면",
   suiteDashName: "대시보드",
   suiteDashOne: "백오피스 대시보드",
-  journeyBadge: "한 근무의 흐름",
   journeyHeading: "하나의 주문, 모든 스테이션, 동기화",
   journeyBody: "고객의 휴대폰부터 백오피스까지 하나의 주문을 따라가 보세요. 각 Octopos 앱이 다음 앱으로 자동 인계합니다 — 누락되는 티켓도, 이중 입력도 없습니다.",
   journeyGuestStage: "게스트",
@@ -456,12 +435,10 @@ export const ko = {
   journeyDashB4: "다지점 관리",
 
   // ── Integrations ──
-  integrationsBadge: "통합",
   integrationsHeading: "고객이 이미 사용하는 앱과 연동됩니다",
   integrationsBody:
     "Octopos는 고객이 아는 결제·배달·메신저 앱과 연결되어 모든 주문이 주방에서 정확하게 처리됩니다.",
 
-  integrationsFeatureTag: "배달 마켓플레이스",
   integrationsFeatureTitle: "Yandex Eats 배달 주문이 바로 주방으로 들어옵니다",
   integrationsFeatureBody:
     "고객이 Yandex Eats로 주문하면 매장 주문과 함께 주방 디스플레이에 티켓이 표시됩니다 — 전화, 재입력, 유실된 주문이 없습니다.",

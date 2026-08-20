@@ -12,7 +12,6 @@ export const en = {
   seoKeywords:
     "restaurant POS, restaurant management software, POS system for restaurants, cafe POS, kitchen display system, KDS, QR menu ordering, restaurant automation, restaurant software Uzbekistan, POS Tashkent, restaurant software Central Asia",
 
-  heroBadge: "The restaurant operating system",
   heroHeading: "Run your whole restaurant on one platform",
   heroBody:
     "Five connected apps — Guest, POS, Kitchen, Order Display, and Dash — move every order through service in sync, from the first table scan to the closing report.",
@@ -30,22 +29,18 @@ export const en = {
   heroMetricRoiCopy: "Most restaurants recover their investment within weeks",
 
 
-  businessBadge: "Why one platform",
   businessHeading: "Five apps that work as one system",
   businessBody:
     "Disconnected tools drop orders and double your data entry. Every Octopos app shares one backbone, so the whole restaurant stays in sync automatically.",
 
-  businessCard1Title: "Real-time sync",
   businessCard1Heading: "One live source of truth",
   businessCard1Body:
     "An order placed on Guest or POS appears instantly in Kitchen and Order Display, and rolls into inventory and reports in Dash — no refresh, no re-keying.",
 
-  businessCard2Title: "One account, one bill",
   businessCard2Heading: "No per-app licenses",
   businessCard2Body:
     "A single subscription unlocks all five apps for your entire team. One login, one menu, one place to manage every location.",
 
-  businessCard3Title: "Offline-ready",
   businessCard3Heading: "Keeps running when Wi-Fi doesn't",
   businessCard3Body:
     "Every app is an offline-first PWA. Service continues through network blips and syncs the moment you're back online.",
@@ -102,26 +97,21 @@ export const en = {
   mobileContactHeading: "Contact us",
   mobileContactSub: "Reach us anytime via phone or email",
 
-  howBadge: "Onboarding",
   howHeading: "Go live in three steps",
   howBody: "Switching to Octopos is straightforward and guided.",
 
-  howStep1Tag: "Configure",
   howStep1Title: "Set up Dash",
   howStep1Body:
     "Add your items, design your floor plan, and set staff permissions — all from one place.",
 
-  howStep2Tag: "Connect",
   howStep2Title: "Launch POS",
   howStep2Body:
     "Your team can start taking orders immediately through the simple grid layout.",
 
-  howStep3Tag: "Cook",
   howStep3Title: "Activate Kitchen",
   howStep3Body:
     "Mount your kitchen display and watch orders flow in without delays.",
 
-  dlBadge: "Downloads",
   dlHeading: "Install the Octopos Agent",
   dlBody:
     "The Octopos Agent runs on a computer in your restaurant and keeps your tills, printers and kitchen displays connected — even if the internet drops. Install it once; we manage updates remotely.",
@@ -139,7 +129,6 @@ export const en = {
   dlMacArm: "Apple Silicon",
   dlDownload: "Download",
 
-  testimonialsBadge: "From our users",
   testimonialsHeading: "What restaurant owners are saying",
 
   // testimonialsSubheading: "What users are saying",
@@ -164,7 +153,6 @@ export const en = {
     '"For $30 a month, this delivers more value than systems costing five times as much."',
   testimonialsCard5Author: "James K",
 
-  pricingBadge: "Pricing",
   pricingHeading: "One transparent subscription",
   pricingBody: "No hidden fees. No confusing tiers. Everything included.",
   paymentMethodsLabel: "We accept",
@@ -262,7 +250,6 @@ export const en = {
   wizardStartFresh: "Create a new account instead",
 
 
-  faqBadge: "FAQ",
   faqHeading: "Common Questions",
   faqBody: "Everything you need to know about get started.",
   faqQ1: "How fast can we go live?",
@@ -281,7 +268,6 @@ export const en = {
   faqA5:
     "All customers receive responsive support and guidance. Pro adds priority chat and phone support; Enterprise includes white-glove assistance",
 
-  termsBadge: "Legal",
   termsHeading: "Terms of Service",
 
   termsEffective: "Last updated: 10 July 2026",
@@ -327,7 +313,6 @@ export const en = {
   termsSection13Body:
     "We may update these Terms from time to time — for example to reflect changes in the law or the Services. We will give appropriate notice of material changes on the Sites or by email, and continued use after changes take effect means you accept them. Questions and requests are welcome at support@octopos.uz.",
 
-  privacyBadge: "Privacy",
   privacyHeading: "Privacy Policy",
 
   privacyEffective: "Last updated: 10 July 2026",
@@ -371,7 +356,6 @@ export const en = {
     "We may update this Policy from time to time — for example to reflect changes in the law or in the Services. We will not reduce your rights without appropriate notice, which we may give on the Sites or by email. Questions, requests and suggestions are welcome at support@octopos.uz.",
 
   // ── Suite strip (5 products overview) ──
-  suiteBadge: "The suite",
   suiteHeading: "Five apps. One platform.",
   suiteBody:
     "Each app is best-in-class on its own. Together they cover every step of the order lifecycle — sharing one login, one menu, and one live source of truth.",
@@ -387,7 +371,6 @@ export const en = {
   suiteDashOne: "Back-office dashboard",
 
   // ── Product journey (flagship lifecycle showcase) ──
-  journeyBadge: "How a shift flows",
   journeyHeading: "One order, every station, in sync",
   journeyBody:
     "Follow a single order from the guest's phone to the back office. Each Octopos app hands off to the next automatically — no tickets lost, no double entry.",
@@ -443,12 +426,10 @@ export const en = {
   journeyDashB4: "Multi-location management",
 
   // ── Integrations ──
-  integrationsBadge: "Integrations",
   integrationsHeading: "Works with the tools your guests already use",
   integrationsBody:
     "Octopos plugs into the payment, delivery, and messaging apps your city knows — so every order lands in your kitchen exactly where it should.",
 
-  integrationsFeatureTag: "Delivery marketplace",
   integrationsFeatureTitle: "Yandex Eats delivery orders flow straight into your kitchen",
   integrationsFeatureBody:
     "When a customer orders through Yandex Eats, the ticket appears on your kitchen display alongside dine-in orders — no phone calls, no re-typing, no lost orders.",
@@ -489,10 +470,6 @@ export const en = {
   mockGuestDescLatte: "Double shot",
 
   // Plan names
-  planNameFree: "Free",
-  planNameStarter: "Starter",
-  planNameGrowth: "Growth",
-  planNameScale: "Scale",
 
   pricingBillingMonthly: "Monthly",
   pricingBillingYearly: "Yearly",

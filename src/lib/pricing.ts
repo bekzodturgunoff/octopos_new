@@ -45,10 +45,6 @@ export interface PlanLabels {
   perMonth: string;
   perYear: string;
   free: string;
-  planNameFree?: string;
-  planNameStarter?: string;
-  planNameGrowth?: string;
-  planNameScale?: string;
 }
 export const DEFAULT_LABELS: PlanLabels = {
   startFree: "Start free",
@@ -89,17 +85,18 @@ function featureLi(f: Feature): string {
   }</span></li>`;
 }
 
+const PLAN_NAMES: Record<number, string> = {
+  1: 'Free',
+  2: 'Starter',
+  3: 'Growth',
+  4: 'Scale',
+};
+
 function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   const popular = plan.name === POPULAR_PLAN || plan.position === POPULAR_POSITION;
   const isFree = (plan.prices.find((p) => p.billingCycle === cycle)?.value.majorAmount ?? 0) === 0;
 
-  const nameKeys: Record<number, keyof PlanLabels> = {
-    1: 'planNameFree',
-    2: 'planNameStarter',
-    3: 'planNameGrowth',
-    4: 'planNameScale',
-  };
-  const planName = (nameKeys[plan.position] ? L[nameKeys[plan.position]] : undefined) || plan.name;
+  const planName = PLAN_NAMES[plan.position] || plan.name;
 
   const cardCls = popular
     ? "card relative flex flex-col p-6 ring-2 ring-brand-cta shadow-[0_44px_90px_-52px_rgba(20,60,20,0.5)] dark:shadow-[0_44px_90px_-44px_rgba(0,0,0,0.85)]"
@@ -108,8 +105,8 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
     ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-bright-green px-4 py-1 text-xs font-semibold text-dark-green shadow-md">${esc(L.mostPopular)}</span>`
     : "";
   const nameCls = popular
-    ? "text-xs font-semibold uppercase tracking-[0.3em] text-dark-green dark:text-brand-cta"
-    : "text-xs font-semibold uppercase tracking-[0.3em] text-brand-text/50 dark:text-brand-text-dark/50";
+    ? "text-sm font-semibold text-dark-green dark:text-brand-cta"
+    : "text-sm font-semibold text-brand-text/70 dark:text-brand-text-dark/70";
   const btnClass = popular ? "pro-cta" : "btn-ghost";
   const cta = isFree ? L.startFree : L.getStarted;
 

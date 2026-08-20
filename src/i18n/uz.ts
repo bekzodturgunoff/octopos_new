@@ -2,7 +2,7 @@ export const uz = {
 
   navFeatures: "Ilovalar",
   navPricing: "Narxlar",
-  navFaq: "SAVOLLAR",
+  navFaq: "Savollar",
   navDocs: "Hujjatlar",
   navThemeToggle: "Mavzuni almashtirish",
 
@@ -12,7 +12,6 @@ export const uz = {
   seoKeywords:
     "restoran avtomatlashtirish, restoran uchun dastur, kafe uchun dastur, POS tizim, kassa dasturi, oshxona ekrani, QR menyu, restoran dasturi Oʻzbekiston, POS Toshkent, umumiy ovqatlanish dasturi, restoran avtomatlashtirish Markaziy Osiyo",
 
-  heroBadge: "Restoran uchun operatsion tizim",
   heroHeading: "Butun restoraningizni bitta platformada boshqaring",
   heroBody: "Beshta bogʻlangan ilova — Guest, POS, Kitchen, Order Display va Dash — har bir buyurtmani stol QR-kodini birinchi skanerlashdan yakuniy hisobotgacha xizmat davomida sinxron olib boradi.",
   heroPrimaryCta: "Bepul oyni boshlash",
@@ -29,19 +28,15 @@ export const uz = {
   heroMetricRoiCopy: "Ko‘p restoranlar xarajatni bir necha haftada qoplaydi",
 
 
-  businessBadge: "Nega yagona platforma",
   businessHeading: "Bitta tizim kabi ishlaydigan beshta ilova",
   businessBody: "Bogʻlanmagan vositalar buyurtmalarni yoʻqotadi va maʼlumot kiritishni ikki baravar oshiradi. Har bir Octopos ilovasi yagona asosda ishlaydi, shuning uchun butun restoran avtomatik sinxronlanadi.",
 
-  businessCard1Title: "Real vaqtli sinxronizatsiya",
   businessCard1Heading: "Yagona maʼlumot manbasi",
   businessCard1Body: "Guest yoki POSda kiritilgan buyurtma Kitchen va Order Displayda darhol paydo boʻladi hamda Dash ombori va hisobotlariga tushadi — sahifani yangilashsiz, qayta kiritishsiz.",
 
-  businessCard2Title: "Bitta hisob, bitta toʻlov",
   businessCard2Heading: "Har ilova uchun alohida litsenziya yoʻq",
   businessCard2Body: "Bitta obuna butun jamoangiz uchun beshta ilovani ochadi. Bitta login, bitta menyu, barcha filiallarni bitta joydan boshqarish.",
 
-  businessCard3Title: "Oflaynga tayyor",
   businessCard3Heading: "Wi-Fi uzilsa ham ishlashda davom etadi",
   businessCard3Body: "Har bir ilova — oflayn-first PWA. Tarmoq uzilishlarida xizmat davom etadi va ulanish tiklanishi bilan sinxronlanadi.",
 
@@ -97,26 +92,21 @@ export const uz = {
   mobileContactHeading: "Bog‘lanish",
   mobileContactSub: "Telefon yoki email orqali aloqada bo‘ling",
 
-  howBadge: "Yoʻriqnoma",
   howHeading: "Uch qadamda ishga tushiring",
   howBody: "Octopos’ga o‘tish sodda va yo‘naltirilgan.",
 
-  howStep1Tag: "Sozlang",
   howStep1Title: "Dash’ni tayyorlang",
   howStep1Body:
     "Pozitsiyalarni qo‘shing, zal rejasini chizing va xodim ruxsatlarini bitta joydan belgilang.",
 
-  howStep2Tag: "Ulang",
   howStep2Title: "POS’ni ishga tushiring",
   howStep2Body:
     "Jamoa sodda grid interfeysi orqali darhol buyurtma qabul qila boshlaydi.",
 
-  howStep3Tag: "Pishiring",
   howStep3Title: "Oshxonani faollashtiring",
   howStep3Body:
     "Oshxona displeyini o‘rnating va buyurtmalar kechikmasdan oqishini kuzating.",
 
-  dlBadge: "Yuklab olish",
   dlHeading: "Octopos Agent-ni o‘rnating",
   dlBody:
     "Octopos Agent restorandagi kompyuterda ishlaydi va internet uzilganda ham kassalar, printerlar va oshxona displeylarini bog‘lab turadi. Bir marta o‘rnating; yangilanishlarni masofadan boshqaramiz.",
@@ -134,7 +124,6 @@ export const uz = {
   dlMacArm: "Apple Silicon",
   dlDownload: "Yuklab olish",
 
-  testimonialsBadge: "Foydalanuvchilardan",
   testimonialsHeading: "Restoran egalari nimalar deyishmoqda",
 
   testimonialsCard1Quote:
@@ -157,7 +146,6 @@ export const uz = {
     '"Oyiga $30 evaziga bu tizim besh barobar qimmatlardan ham ko‘proq qiymat beradi."',
   testimonialsCard5Author: "James K",
 
-  pricingBadge: "Narxlar",
   pricingHeading: "Bitta shaffof obuna",
   pricingBody:
     "Yashirin to‘lovlar yo‘q. Chalkash darajalar yo‘q. Hammasi ichida.",
@@ -254,7 +242,6 @@ export const uz = {
   wizardStartFresh: "Yangi akkaunt yaratish",
 
 
-  faqBadge: "SAVOLLAR",
   faqHeading: "Ko‘p so‘raladigan savollar",
   faqBody: "Boshlash haqida bilishingiz kerak bo‘lgan hamma narsa.",
   faqQ1: "Qancha vaqtda ishga tushamiz?",
@@ -273,7 +260,6 @@ export const uz = {
   faqA5:
     "Barcha mijozlarga tezkor yordam beriladi. Pro — ustuvor chat/telefon qo‘llab-quvvatlashi, Enterprise — to‘liq hamrohlikni o‘z ichiga oladi.",
 
-  termsBadge: "Huquqiy",
   termsHeading: "Xizmat ko‘rsatish shartlari",
 
   termsEffective: "Oxirgi yangilanish: 2026-yil 10-iyul",
@@ -319,7 +305,6 @@ export const uz = {
   termsSection13Body:
     "Biz ushbu Shartlarni vaqti-vaqti bilan yangilashimiz mumkin — masalan, qonun yoki Xizmatlardagi oʻzgarishlarni aks ettirish uchun. Muhim oʻzgarishlar haqida Saytlarda yoki elektron pochta orqali tegishli tarzda xabar beramiz; oʻzgarishlar kuchga kirgandan keyin foydalanishda davom etsangiz, ularni qabul qilgan boʻlasiz. Savol va soʻrovlarni support@octopos.uz manziliga yuborishingiz mumkin.",
 
-  privacyBadge: "Maxfiylik",
   privacyHeading: "Maxfiylik siyosati",
 
   privacyEffective: "Oxirgi yangilanish: 2026-yil 10-iyul",
@@ -385,10 +370,6 @@ export const uz = {
   mockGuestDescLatte: "Ikki porsiya",
 
   // Plan names
-  planNameFree: "Bepul",
-  planNameStarter: "Boshlang'ich",
-  planNameGrowth: "O'sish",
-  planNameScale: "Kengayish",
 
   // Pricing — billing toggle & plan-card labels
   pricingBillingMonthly: "Oylik",
@@ -401,7 +382,6 @@ export const uz = {
   planPerMonth: "/oy",
   planPerYear: "/yil",
   planFree: "Bepul",
-  suiteBadge: "Ilovalar toʻplami",
   suiteHeading: "Beshta ilova. Bitta platforma.",
   suiteBody: "Har bir ilova oʻz sohasida eng yaxshisi. Birgalikda ular buyurtma hayotiy siklining har bir bosqichini qamrab oladi — yagona login, menyu va maʼlumot manbasini baham koʻradi.",
   suiteGuestName: "Mehmon",
@@ -414,7 +394,6 @@ export const uz = {
   suiteOdsOne: "Berish va holat ekrani",
   suiteDashName: "Dash",
   suiteDashOne: "Boshqaruv paneli",
-  journeyBadge: "Smena qanday kechadi",
   journeyHeading: "Bitta buyurtma, barcha nuqtalar, sinxron",
   journeyBody: "Bitta buyurtmani mehmon telefonidan orqa ofisgacha kuzating. Har bir Octopos ilovasi uni keyingisiga avtomatik uzatadi — hech bir tiket yoʻqolmaydi, ikki marta kiritish yoʻq.",
   journeyGuestStage: "Mehmon",
@@ -459,12 +438,10 @@ export const uz = {
   journeyDashB4: "Koʻp filialli boshqaruv",
 
   // ── Integrations ──
-  integrationsBadge: "Integratsiyalar",
   integrationsHeading: "Mehmonlaringiz allaqachon ishlatadigan xizmatlar bilan ishlaydi",
   integrationsBody:
     "Octopos sizning shahringizga tanish boʻlgan toʻlov, yetkazib berish va messenjer ilovalariga ulanadi — har bir buyurtma oshxonaga aynan kerakli joyga yetib boradi.",
 
-  integrationsFeatureTag: "Yetkazib berish marketpleysi",
   integrationsFeatureTitle: "Yandex Eats yetkazib berish buyurtmalari toʻgʻridan-toʻgʻri oshxonangizga keladi",
   integrationsFeatureBody:
     "Mijoz Yandex Eats orqali buyurtma berganida, tiket oshxona ekranida zal buyurtmalari bilan birga paydo boʻladi — qoʻngʻiroq, qayta kiritish yoki yoʻqolgan buyurtmalarsiz.",
