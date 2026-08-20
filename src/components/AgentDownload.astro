@@ -1,5 +1,6 @@
 ---
 import { createT, SUPPORTED_LANGS } from '../i18n';
+import SectionHeader from './ui/SectionHeader.astro';
 import Button from './ui/Button.astro';
 
 const LATEST_VERSION_URL = 'https://artifacts.octopos.uz/releases/octopos-api-spoke/latest';
@@ -68,10 +69,7 @@ const platforms = [
 ---
 <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
   <div class="mx-auto max-w-7xl">
-    <div class="max-w-2xl">
-      <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface" data-i18n="dlHeading">{t('dlHeading')}</h2>
-      <p class="mt-4 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="dlBody">{t('dlBody')}</p>
-    </div>
+    <SectionHeader heading={t('dlHeading')} body={t('dlBody')} headingKey="dlHeading" bodyKey="dlBody" />
 
     <div class="mt-12 grid gap-5 md:grid-cols-3">
       {platforms.map((p) => (
@@ -87,18 +85,20 @@ const platforms = [
               {...(p.imgForDark ? { 'data-logo-for-light': p.img, 'data-logo-for-dark': p.imgForDark } : {})}
             />
           </span>
-          <h3 class="mt-5 text-lg font-semibold tracking-tight" data-i18n={p.nameKey}>{t(p.nameKey)}</h3>
-          <p class="mt-2 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n={p.bodyKey}>{t(p.bodyKey)}</p>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-lg font-semibold tracking-tight" data-i18n={p.nameKey}>{t(p.nameKey)}</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n={p.bodyKey}>{t(p.bodyKey)}</p>
+          </div>
 
-          <div class="mt-auto pt-6">
+          <div class="mt-auto flex flex-col gap-3 border-t border-border-secondary pt-5">
             <div class="flex items-center justify-center">
-              <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Processor architecture">
-                <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-accent shadow transition-all duration-200 ease-in-out"></span>
-                <button type="button" data-arch="x64" aria-pressed="true" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n={p.arch.x64}>{t(p.arch.x64)}</button>
+              <div class="relative inline-flex rounded-full border border-border-secondary bg-surface p-0.5" role="group" aria-label="Processor architecture">
+                <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-surface-400 transition-all duration-200 ease-in-out"></span>
+                <button type="button" data-arch="x64" aria-pressed="true" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-on-surface transition-colors" data-i18n={p.arch.x64}>{t(p.arch.x64)}</button>
                 <button type="button" data-arch="arm64" aria-pressed="false" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-on-surface-secondary transition-colors" data-i18n={p.arch.arm64}>{t(p.arch.arm64)}</button>
               </div>
             </div>
-            <div class="mt-4 flex justify-center">
+            <div class="flex justify-center">
               <Button
                 as="a"
                 href={`${BASE_URL}/${p.files.x64}`}
@@ -150,7 +150,7 @@ const platforms = [
         card.querySelectorAll('[data-arch]').forEach((b) => {
           const isActive = b === btn;
           b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-          b.classList.toggle('text-accent-emphasis', isActive);
+          b.classList.toggle('text-on-surface', isActive);
           b.classList.toggle('text-on-surface-secondary', !isActive);
         });
         applyArch();

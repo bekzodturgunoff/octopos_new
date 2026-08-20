@@ -20,8 +20,10 @@ const cards = [
 
     <div class="mt-12 card flex flex-col gap-4 p-6 text-on-surface">
       <img src="/integrations/yandex-eats.png" alt="Yandex Eats" width="40" height="40" loading="lazy" decoding="async" class="h-10 w-10 object-contain" />
-      <h3 class="text-lg sm:text-xl font-semibold tracking-tight" data-i18n="integrationsFeatureTitle">{t('integrationsFeatureTitle')}</h3>
-      <p class="max-w-2xl text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="integrationsFeatureBody">{t('integrationsFeatureBody')}</p>
+      <div class="flex flex-col gap-1.5">
+        <h3 class="text-lg sm:text-xl font-semibold tracking-tight" data-i18n="integrationsFeatureTitle">{t('integrationsFeatureTitle')}</h3>
+        <p class="max-w-2xl text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="integrationsFeatureBody">{t('integrationsFeatureBody')}</p>
+      </div>
       <ul class="grid gap-3 sm:grid-cols-3">
         {['integrationsFeatureBullet1', 'integrationsFeatureBullet2', 'integrationsFeatureBullet3'].map((k) => (
           <li class="flex items-start gap-2 text-sm text-on-surface-secondary">
@@ -35,9 +37,11 @@ const cards = [
     <div class="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
       {cards.map((c) => (
         <div class="card flex flex-col gap-4 p-5 sm:p-6">
-          <img src={c.logo} alt={tk(`integrations${c.key}Name`)} width="36" height="36" loading="lazy" decoding="async" class="h-9 w-auto self-start rounded-lg" />
-          <h3 class="text-lg font-semibold text-on-surface" data-i18n={`integrations${c.key}Name`}>{tk(`integrations${c.key}Name`)}</h3>
-          <p class="text-sm leading-relaxed text-on-surface-secondary" data-i18n={`integrations${c.key}Desc`}>{tk(`integrations${c.key}Desc`)}</p>
+          <img src={c.logo} alt={tk(`integrations${c.key}Name`)} width="36" height="36" loading="lazy" decoding="async" class="h-9 w-9 self-start rounded-lg object-contain" />
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-lg font-semibold text-on-surface" data-i18n={`integrations${c.key}Name`}>{tk(`integrations${c.key}Name`)}</h3>
+            <p class="text-sm leading-relaxed text-on-surface-secondary" data-i18n={`integrations${c.key}Desc`}>{tk(`integrations${c.key}Desc`)}</p>
+          </div>
         </div>
       ))}
     </div>

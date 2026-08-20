@@ -27,8 +27,10 @@ const cards = [
           <span class={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${c.accent}`}>
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" set:html={c.icon} />
           </span>
-          <h3 class="text-lg font-semibold text-on-surface" data-i18n={`suite${c.key}Name`}>{tk(`suite${c.key}Name`)}</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-on-surface-secondary" data-i18n={c.body}>{tk(c.body)}</p>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="text-lg font-semibold text-on-surface" data-i18n={`suite${c.key}Name`}>{tk(`suite${c.key}Name`)}</h3>
+            <p class="text-sm leading-relaxed text-on-surface-secondary" data-i18n={c.body}>{tk(c.body)}</p>
+          </div>
         </a>
       ))}
     </div>

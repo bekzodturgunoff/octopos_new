@@ -29,8 +29,10 @@ export const POPULAR_PLAN = "Growth";
 export const POPULAR_POSITION = 3;
 
 function esc(s: unknown): string {
-  return String(s ?? "").replace(/[&<>"]/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string,
+  return String(s ?? "").replace(
+    /[&<>"]/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string,
   );
 }
 
@@ -58,18 +60,22 @@ export const DEFAULT_LABELS: PlanLabels = {
 };
 
 function priceHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
-  const price = plan.prices.find((p) => p.billingCycle === cycle) ?? plan.prices[0];
+  const price =
+    plan.prices.find((p) => p.billingCycle === cycle) ?? plan.prices[0];
   const amount = price?.value.majorAmount ?? 0;
   if (amount === 0) {
     const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
     return `<div class="flex flex-wrap items-baseline gap-x-1.5">
       <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-brand-text dark:text-brand-text-dark">$0</span>
-      <span class="text-sm font-medium text-brand-text/55 dark:text-brand-text-dark/55">${esc(suffix)}</span>
+      <span class="text-sm font-medium">${esc(suffix)}</span>
     </div>
-    <div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.noCard)}</div>`;
+    <div class="mt-2 text-sm">${esc(L.noCard)}</div>`;
   }
   const suffix = cycle === "monthly" ? L.perMonth : L.perYear;
-  const note = cycle === "yearly" ? `<div class="mt-2 text-sm text-brand-text/55 dark:text-brand-text-dark/55">${esc(L.billedAnnually)}</div>` : "";
+  const note =
+    cycle === "yearly"
+      ? `<div class="mt-2 text-sm font-medium">${esc(L.billedAnnually)}</div>`
+      : "";
   return `<div class="flex flex-wrap items-baseline gap-x-1.5">
       <span class="price-amount text-2xl sm:text-3xl xl:text-[1.6rem] font-bold leading-tight tracking-tight tabular-nums text-brand-text dark:text-brand-text-dark" data-usd="${amount}" data-display="${esc(price!.value.display)}">${esc(price!.value.display)}</span>
       <span class="text-sm font-medium text-brand-text/55 dark:text-brand-text-dark/55">${esc(suffix)}</span>
@@ -86,15 +92,18 @@ function featureLi(f: Feature): string {
 }
 
 const PLAN_NAMES: Record<number, string> = {
-  1: 'Free',
-  2: 'Starter',
-  3: 'Growth',
-  4: 'Scale',
+  1: "Free",
+  2: "Starter",
+  3: "Growth",
+  4: "Scale",
 };
 
 function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
-  const popular = plan.name === POPULAR_PLAN || plan.position === POPULAR_POSITION;
-  const isFree = (plan.prices.find((p) => p.billingCycle === cycle)?.value.majorAmount ?? 0) === 0;
+  const popular =
+    plan.name === POPULAR_PLAN || plan.position === POPULAR_POSITION;
+  const isFree =
+    (plan.prices.find((p) => p.billingCycle === cycle)?.value.majorAmount ??
+      0) === 0;
 
   const planName = PLAN_NAMES[plan.position] || plan.name;
 
@@ -102,11 +111,9 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
     ? "card relative flex flex-col gap-5 p-6 ring-2 ring-accent"
     : "card flex flex-col gap-5 p-6";
   const badge = popular
-    ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-emphasis shadow-md">${esc(L.mostPopular)}</span>`
+    ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1 text-xs font-medium text-accent-emphasis shadow-md">${esc(L.mostPopular)}</span>`
     : "";
-  const nameCls = popular
-    ? "text-sm font-semibold text-accent-emphasis"
-    : "text-sm font-semibold text-on-surface-secondary";
+  const nameCls = popular ? "font-medium text-on-surface-green" : "font-medium";
   const cta = isFree ? L.startFree : L.getStarted;
   const btnClass = popular ? "pro-cta w-full py-3" : "btn-ghost w-full py-3";
 
@@ -117,11 +124,18 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
       ${priceHtml(plan, cycle, L)}
       <p class="text-sm leading-relaxed text-on-surface-secondary">${esc(plan.description)}</p>
     </div>
-    <button type="button" data-plan-trigger="${esc(plan.name.toLowerCase())}" class="${btnClass} text-sm font-semibold">${esc(cta)}</button>
+    <button type="button" data-plan-trigger="${esc(plan.name.toLowerCase())}" class="${btnClass} text-sm font-medium">${esc(cta)}</button>
     <ul class="flex flex-col gap-3 border-t border-border-secondary pt-5 text-sm leading-snug">${plan.features.map(featureLi).join("")}</ul>
   </div>`;
 }
 
-export function renderPlansHtml(plans: Plan[], cycle: BillingCycle, labels: PlanLabels = DEFAULT_LABELS): string {
-  return [...plans].sort((a, b) => a.position - b.position).map((p) => cardHtml(p, cycle, labels)).join("");
+export function renderPlansHtml(
+  plans: Plan[],
+  cycle: BillingCycle,
+  labels: PlanLabels = DEFAULT_LABELS,
+): string {
+  return [...plans]
+    .sort((a, b) => a.position - b.position)
+    .map((p) => cardHtml(p, cycle, labels))
+    .join("");
 }

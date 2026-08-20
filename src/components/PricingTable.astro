@@ -34,9 +34,9 @@ const planLabels: PlanLabels = {
     </div>
 
     <div class="mt-8 flex items-center justify-center">
-      <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Billing cycle">
-        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-accent shadow transition-all duration-200 ease-in-out"></span>
-        <button type="button" data-cycle="monthly" aria-pressed="true" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
+      <div class="relative inline-flex rounded-full border border-border-secondary bg-surface p-0.5" role="group" aria-label="Billing cycle">
+        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-surface-400 shadow transition-all duration-200 ease-in-out"></span>
+        <button type="button" data-cycle="monthly" aria-pressed="true" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-on-surface transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
         <button type="button" data-cycle="yearly" aria-pressed="false" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-on-surface-secondary transition-colors"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
       </div>
     </div>
@@ -105,7 +105,7 @@ const planLabels: PlanLabels = {
         document.querySelectorAll('[data-cycle]').forEach((b) => {
           const active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.classList.toggle('text-dark-green', active);
+          b.classList.toggle('text-on-surface', active);
           b.classList.toggle('text-on-surface-secondary', !active);
         });
         moveBillingSlider(cycle);
