@@ -5,6 +5,7 @@ export const ko = {
   navFaq: "질문",
   navDocs: "문서",
   navThemeToggle: "테마 전환",
+  navLanguage: "언어",
 
   seoTitle: "Octopos — 레스토랑 POS·주방 디스플레이·QR 메뉴 시스템",
   seoDescription:

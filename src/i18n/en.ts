@@ -5,6 +5,7 @@ export const en = {
   navFaq: "FAQ",
   navDocs: "Docs",
   navThemeToggle: "Toggle theme",
+  navLanguage: "Language",
 
   seoTitle: "Octopos — Restaurant POS, Kitchen Display & QR Menu System",
   seoDescription:

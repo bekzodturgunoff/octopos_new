@@ -36,7 +36,7 @@ function esc(s: unknown): string {
   );
 }
 
-const CHECK = `<svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CHECK = `<svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export interface PlanLabels {
   startFree: string;
@@ -113,7 +113,9 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   const badge = popular
     ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1 text-xs font-medium text-accent-emphasis shadow-md">${esc(L.mostPopular)}</span>`
     : "";
-  const nameCls = popular ? "font-medium text-on-surface-green" : "font-medium";
+  const nameCls = popular
+    ? "font-medium text-on-surface-bright"
+    : "font-medium";
   const cta = isFree ? L.startFree : L.getStarted;
   const btnClass = popular ? "pro-cta w-full py-3" : "btn-ghost w-full py-3";
 
