@@ -8,23 +8,10 @@ const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof 
   ? pathSegments[0]
   : 'en';
 const t = createT(currentLang);
-
-const stats = [
-  { value: '−32%', label: 'heroMetricDowntimeTitle' },
-  { value: '98.4%', label: 'heroMetricInventoryTitle' },
-  { value: null, label: 'heroMetricRoiTitle', valueKey: 'heroMetricRoiValue' },
-] as const;
 ---
 <section class="relative overflow-hidden px-4 sm:px-6 pt-6 sm:pt-2 pb-6">
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[620px] max-w-6xl rounded-[50%] blur-3xl opacity-70"
-    style="background: radial-gradient(50% 55% at 50% 40%, color-mix(in oklch, var(--color-bright-green) 30%, transparent) 0%, transparent 70%);"
-  ></div>
-
   <div class="relative mx-auto mt-6 sm:mt-20 max-w-6xl">
-    <div class="hero-glow"></div>
-    <div class="relative rounded-xl float-animation mockup-shadow" style="z-index: 1;">
+    <div class="relative float-animation mockup-shadow">
       <Image
         src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp"
         alt="Point of Sale tablet — the front-of-house command center"
@@ -38,32 +25,21 @@ const stats = [
       />
     </div>
   </div>
-  <div class="mx-auto max-w-5xl text-center">
+  <div class="mx-auto mt-10 sm:mt-12 flex max-w-5xl flex-col items-center gap-4 text-center">
     <h1
-      class="mt-7 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] text-brand-text dark:text-brand-text-dark"
+      class="max-w-3xl text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface"
       data-i18n="heroHeading"
     >{t('heroHeading')}</h1>
 
     <p
-      class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-brand-text/65 dark:text-brand-text-dark/70"
+      class="max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary"
       data-i18n="heroBody"
     >{t('heroBody')}</p>
 
-    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
       <Button data-plan-trigger="starter" color="brand" size="2xl" class="w-full sm:w-auto">
         <span data-i18n="heroPrimaryCta">{t('heroPrimaryCta')}</span>
       </Button>
     </div>
-
-    {/* Hero stats disabled until we have real figures we own.
-    <dl class="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-brand-text/55 dark:text-brand-text-dark/55">
-      {stats.map((s) => (
-        <div class="flex items-baseline gap-2">
-          <dd class="text-base font-bold text-brand-text dark:text-brand-text-dark" data-i18n={s.valueKey ?? undefined}>{s.value ?? t(s.valueKey)}</dd>
-          <dt data-i18n={s.label}>{t(s.label)}</dt>
-        </div>
-      ))}
-    </dl>
-    */}
   </div>
 </section>

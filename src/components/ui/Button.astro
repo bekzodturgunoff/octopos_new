@@ -22,20 +22,19 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center whitespace-nowrap text-sm font-semibold duration-300 transition-colors disabled:pointer-events-none disabled:opacity-50 relative ' +
-  '[--border-color:var(--color-transparent)] bg-[var(--bg)] text-[var(--color)] hover:bg-[var(--bg-hover)] active:scale-95';
+  'inline-flex items-center justify-center whitespace-nowrap text-sm font-semibold duration-300 transition-[background-color,color,border-color,transform] disabled:pointer-events-none disabled:opacity-50 relative cursor-pointer';
 
 const colors = {
-  brand: '[--bg:var(--color-bright-green)] [--color:var(--color-dark-green)] [--bg-hover:var(--color-bright-green-active)] [--border-color:var(--color-border-bright)]',
-  neutral: '[--bg:var(--color-neutral)] [--color:var(--color-text-bright)] [--bg-hover:var(--color-neutral-active)]',
-  danger: '[--bg:var(--color-error-bright)] [--color:var(--color-on-error-bright)] [--bg-hover:var(--color-error-bright-active)]',
+  brand: 'bg-accent text-accent-emphasis hover:bg-accent-active focus-visible:outline-accent',
+  neutral: 'bg-neutral text-on-surface hover:bg-neutral-active focus-visible:outline-neutral-active',
+  danger: 'bg-error-bright text-on-error-bright hover:bg-error-bright-active focus-visible:outline-error-bright',
 };
 
 const variants = {
-  fill: 'bg-[var(--bg)] text-[var(--color)] hover:bg-[var(--bg-hover)]',
-  outline: '[--bg:var(--color-transparent)] border border-[var(--border-color)]',
-  ghost: '[--bg:var(--color-transparent)]',
-  link: 'bg-transparent text-on-surface-bright hover:bg-transparent',
+  fill: 'bg-accent text-accent-emphasis hover:bg-accent-active',
+  outline: 'border border-border text-on-surface hover:bg-neutral',
+  ghost: 'bg-transparent text-on-surface hover:bg-neutral',
+  link: 'bg-transparent text-on-surface-accent hover:underline underline-offset-4 hover:bg-transparent',
 };
 
 const shapes = { square: 'rounded-md', pill: 'rounded-full' };
@@ -57,4 +56,5 @@ const cls = [base, colors[color], variants[variant], shapes[shape], sizes[size],
 
 const Tag = as ?? (href ? 'a' : 'button');
 ---
+
 <Tag class={cls} href={href} {...rest}><slot /></Tag>

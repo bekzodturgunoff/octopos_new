@@ -69,14 +69,14 @@ const platforms = [
 <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
   <div class="mx-auto max-w-7xl">
     <div class="max-w-2xl">
-      <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-brand-text dark:text-brand-text-dark" data-i18n="dlHeading">{t('dlHeading')}</h2>
-      <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="dlBody">{t('dlBody')}</p>
+      <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface" data-i18n="dlHeading">{t('dlHeading')}</h2>
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="dlBody">{t('dlBody')}</p>
     </div>
 
     <div class="mt-12 grid gap-5 md:grid-cols-3">
       {platforms.map((p) => (
-        <div class="card flex flex-col p-5 sm:p-6 text-brand-text dark:text-brand-text-dark">
-          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-200 dark:bg-surface-400">
+        <div class="card flex flex-col gap-4 p-5 sm:p-6 text-on-surface">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-300">
             <img
               src={p.img}
               alt={t(p.nameKey)}
@@ -88,14 +88,14 @@ const platforms = [
             />
           </span>
           <h3 class="mt-5 text-lg font-semibold tracking-tight" data-i18n={p.nameKey}>{t(p.nameKey)}</h3>
-          <p class="mt-2 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={p.bodyKey}>{t(p.bodyKey)}</p>
+          <p class="mt-2 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n={p.bodyKey}>{t(p.bodyKey)}</p>
 
           <div class="mt-auto pt-6">
             <div class="flex items-center justify-center">
               <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Processor architecture">
-                <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-brand-cta shadow transition-all duration-200 ease-in-out"></span>
+                <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-accent shadow transition-all duration-200 ease-in-out"></span>
                 <button type="button" data-arch="x64" aria-pressed="true" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n={p.arch.x64}>{t(p.arch.x64)}</button>
-                <button type="button" data-arch="arm64" aria-pressed="false" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70" data-i18n={p.arch.arm64}>{t(p.arch.arm64)}</button>
+                <button type="button" data-arch="arm64" aria-pressed="false" class="relative z-10 dl-arch rounded-full px-4 py-2 text-sm font-semibold text-on-surface-secondary transition-colors" data-i18n={p.arch.arm64}>{t(p.arch.arm64)}</button>
               </div>
             </div>
             <div class="mt-4 flex justify-center">
@@ -150,9 +150,8 @@ const platforms = [
         card.querySelectorAll('[data-arch]').forEach((b) => {
           const isActive = b === btn;
           b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-          b.classList.toggle('text-dark-green', isActive);
-          b.classList.toggle('text-brand-text/70', !isActive);
-          b.classList.toggle('dark:text-brand-text-dark/70', !isActive);
+          b.classList.toggle('text-accent-emphasis', isActive);
+          b.classList.toggle('text-on-surface-secondary', !isActive);
         });
         applyArch();
         positionSlider(card);

@@ -25,29 +25,29 @@ const planLabels: PlanLabels = {
 <section id="pricing" hidden class="w-full px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
   <div class="max-w-7xl mx-auto">
     <div class="max-w-2xl">
-  <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-brand-text dark:text-brand-text-dark" data-i18n="pricingHeading">
+  <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface" data-i18n="pricingHeading">
         {t('pricingHeading')}
       </h2>
-  <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="pricingBody">
+  <p class="mt-4 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="pricingBody">
         {t('pricingBody')}
       </p>
     </div>
 
     <div class="mt-8 flex items-center justify-center">
       <div class="relative inline-flex rounded-full border border-border-secondary bg-surface-200 p-0.5" role="group" aria-label="Billing cycle">
-        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-brand-cta shadow transition-all duration-200 ease-in-out"></span>
+        <span data-slider class="absolute top-0.5 bottom-0.5 rounded-full bg-accent shadow transition-all duration-200 ease-in-out"></span>
         <button type="button" data-cycle="monthly" aria-pressed="true" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-dark-green transition-colors" data-i18n="pricingBillingMonthly">{t('pricingBillingMonthly')}</button>
-        <button type="button" data-cycle="yearly" aria-pressed="false" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-brand-text/70 transition-colors dark:text-brand-text-dark/70"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
+        <button type="button" data-cycle="yearly" aria-pressed="false" class="relative z-10 cycle-btn rounded-full px-5 py-2 text-sm font-semibold text-on-surface-secondary transition-colors"><span data-i18n="pricingBillingYearly">{t('pricingBillingYearly')}</span> <span class="opacity-70">· −10%</span></button>
       </div>
     </div>
 
     <script type="application/json" id="pricing-data" set:html={JSON.stringify({ labels: planLabels })}></script>
     <div id="pricing-grid" class="mt-10 grid items-start gap-5 md:grid-cols-2 lg:gap-4 xl:grid-cols-4"></div>
 
-    <div class="mt-10 panel flex flex-col items-start gap-4 p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10 text-left text-brand-text dark:text-brand-text-dark">
+    <div class="mt-10 panel flex flex-col items-start gap-4 p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10 text-left text-on-surface">
       <div class="max-w-2xl">
         <h3 class="text-xl sm:text-lg font-semibold tracking-tight" data-i18n="pricingHelpHeading">{t('pricingHelpHeading')}</h3>
-        <p class="mt-2 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="pricingHelpBody">{t('pricingHelpBody')}</p>
+        <p class="mt-2 text-sm sm:text-base leading-relaxed text-on-surface-secondary" data-i18n="pricingHelpBody">{t('pricingHelpBody')}</p>
       </div>
       <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:flex-shrink-0">
         <Button as="button" data-contact-trigger="sales" color="brand" size="lg" class="w-full sm:w-auto">
@@ -106,8 +106,7 @@ const planLabels: PlanLabels = {
           const active = b === btn;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
           b.classList.toggle('text-dark-green', active);
-          b.classList.toggle('text-brand-text/70', !active);
-          b.classList.toggle('dark:text-brand-text-dark/70', !active);
+          b.classList.toggle('text-on-surface-secondary', !active);
         });
         moveBillingSlider(cycle);
         paint();

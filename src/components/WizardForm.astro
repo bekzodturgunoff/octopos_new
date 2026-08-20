@@ -11,18 +11,18 @@ const trialAPIBaseURL = (import.meta.env.PUBLIC_TRIAL_API_BASE_URL) || "https://
 <div id="plan-wizard" class="fixed inset-0 z-[60] hidden" data-api-base={trialAPIBaseURL}>
   <div class="absolute inset-0 bg-black/40 backdrop-blur-sm dark:bg-black/70"></div>
   <div class="relative mx-auto my-10 max-w-lg px-4">
-    <div role="dialog" aria-modal="true" aria-labelledby="wizard-title" class="rounded-3xl border bg-white dark:bg-[var(--color-surface-soft)] p-5 md:p-8 shadow-2xl dark:border-white/20">
+    <div role="dialog" aria-modal="true" aria-labelledby="wizard-title" class="rounded-3xl border border-border-secondary bg-surface p-5 md:p-8 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
-          <h3 id="wizard-title" class="text-xl font-semibold text-[var(--color-brand-text)]">{t("wizardTitle") || "Start your instant trial"}</h3>
-          <p id="wizard-subtitle" class="mt-1 text-sm text-[var(--color-brand-text)] opacity-70">{t("wizardSubtitle") || "Tell us about your restaurant and we’ll prepare a personalized demo."}</p>
+          <h3 id="wizard-title" class="text-xl font-semibold text-on-surface">{t("wizardTitle") || "Start your instant trial"}</h3>
+          <p id="wizard-subtitle" class="mt-1 text-sm text-on-surface opacity-70">{t("wizardSubtitle") || "Tell us about your restaurant and we’ll prepare a personalized demo."}</p>
         </div>
-        <button type="button" id="wizard-close" aria-label={t("wizardClose") || "Close"} class="btn-ghost rounded-full ml-4 flex-shrink-0 h-10 w-10 p-0 text-[var(--color-brand-text)] opacity-70">
+        <button type="button" id="wizard-close" aria-label={t("wizardClose") || "Close"} class="btn-ghost rounded-full ml-4 flex-shrink-0 h-10 w-10 p-0 text-on-surface opacity-70">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6" stroke-linecap="round"/></svg>
         </button>
       </div>
 
-      <div id="wizard-error" class="mt-4 hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 shadow-sm dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-100" role="alert" aria-live="assertive" tabindex="-1">
+      <div id="wizard-error" class="mt-4 hidden rounded-xl border border-error-bright bg-error-low p-4 text-sm text-on-error-low" role="alert" aria-live="assertive" tabindex="-1">
         <p class="font-semibold">{t("wizardErrorTitle") || "Could not create your trial account."}</p>
         <p class="mt-1">{t("wizardErrorBody") || "Please try again. If this continues, contact support@octopos.uz."}</p>
       </div>
@@ -38,8 +38,8 @@ const trialAPIBaseURL = (import.meta.env.PUBLIC_TRIAL_API_BASE_URL) || "https://
           <span data-step="7"></span>
         </div>
         <div>
-          <label for="businessName" class="block text-sm font-medium text-[var(--color-brand-text)]">{t("wizardBusinessLabel") || "Business Name"}</label>
-          <input id="businessName" name="businessName" type="text" required class="mt-2 w-full rounded-xl border px-4 py-3 shadow-sm outline-none transition-none focus:ring-2 border-brand-cta-text/25 bg-white text-[#1a1a1a] placeholder:text-gray-500 focus:border-brand-cta focus:ring-brand-cta/40 dark:border-white/20 dark:bg-surface-300 dark:text-white dark:placeholder:text-gray-400" placeholder={t("wizardBusinessPlaceholder") || "Your restaurant name"} />
+          <label for="businessName" class="block text-sm font-medium text-on-surface">{t("wizardBusinessLabel") || "Business Name"}</label>
+          <input id="businessName" name="businessName" type="text" required class="mt-2 w-full rounded-xl border border-border-secondary bg-surface px-4 py-3 shadow-sm outline-none placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" placeholder={t("wizardBusinessPlaceholder") || "Your restaurant name"} />
         </div>
        
         <cap-widget data-cap-api-endpoint="https://captcha.octopos.uz/591f8342ea"></cap-widget>
@@ -48,12 +48,12 @@ const trialAPIBaseURL = (import.meta.env.PUBLIC_TRIAL_API_BASE_URL) || "https://
 
       <div id="wizard-welcome-back" class="mt-6 hidden" data-title={t("wizardWelcomeBackTitle") || "Welcome back"} data-body-template={t("wizardWelcomeBackBody") || 'You already created a trial account for "{name}".'}>
         <button type="button" id="wizard-continue" class="btn-solid w-full px-6 py-3 text-sm">{t("wizardContinue") || "Continue to your dashboard"}</button>
-        <button type="button" id="wizard-start-fresh" class="mt-3 w-full text-center text-sm text-[var(--color-brand-text)] opacity-70 underline hover:opacity-100">{t("wizardStartFresh") || "Create a new account instead"}</button>
+        <button type="button" id="wizard-start-fresh" class="mt-3 w-full text-center text-sm text-on-surface opacity-70 underline hover:opacity-100">{t("wizardStartFresh") || "Create a new account instead"}</button>
       </div>
 
-      <div id="wizard-loading" class="mt-6 hidden rounded-xl border bg-white dark:bg-[var(--color-surface-soft)] p-4 text-sm text-[var(--color-brand-text)] shadow-sm dark:border-white/20">
+      <div id="wizard-loading" class="mt-6 hidden rounded-xl border border-border-secondary bg-surface p-4 text-sm text-on-surface">
         <div class="flex items-center gap-3">
-          <span class="h-4 w-4 animate-spin rounded-full border-2 border-brand-cta border-t-transparent"></span>
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent"></span>
           <p>{t("wizardCreatingKitchen") || "Creating your kitchen..."}</p>
         </div>
       </div>

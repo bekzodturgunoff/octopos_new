@@ -99,24 +99,26 @@ function cardHtml(plan: Plan, cycle: BillingCycle, L: PlanLabels): string {
   const planName = PLAN_NAMES[plan.position] || plan.name;
 
   const cardCls = popular
-    ? "card relative flex flex-col p-6 ring-2 ring-brand-cta shadow-[0_44px_90px_-52px_rgba(20,60,20,0.5)] dark:shadow-[0_44px_90px_-44px_rgba(0,0,0,0.85)]"
-    : "card flex flex-col p-6";
+    ? "card relative flex flex-col gap-5 p-6 ring-2 ring-accent"
+    : "card flex flex-col gap-5 p-6";
   const badge = popular
-    ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-bright-green px-4 py-1 text-xs font-semibold text-dark-green shadow-md">${esc(L.mostPopular)}</span>`
+    ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-4 py-1 text-xs font-semibold text-accent-emphasis shadow-md">${esc(L.mostPopular)}</span>`
     : "";
   const nameCls = popular
-    ? "text-sm font-semibold text-dark-green dark:text-brand-cta"
-    : "text-sm font-semibold text-brand-text/70 dark:text-brand-text-dark/70";
-  const btnClass = popular ? "pro-cta" : "btn-ghost";
+    ? "text-sm font-semibold text-accent-emphasis"
+    : "text-sm font-semibold text-on-surface-secondary";
   const cta = isFree ? L.startFree : L.getStarted;
+  const btnClass = popular ? "pro-cta w-full py-3" : "btn-ghost w-full py-3";
 
-  return `<div class="${cardCls} text-left text-brand-text dark:text-brand-text-dark">
+  return `<div class="${cardCls} text-left">
     ${badge}
     <div class="${nameCls}">${esc(planName)}</div>
-    <div class="mt-4 min-h-[4.25rem]">${priceHtml(plan, cycle, L)}</div>
-    <p class="mt-1 min-h-[4.5rem] text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65">${esc(plan.description)}</p>
-    <button type="button" data-plan-trigger="${esc(plan.name.toLowerCase())}" class="${btnClass} mt-6 w-full py-3 text-sm font-semibold">${esc(cta)}</button>
-    <ul class="mt-7 space-y-2.5 border-t border-border-secondary pt-7 text-sm leading-snug">${plan.features.map(featureLi).join("")}</ul>
+    <div class="flex flex-col gap-1.5">
+      ${priceHtml(plan, cycle, L)}
+      <p class="text-sm leading-relaxed text-on-surface-secondary">${esc(plan.description)}</p>
+    </div>
+    <button type="button" data-plan-trigger="${esc(plan.name.toLowerCase())}" class="${btnClass} text-sm font-semibold">${esc(cta)}</button>
+    <ul class="flex flex-col gap-3 border-t border-border-secondary pt-5 text-sm leading-snug">${plan.features.map(featureLi).join("")}</ul>
   </div>`;
 }
 

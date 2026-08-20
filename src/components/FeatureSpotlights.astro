@@ -27,18 +27,18 @@ const tagClasses = {
       <div id={`app-${s.key.toLowerCase()}`} class="grid items-center gap-10 scroll-mt-28 lg:grid-cols-2 lg:gap-16">
         <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
           <span class={tagClasses[s.accent]} data-i18n={`journey${s.key}Stage`}>{tk(`journey${s.key}Stage`)}</span>
-          <p class="mt-3 text-base font-medium text-brand-cta-text dark:text-brand-cta" data-i18n={`journey${s.key}Tagline`}>{tk(`journey${s.key}Tagline`)}</p>
-          <p class="mt-4 text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n={`journey${s.key}Body`}>{tk(`journey${s.key}Body`)}</p>
+          <p class="mt-3 text-base font-medium text-on-surface-accent" data-i18n={`journey${s.key}Tagline`}>{tk(`journey${s.key}Tagline`)}</p>
+          <p class="mt-4 text-base leading-relaxed text-on-surface-secondary" data-i18n={`journey${s.key}Body`}>{tk(`journey${s.key}Body`)}</p>
           <ul class="mt-7 grid gap-3 sm:grid-cols-2">
             {[1, 2, 3, 4].map((b) => (
-              <li class="flex items-start gap-2.5 text-sm text-brand-text/80 dark:text-brand-text-dark/80">
-                <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-cta" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+                <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span data-i18n={`journey${s.key}B${b}`}>{tk(`journey${s.key}B${b}`)}</span>
               </li>
             ))}
           </ul>
           {s.key === 'Pos' && (
-            <p class="mt-6 text-sm leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="posPaymentNote">{tk('posPaymentNote')}</p>
+            <p class="mt-6 text-sm leading-relaxed text-on-surface-secondary" data-i18n="posPaymentNote">{tk('posPaymentNote')}</p>
           )}
         </div>
 

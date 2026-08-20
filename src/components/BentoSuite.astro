@@ -1,5 +1,6 @@
 ---
 import { createT, SUPPORTED_LANGS } from '../i18n';
+import SectionHeader from './ui/SectionHeader.astro';
 
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof SUPPORTED_LANGS)[number])
@@ -18,19 +19,16 @@ const cards = [
 ---
 <section id="suite" class="w-full px-4 sm:px-6 py-12 sm:py-16 scroll-mt-24">
   <div class="mx-auto max-w-7xl">
-    <div class="max-w-2xl">
-      <h2 class="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight text-brand-text dark:text-brand-text-dark" data-i18n="suiteHeading">{t('suiteHeading')}</h2>
-      <p class="mt-4 text-sm sm:text-base leading-relaxed text-brand-text/65 dark:text-brand-text-dark/65" data-i18n="suiteBody">{t('suiteBody')}</p>
-    </div>
+    <SectionHeader heading={t('suiteHeading')} body={t('suiteBody')} headingKey="suiteHeading" bodyKey="suiteBody" />
 
     <div class="mt-12 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-5">
       {cards.map((c) => (
-        <a href={`#app-${c.key.toLowerCase()}`} class="card flex flex-col p-5">
+        <a href={`#app-${c.key.toLowerCase()}`} class="card-interactive card flex flex-col gap-4 p-5 sm:p-6">
           <span class={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${c.accent}`}>
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" set:html={c.icon} />
           </span>
-          <h3 class="mt-5 text-lg font-semibold text-brand-text dark:text-brand-text-dark" data-i18n={`suite${c.key}Name`}>{tk(`suite${c.key}Name`)}</h3>
-          <p class="mt-1.5 text-sm leading-relaxed text-brand-text/60 dark:text-brand-text-dark/60" data-i18n={c.body}>{tk(c.body)}</p>
+          <h3 class="text-lg font-semibold text-on-surface" data-i18n={`suite${c.key}Name`}>{tk(`suite${c.key}Name`)}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-on-surface-secondary" data-i18n={c.body}>{tk(c.body)}</p>
         </a>
       ))}
     </div>
