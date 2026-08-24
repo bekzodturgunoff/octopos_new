@@ -1,0 +1,253 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+
+export const prerender = true;
+
+const pageTitle = 'Порядок в учёте — Контроль ресторана без хаоса';
+const pageDescription =
+  'Исключите человеческий фактор и хаос в учёте ресторана. Полный контроль над расходами и остатками на складе в реальном времени. Octopos — от заказа до отчёта.';
+---
+
+<Layout lang="ru" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/hisob-tartibi' },
+    { lang: 'ru', href: '/ru/resheniya/poryadok-v-uchete' },
+    { lang: 'x-default', href: '/ru/resheniya/poryadok-v-uchete' },
+  ]}>
+  <Header />
+
+  <main id="main-content" class="space-y-0">
+
+    <!-- Hero Section -->
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">
+          Исключите человеческий фактор и хаос в учёте ресторана
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+          Полный контроль над расходами и остатками на складе в реальном времени. Каждый заказ, каждая операция и каждый остаток видны немедленно — без догадок, ошибок и разногласий.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">
+            Навести порядок в учёте
+          </button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
+            Подробнее
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Почему рестораны теряют контроль над учётом?
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Ручной ввод с ошибками</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Официанты вводят заказы вручную — с ошибками в количестве, цене и составе. Это напрямую влияет на итоговый расчёт.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Расхождения в расчётах</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Без связки кассы и склада расходы и остатки не совпадают. Обнаружить расхождение удаётся слишком поздно.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Отсутствие видимости</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Владелец, не видящий происходящее в реальном времени, опирается лишь на итоговый отчёт за день — и тот не всегда полон.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Прозрачность и точный учёт — в одной системе
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+            Octopos автоматически фиксирует каждую операцию. Вы можете контролировать всё из любого места в любое время.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Контроль операций</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Все изменения и отмены чеков фиксируются в системе и требуют подтверждения управляющего. Каждое действие оставляет след.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Точный складской учёт</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Автоматическое списание ингредиентов по техкартам при каждой продаже. Остатки на складе всегда соответствуют реальности.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Отчёты в реальном времени</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Выручка, расходы и прибыль видны мгновенно. Тренды за день, неделю или месяц — в один клик.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Ограничение несанкционированных изменений</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Каждый сотрудник имеет доступ только к своим функциям. Крупные транзакции или правки автоматически блокируются.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Начните за три шага
+          </h2>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+                  {n}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">
+                    {i === 0 ? "Настройте меню и столы" : i === 1 ? "Запустите команду" : "Смотрите отчёты"}
+                  </h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                    {i === 0 ? "Один раз внесите данные — система сделает остальное." : i === 1 ? "Официанты и кухня сразу начинают принимать заказы." : "Выручка, остатки и прибыль — всё в реальном времени."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
+          Возьмите ресторан под контроль
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">
+          Попробуйте все приложения Octopos без риска в первый месяц. Карта не требуется.
+        </p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>30 дней бесплатно</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Помощь с настройкой</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Персональная демонстрация</span>
+            </li>
+          </ul>
+          <div>
+            <LeadForm lang="ru" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://octopos.uz/ru" },
+        { "@type": "ListItem", "position": 2, "name": "Решения", "item": "https://octopos.uz/ru/resheniya" },
+        { "@type": "ListItem", "position": 3, "name": "Порядок в учёте" }
+      ]
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Порядок в учёте — Контроль ресторана без хаоса",
+      "description": pageDescription,
+      "url": "https://octopos.uz/ru/resheniya/poryadok-v-uchete",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Octopos",
+        "url": "https://octopos.uz"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Octopos",
+        "applicationCategory": "BusinessApplication"
+      }
+    })} />
+
+  </main>
+</Layout>

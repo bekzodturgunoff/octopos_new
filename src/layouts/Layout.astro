@@ -10,14 +10,21 @@ import logoLight from '../assets/logo_light.png';
 
 const supportedLangs = SUPPORTED_LANGS;
 
+interface HreflangEntry {
+  lang: string;
+  href: string;
+}
+
 interface Props {
   lang?: string;
   title?: string;
+  description?: string;
   robots?: string;
   showHreflang?: boolean;
+  customHreflangs?: HreflangEntry[];
 }
 
-const { lang: propLang, title: propTitle, robots: propRobots, showHreflang = true } = Astro.props as Props;
+const { lang: propLang, title: propTitle, description: propDescription, robots: propRobots, showHreflang = true, customHreflangs } = Astro.props as Props;
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
 const pathLang = supportedLangs.includes(pathSegments[0] as SupportedLang)
   ? (pathSegments[0] as SupportedLang)
@@ -43,7 +50,7 @@ const currentYear = new Date().getFullYear();
 const localeBase = activeLang === DEFAULT_LANGUAGE ? '/' : `/${activeLang}`;
 const homePrefix = activeLang === DEFAULT_LANGUAGE ? '' : `/${activeLang}`;
 
-const seoDescription = t('seoDescription');
+const seoDescription = propDescription || t('seoDescription');
 const seoKeywords = t('seoKeywords');
 const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
 ---
@@ -54,14 +61,21 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
     <meta name="yandex-verification" content="6b8a1f9f108bb1c4" />
-    {showHreflang && supportedLangs.map((langCode) => (
+    {showHreflang && customHreflangs && customHreflangs.map((entry) => (
+      <link
+        rel="alternate"
+        hreflang={entry.lang}
+        href={Astro.site ? new URL(entry.href, Astro.site).toString() : entry.href}
+      />
+    ))}
+    {showHreflang && !customHreflangs && supportedLangs.map((langCode) => (
       <link
         rel="alternate"
         hreflang={langCode}
         href={Astro.site ? new URL(localizedPath(langCode), Astro.site).toString() : localizedPath(langCode)}
       />
     ))}
-    {showHreflang && <link rel="alternate" hreflang="x-default" href={Astro.site ? new URL(localizedPath(DEFAULT_LANGUAGE), Astro.site).toString() : localizedPath(DEFAULT_LANGUAGE)}/>}
+    {showHreflang && !customHreflangs && <link rel="alternate" hreflang="x-default" href={Astro.site ? new URL(localizedPath(DEFAULT_LANGUAGE), Astro.site).toString() : localizedPath(DEFAULT_LANGUAGE)}/>}
     <link rel="icon" href="/favicon.ico" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <meta name="color-scheme" content="light" />
