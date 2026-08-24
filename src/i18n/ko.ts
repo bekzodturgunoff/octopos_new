@@ -215,6 +215,10 @@ export const ko = {
   footerRightsReserved: "모든 권리 보유",
   footerAccessibility: "모든 기기에 최적화",
 
+  notFoundTitle: "페이지를 찾을 수 없습니다",
+  notFoundDescription: "찾으시는 페이지가 존재하지 않거나 이동되었습니다.",
+  notFoundGoHome: "홈으로 이동",
+
   wizardTitle: "Octopos 계정 만들기",
   wizardSubtitle: "레스토랑 정보를 알려주시면 개인화된 데모를 준비해드립니다.",
   wizardBusinessLabel: "매장 이름",

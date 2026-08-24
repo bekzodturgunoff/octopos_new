@@ -227,6 +227,10 @@ export const en = {
   footerRightsReserved: "All rights reserved",
   footerAccessibility: "Built for every screen",
 
+  notFoundTitle: "Page not found",
+  notFoundDescription: "The page you are looking for doesn't exist or has been moved.",
+  notFoundGoHome: "Go home",
+
   wizardTitle: "Create your Octopos account",
   wizardSubtitle:
     "Tell us about your restaurant and we’ll prepare a personalized demo.",

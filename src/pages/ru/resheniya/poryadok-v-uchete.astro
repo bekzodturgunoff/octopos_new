@@ -2,13 +2,27 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 
 export const prerender = true;
 
 const pageTitle = 'Порядок в учёте — Контроль ресторана без хаоса';
 const pageDescription =
   'Исключите человеческий фактор и хаос в учёте ресторана. Полный контроль над расходами и остатками на складе в реальном времени. Octopos — от заказа до отчёта.';
----
+
+const faqItems = [
+  { q: "Зачем нужен автоматический учёт?", a: "Ручной учёт зависит от человека — ошибки и расхождения неизбежны. Octopos автоматически фиксирует все операции." },
+  { q: "Чем Octopos отличается от других POS?", a: "Octopos — это не просто касса: склад, кухня, отчёты и управление на одной платформе." },
+  { q: "Есть ли бесплатный пробный период?", a: "Да, 30 дней бесплатно. Карта не требуется." },
+];
+
+const breadcrumbs = [
+  { label: "Главная", href: "/ru/" },
+  { label: "Решения", href: "/ru/resheniya" },
+  { label: "Порядок в учёте" },
+];
+
+  ---
 
 <Layout lang="ru" title={pageTitle} description={pageDescription}
   customHreflangs={[
@@ -188,7 +202,10 @@ const pageDescription =
       </div>
     </section>
 
-    <!-- CTA -->
+    
+
+
+  <!-- CTA -->
     <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
       <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
         <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">

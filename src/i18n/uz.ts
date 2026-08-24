@@ -220,6 +220,10 @@ export const uz = {
   footerRightsReserved: "Barcha huquqlar himoyalangan",
   footerAccessibility: "Barcha qurilmalarga mos",
 
+  notFoundTitle: "Sahifa topilmadi",
+  notFoundDescription: "Siz qidirgan sahifa mavjud emas yoki ko'chirilgan.",
+  notFoundGoHome: "Bosh sahifaga o'tish",
+
   wizardTitle: "Octopos akkauntini yarating",
   wizardSubtitle: "Restorangiz haqida ayting — biz shaxsiy demo tayyorlaymiz.",
   wizardBusinessLabel: "Restoran nomi",

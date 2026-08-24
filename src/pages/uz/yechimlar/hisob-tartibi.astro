@@ -2,12 +2,26 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 
 export const prerender = true;
 
 const pageTitle = 'Hisob tartibi — Restoran hisobini nazorat qilish';
 const pageDescription =
   'Restorandagi barcha jarayonlarning shaffofligi va aniq hisobi. Inson omilini kamaytiring, kassa va omborni mukammal bog\'lang. Octopos bilan buyurtmalardan hisobotgacha har qadam nazorat ostida.';
+
+const faqItems = [
+  { q: "Nima uchun qo'lda hisob-kitob xavfli?", a: "Qo'lda hisob-kitob inson omiliga bog'liq — xatoliklar va nomuvofiqliklar yuzaga keladi. Octopos avtomatik ravishda barcha operatsiyalarni qayd etadi." },
+  { q: "Octopos boshqa POS tizimlaridan qanday farq qiladi?", a: "Octopos faqat kasadan iborat emas — u ombor, oshxona, hisobotlar va boshqaruvni bitta platformada birlashtiradi." },
+  { q: "Bepul sinov muddati bormi?", a: "Ha, 30 kun bepul sinov mavjud. Karta talab qilinmaydi." },
+];
+
+const breadcrumbs = [
+  { label: "Bosh sahifa", href: "/uz/" },
+  { label: "Yechimlar", href: "/uz/yechimlar" },
+  { label: "Hisob tartibi" },
+];
 ---
 
 <Layout lang="uz" title={pageTitle} description={pageDescription}
@@ -188,7 +202,9 @@ const pageDescription =
       </div>
     </section>
 
-    <!-- CTA -->
+    
+
+  <!-- CTA -->
     <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
       <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
         <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
@@ -249,5 +265,6 @@ const pageDescription =
       }
     })} />
 
-  </main>
+    <SeoFaq items={faqItems} lang="uz" />
+</main>
 </Layout>

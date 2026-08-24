@@ -222,6 +222,10 @@ export const ru = {
   footerRightsReserved: "Все права защищены",
   footerAccessibility: "Для любых устройств",
 
+  notFoundTitle: "Страница не найдена",
+  notFoundDescription: "Запрашиваемая страница не существует или была перемещена.",
+  notFoundGoHome: "На главную",
+
   wizardTitle: "Создайте аккаунт Octopos",
   wizardSubtitle:
     "Расскажите о своём ресторане — подготовим персональное демо.",

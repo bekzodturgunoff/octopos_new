@@ -1,0 +1,258 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+
+export const prerender = true;
+
+const pageTitle = "Taom kalkulyatsiyasi va retseptlar";
+const pageDescription = "Har bir taomning aniq narxini bilib, ombordagi har bir mahsulotni nazorat qiling";
+
+const customHreflangs = [
+  { lang: "uz", href: "https://octopos.uz/uz/yechimlar/taom-kalkulyatsiyasi" },
+  { lang: "ru", href: "https://octopos.uz/ru/resheniya/kalkulyatsiya-blud" },
+  { lang: "x-default", href: "https://octopos.uz/ru/resheniya/kalkulyatsiya-blud" },
+];
+
+const breadcrumbs = [
+  { label: "Bosh sahifa", href: "/uz/" },
+  { label: "Yechimlar", href: "/uz/yechimlar" },
+  { label: "Taom kalkulyatsiyasi" },
+];
+
+const faqItems = [
+  { q: "Taom narxi qanday hisoblanadi?", a: "Har bir taomning ingredientlari kiritiladi — tizim avtomatik narx chiqaradi." },
+  { q: "Narxlarni qachon yangilash kerak?", a: "Mahsulot narxlari o'zgarganda tizim avtomatik yangilaydi." },
+  { q: "Foydalilikni qanday ko'rish mumkin?", a: "Har bir taomning foyda foizini dashboard da ko'rish mumkin." },
+];
+---
+
+<Layout lang="uz" title={pageTitle} description={pageDescription} customHreflangs={customHreflangs}>
+  <Header lang="uz" />
+  <Breadcrumbs items={breadcrumbs} />
+
+  <main>
+    <section class="px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
+          Taom kalkulyatsiyasi va retseptlar
+        </h1>
+        <p class="mt-5 text-lg sm:text-xl text-muted max-w-2xl mx-auto text-center">
+          Har bir taomning aniq narxini bilib, ombordagi har bir mahsulotni nazorat qiling
+        </p>
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
+          Muammo
+        </h2>
+        <p class="mt-3 text-base text-muted text-center max-w-2xl mx-auto">
+          Taomlarning haqiqiy narxini bilmasdan, siz foyda yoki zarar bilan ishlayapsiz
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10">
+          <div class="card">
+            <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">
+              Aniq narxlash yo'q
+            </h3>
+            <p class="mt-2 text-sm sm:text-base text-muted">
+              Oshpaz qo'lda qo'shib, taxminiy narx chiqaradi — haqiqiy foyda noma'lum
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">
+              Retseptlar yozilmagan
+            </h3>
+            <p class="mt-2 text-sm sm:text-base text-muted">
+              Har safar turlicha tayyorlangan taom — turlicha sifat va turlicha xarajat
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">
+              Ombor hisobiga ta'sir
+            </h3>
+            <p class="mt-2 text-sm sm:text-base text-muted">
+              Qaysi taom qancha mahsulot talab qilishini hech kim bilmaydi — kamomadlar katta
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
+          Octopos yechimi
+        </h2>
+        <p class="mt-3 text-base text-muted text-center max-w-2xl mx-auto">
+          Har bir taomning retsepti va narxi avtomatik hisoblanadi
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
+          <div class="card">
+            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
+              Avtomatik kalkulyatsiya
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base text-muted">
+              Har bir taom uchun ingredientlar qo'shilib, avtomatik narx chiqariladi — qo'lda hisoblash kerak emas
+            </p>
+          </div>
+          <div class="card">
+            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
+              Texnologik xaritalar
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base text-muted">
+              Har bir taomning retsepti tizimga kiritiladi — oshpazlar doimo bir xil sifatda tayyorlaydi
+            </p>
+          </div>
+          <div class="card">
+            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
+              Foydalilik tahlili
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base text-muted">
+              Qaysi taom ko'prof foyda keltirishini, qaysisini olib tashlash kerakligini bilasiz
+            </p>
+          </div>
+          <div class="card">
+            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+              </svg>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
+              Ombor bilan bog'lash
+            </h3>
+            <p class="mt-1.5 text-sm sm:text-base text-muted">
+              Sotilgan taom avtomatik ravishda ombordan ayiriladi — ikki marta hisoblash kerak emas
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
+          Qanday ishlaydi
+        </h2>
+        <p class="mt-3 text-base text-muted text-center max-w-2xl mx-auto">
+          3 oddiy qadamda taomlaringiz kalkulyatsiya qilinadi
+        </p>
+        <div class="mt-10 space-y-5">
+          <div class="card flex items-start gap-5">
+            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center text-xl font-semibold">
+              '01'
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">Retseptlarni kiriting</h3>
+              <p class="mt-1.5 text-sm sm:text-base text-muted">Har bir taomning ingredientlarini va miqdorlarini tizimga qo'shing</p>
+            </div>
+          </div>
+          <div class="card flex items-start gap-5">
+            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-accent text-dark-green flex items-center justify-center text-xl font-semibold">
+              '02'
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">Narxlar avtomatik chiqadi</h3>
+              <p class="mt-1.5 text-sm sm:text-base text-muted">Tizim har bir taomning haqiqiy narxini va foydalilik darajasini hisoblaydi</p>
+            </div>
+          </div>
+          <div class="card flex items-start gap-5">
+            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center text-xl font-semibold">
+              '03'
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">Nazorat qiling</h3>
+              <p class="mt-1.5 text-sm sm:text-base text-muted">Menyuni optimallashtiring — foydali taomlarni targ'ib qiling, zararli taomlarni o'zgartiring</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+  <section class="px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto">
+        <div class="panel overflow-hidden bg-surface rounded-3xl px-6 py-12 sm:px-12 sm:py-16">
+          <div class="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
+            <div class="flex-1 min-w-0">
+              <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05]">
+                Taomlaringiz narxini aniq bilmoqchimisiz?
+              </h2>
+              <p class="mt-4 text-base text-muted leading-relaxed">
+                Octopos bilan har bir taomning haqiqiy narxini va foydalilik darajasini bilib boring
+              </p>
+              <ul class="mt-6 space-y-3">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-muted">Avtomatik kalkulyatsiya</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-muted">Ombor bilan avtomatik bog'lash</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-muted">Foydalilik tahlili</span>
+                </li>
+              </ul>
+              <div class="mt-8">
+                <button data-plan-trigger="starter" class="btn-solid">Tizimni bepul sinab ko'rish</button>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0 w-full">
+              <LeadForm lang="uz" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <SeoFaq items={faqItems} lang="uz" />
+</main>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "https://octopos.uz/uz/" },
+        { "@type": "ListItem", "position": 2, "name": "Yechimlar", "item": "https://octopos.uz/uz/yechimlar" },
+        { "@type": "ListItem", "position": 3, "name": "Taom kalkulyatsiyasi" }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Taom kalkulyatsiyasi va retseptlar — Octopos",
+      "description": "Har bir taomning aniq narxini bilib, ombordagi har bir mahsulotni nazorat qiling",
+      "url": "https://octopos.uz/uz/yechimlar/taom-kalkulyatsiyasi",
+      "inLanguage": "uz"
+    }
+  </script>
+</Layout>
