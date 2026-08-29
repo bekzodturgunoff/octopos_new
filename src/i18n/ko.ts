@@ -457,4 +457,9 @@ export const ko = {
   integrationsYandexEatsDesc: "메뉴와 배달 주문이 수동 입력 없이 POS와 주방에 동기화됩니다.",
   integrationsUzumName: "Uzum Tezkor",
   integrationsUzumDesc: "Uzum Tezkor 배달 주문이 주방 디스플레이에 실시간으로 표시됩니다.",
+
+  // ── 신뢰하는 레스토랑 (고객 로고 스트립) ──
+  trustedByEyebrow: "신뢰하는 레스토랑",
+  trustedByHeading: "이미 Octopos를 사용 중인 레스토랑",
+  trustedBySubheading: "소규모 카페부터 다지점 체인까지 — 실제 비즈니스, 실제 결과.",
 } as const;

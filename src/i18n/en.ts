@@ -449,6 +449,11 @@ export const en = {
   integrationsUzumName: "Uzum Tezkor",
   integrationsUzumDesc: "Uzum Tezkor delivery orders appear on your kitchen display in real time.",
 
+  // ── Trusted by (social proof logo strip) ──
+  trustedByEyebrow: "TRUSTED BY",
+  trustedByHeading: "Restaurants already running on Octopos",
+  trustedBySubheading: "From single cafés to multi-location chains — real businesses, real results.",
+
   // Theme toggle
   themeLight: "Light",
   themeDark: "Dark",

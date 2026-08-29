@@ -460,4 +460,9 @@ export const uz = {
   integrationsYandexEatsDesc: "Menyu va yetkazib berish buyurtmalari qoʻlda kiritishsiz POS va oshxonaga sinxronlanadi.",
   integrationsUzumName: "Uzum Tezkor",
   integrationsUzumDesc: "Uzum Tezkor yetkazib berish buyurtmalari oshxona ekranida real vaqtda paydo boʻladi.",
+
+  // ── Ishonch (mijoz logotiplari tasmasi) ──
+  trustedByEyebrow: "ISHONGAN RESTORAN VA KAFELER",
+  trustedByHeading: "Allaqachon Octoposda ishlayotgan restoran va kafeler",
+  trustedBySubheading: "Bitta kafedан ko'p filialligacha — haqiqiy bizneslar, haqiqiy natijalar.",
 } as const;
