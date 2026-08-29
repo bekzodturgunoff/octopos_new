@@ -467,4 +467,9 @@ export const ru = {
   integrationsYandexEatsDesc: "Меню и заказы доставки синхронизируются с POS и кухней без ручного ввода.",
   integrationsUzumName: "Uzum Tezkor",
   integrationsUzumDesc: "Заказы доставки Uzum Tezkor появляются на кухонном экране в реальном времени.",
+
+  // ── Нам доверяют (лента логотипов клиентов) ──
+  trustedByEyebrow: "НАМ ДОВЕРЯЮТ",
+  trustedByHeading: "Рестораны, которые уже работают на Octopos",
+  trustedBySubheading: "От небольших кафе до сетей — реальный бизнес, реальные результаты.",
 } as const;
