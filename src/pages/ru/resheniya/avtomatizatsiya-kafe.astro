@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
@@ -235,6 +235,8 @@ const breadcrumbs = [
       "isPartOf": { "@type": "WebSite", "name": "Octopos", "url": "https://octopos.uz" },
       "about": { "@type": "SoftwareApplication", "name": "Octopos", "applicationCategory": "BusinessApplication" }
     })} />
+
+    <SeoFaq items={faqItems} lang="ru" />
 
   </main>
 </Layout>

@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
@@ -48,6 +48,9 @@ const breadcrumbs = [
           <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
             Подробнее
           </a>
+        </div>
+        <div class="mt-10 mx-auto max-w-xs float-animation mockup-shadow">
+          <img src="/app_images/PHONE_MOCKUP_POS_MENU_VIEW.webp" alt="QR меню Octopos" width="520" height="920" class="w-full h-auto object-contain" loading="eager" fetchpriority="high" />
         </div>
       </div>
     </section>
@@ -235,6 +238,8 @@ const breadcrumbs = [
       "isPartOf": { "@type": "WebSite", "name": "Octopos", "url": "https://octopos.uz" },
       "about": { "@type": "SoftwareApplication", "name": "Octopos", "applicationCategory": "BusinessApplication" }
     })} />
+
+    <SeoFaq items={faqItems} lang="ru" />
 
   </main>
 </Layout>

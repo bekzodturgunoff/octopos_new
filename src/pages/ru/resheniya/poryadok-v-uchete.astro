@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
@@ -265,6 +265,8 @@ const breadcrumbs = [
         "applicationCategory": "BusinessApplication"
       }
     })} />
+
+    <SeoFaq items={faqItems} lang="ru" />
 
   </main>
 </Layout>

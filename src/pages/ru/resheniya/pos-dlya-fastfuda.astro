@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
@@ -13,7 +13,7 @@ const pageDescription =
 const faqItems = [
   { q: "Какие преимущества для фастфуда?", a: "Быстрый приём заказов, автоматический подсчёт и связь с кухней." },
   { q: "Справляется ли с большим потоком?", a: "Да, способен обрабатывать более 50 заказов одновременно." },
-  { q: "Интегрируется ли с доставкой?", a: "Да, интеграция с Wolt, Yandex и другими сервисами доставки." },
+  { q: "Интегрируется ли с доставкой?", a: "Да, интеграция с Yandex Eats, Uzum Tezkor и другими сервисами доставки." },
 ];
 
 const breadcrumbs = [
@@ -80,5 +80,7 @@ const breadcrumbs = [
     </section>
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://octopos.uz/ru"},{"@type":"ListItem","position":2,"name":"Решения","item":"https://octopos.uz/ru/resheniya"},{"@type":"ListItem","position":3,"name":"POS для фастфуда"}]})} />
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"POS-система для фастфуда — Быстрое обслуживание","description":pageDescription,"url":"https://octopos.uz/ru/resheniya/pos-dlya-fastfuda","inLanguage":"ru","isPartOf":{"@type":"WebSite","name":"Octopos","url":"https://octopos.uz"},"about":{"@type":"SoftwareApplication","name":"Octopos","applicationCategory":"BusinessApplication"}})} />
+    <SeoFaq items={faqItems} lang="ru" />
+
   </main>
 </Layout>

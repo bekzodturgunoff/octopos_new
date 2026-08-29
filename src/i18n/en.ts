@@ -1,6 +1,7 @@
 export const en = {
 
   navFeatures: "Apps",
+  navSolutions: "Solutions",
   navPricing: "Pricing",
   navFaq: "FAQ",
   navDocs: "Docs",
@@ -206,9 +207,9 @@ export const en = {
   footerBrandDescription:
     "The all-in-one restaurant operating system — five connected apps, one platform.",
   footerProductTitle: "Product",
-  footerProductGuest: "Guest Ordering",
-  footerProductPos: "Point of Sale",
-  footerProductKds: "Kitchen Display",
+  footerProductGuest: "Guest",
+  footerProductPos: "POS",
+  footerProductKds: "Kitchen",
   footerProductOds: "Order Display",
   footerProductDash: "Dashboard",
   footerCompanyTitle: "Company",

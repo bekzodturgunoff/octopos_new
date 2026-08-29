@@ -2,18 +2,18 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
-const pageTitle = "Kafedagi kamomadni yo'qotish";
-const pageDescription = "Har bir mahsulot hisobda — ortiqcha sarflarga joy yo'q";
+const pageTitle = "Kafedagi kamomadni yo'qotish — Har bir mahsulot hisobda";
+const pageDescription =
+  "Avtomatik ombor hisobi va real vaqt nazorati — kamomadlar sezilarli kamayadi. Har bir mahsulot hisobda.";
 
-const customHreflangs = [
-  { lang: "uz", href: "https://octopos.uz/uz/yechimlar/kamomadni-yoqotish" },
-  { lang: "ru", href: "https://octopos.uz/ru/resheniya/borba-s-nedostachey" },
-  { lang: "x-default", href: "https://octopos.uz/ru/resheniya/borba-s-nedostachey" },
+const faqItems = [
+  { q: "Kamomadlar qanday kamayadi?", a: "Avtomatik ombor hisobi va real vaqt nazorati tufayli kamomadlar sezilarli darajada kamayadi." },
+  { q: "Qachon buyurtma qilish kerakligini bilish mumkinmi?", a: "Ha, tizim ombor qoldiqlarini tahlil qilib, optimal buyurtma vaqtini aniqlaydi." },
+  { q: "Sarf tahlili bormi?", a: "Ha, qaysi mahsulot ko'proq sarflanayotganini va nima uchun batafsil ko'rish mumkin." },
 ];
 
 const breadcrumbs = [
@@ -21,238 +21,219 @@ const breadcrumbs = [
   { label: "Yechimlar", href: "/uz/yechimlar" },
   { label: "Kamomadni yo'qotish" },
 ];
-
-const faqItems = [
-  { q: "Kamomadlar qanday kamayadi?", a: "Avtomatik ombor hisobi va real vaqt nazorati tufayli kamomadlar sezilarli darajada kamayadi." },
-  { q: "Qachon buyurtma qilish kerakligini bilish mumkinmi?", a: "Ha, tizim ombor qoldiqlarini tahlil qilib, optimal buyurtma vaqtini aniqlaydi." },
-  { q: "Sarf tahlili bormi?", a: "Ha, qaysi mahsulot ko'proq sarflanayotganini va nima uchun batafsil ko'rish mumkin." },
-];
 ---
 
-<Layout lang="uz" title={pageTitle} description={pageDescription} customHreflangs={customHreflangs}>
-  <Header lang="uz" />
-  <Breadcrumbs items={breadcrumbs} />
+<Layout lang="uz" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/kamomadni-yoqotish' },
+    { lang: 'ru', href: '/ru/resheniya/borba-s-nedostachey' },
+    { lang: 'x-default', href: '/ru/resheniya/borba-s-nedostachey' },
+  ]}>
+  <Header />
 
-  <main>
-    <section class="px-4 sm:px-6 py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto">
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
+  <main id="main-content" class="space-y-0">
+
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">
           Kafedagi kamomadni yo'qotish
         </h1>
-        <p class="mt-5 text-lg sm:text-xl text-muted max-w-2xl mx-auto text-center">
-          Har bir mahsulot hisobda — ortiqcha sarflarga joy yo'q
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+          Har bir mahsulot hisobda — ortiqcha sarflarga joy yo'q. Avtomatik ombor hisobi va real vaqt nazorati bilan kamomadlar sezilarli kamayadi.
         </p>
-      </div>
-    </section>
-
-    <section class="px-4 sm:px-6 py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
-          Muammo
-        </h2>
-        <p class="mt-3 text-base text-muted text-center max-w-2xl mx-auto">
-          Kamomadlar sezilarli darajada foydani kamaytiradi — ko'pincha sababi noma'lum
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10">
-          <div class="card">
-            <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">
-              Omborda nazorat yo'q
-            </h3>
-            <p class="mt-2 text-sm sm:text-base text-muted">
-              Mahsulotlar qayerga ketayotganini hech kim bilmaydi — faktlar faqat hisob-kitobda ko'rinadi
-            </p>
-          </div>
-          <div class="card">
-            <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">
-              Qo'lda hisob xatolari
-            </h3>
-            <p class="mt-2 text-sm sm:text-base text-muted">
-              Inson omili tufayli noto'g'ri yozilgan ma'lumotlar — kamomad sababini aniqlash qiyin
-            </p>
-          </div>
-          <div class="card">
-            <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">
-              Oldindan bilib bo'lmaydi
-            </h3>
-            <p class="mt-2 text-sm sm:text-base text-muted">
-              Qaysi mahsulot tezda tugayotganini va qachon buyurtma qilish kerakligini bilish imkonsiz
-            </p>
-          </div>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">
+            Bepul sinovni boshlang
+          </button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
+            Batafsil ko'rish
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="px-4 sm:px-6 py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
-          Octopos yechimi
-        </h2>
-        <p class="mt-3 text-base text-muted text-center max-w-2xl mx-auto">
-          Avtomatik hisob va nazorat — kamomadlar o'z-o'zidan kamayadi
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
-          <div class="card">
-            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-              </svg>
-            </div>
-            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
-              Avtomatik ombor hisobi
-            </h3>
-            <p class="mt-1.5 text-sm sm:text-base text-muted">
-              Har bir sotilgan mahsulot avtomatik ravishda ombordan ayiriladi — qo'lda hisoblash kerak emas
-            </p>
-          </div>
-          <div class="card">
-            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-              </svg>
-            </div>
-            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
-              Ogohlantirishlar
-            </h3>
-            <p class="mt-1.5 text-sm sm:text-base text-muted">
-              Mahsulot kamayganida yoki odatdagi sarfdan oshib ketganida tizim darhol xabardor qiladi
-            </p>
-          </div>
-          <div class="card">
-            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-              </svg>
-            </div>
-            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
-              Sarf tahlili
-            </h3>
-            <p class="mt-1.5 text-sm sm:text-base text-muted">
-              Qaysi mahsulot ko'proq sarflanayotganini va nima uchun ko'rish — barcha ma'lumotlar tahlilda
-            </p>
-          </div>
-          <div class="card">
-            <div class="h-12 w-12 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 class="mt-3 text-lg font-semibold text-on-surface-bright tracking-tight">
-              Buyurtma rejalashtirish
-            </h3>
-            <p class="mt-1.5 text-sm sm:text-base text-muted">
-              Qachon va qancha buyurtma qilish kerakligini tizim o'zi aniqlaydi — ortiqcha yoki yetishmaydigan mahsulot yo'q
-            </p>
-          </div>
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Nima uchun restoranlar kamomadga duch keladi?
+          </h2>
         </div>
-      </div>
-    </section>
-
-    <section class="px-4 sm:px-6 py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05] max-w-3xl mx-auto text-center">
-          Qanday ishlaydi
-        </h2>
-        <p class="mt-3 text-base text-muted text-center max-w-2xl mx-auto">
-          3 oddiy qadamda kamomadlarni yo'qoting
-        </p>
-        <div class="mt-10 space-y-5">
-          <div class="card flex items-start gap-5">
-            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center text-xl font-semibold">
-              '01'
-            </div>
-            <div>
-              <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">Mahsulotlarni kiriting</h3>
-              <p class="mt-1.5 text-sm sm:text-base text-muted">Ombordagi barcha mahsulotlarni va ularning boshlang'ich qoldiqlarini tizimga qo'shing</p>
-            </div>
-          </div>
-          <div class="card flex items-start gap-5">
-            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-accent text-dark-green flex items-center justify-center text-xl font-semibold">
-              '02'
-            </div>
-            <div>
-              <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">Sotish avtomatik hisoblanadi</h3>
-              <p class="mt-1.5 text-sm sm:text-base text-muted">Har bir sotilgan mahsulot tizimda avtomatik ravishda ombordan ayiriladi</p>
-            </div>
-          </div>
-          <div class="card flex items-start gap-5">
-            <div class="flex-shrink-0 h-16 w-16 rounded-2xl bg-bright-green text-dark-green flex items-center justify-center text-xl font-semibold">
-              '03'
-            </div>
-            <div>
-              <h3 class="text-lg font-semibold text-on-surface-bright tracking-tight">Nazorat qiling</h3>
-              <p class="mt-1.5 text-sm sm:text-base text-muted">Kamomadlarni oldindan bilib, vaqtida buyurtma bering</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-
-  <section class="px-4 sm:px-6 py-12 sm:py-16">
-      <div class="max-w-7xl mx-auto">
-        <div class="panel overflow-hidden bg-surface rounded-3xl px-6 py-12 sm:px-12 sm:py-16">
-          <div class="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
-            <div class="flex-1 min-w-0">
-              <h2 class="text-2xl sm:text-3xl font-semibold text-on-surface-bright leading-[1.05]">
-                Kamomadlarni yo'qotmoqchimisiz?
-              </h2>
-              <p class="mt-4 text-base text-muted leading-relaxed">
-                Octopos bilan omboringizni to'liq nazorat qiling va kamomadlarga barham bering
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Omborda nazorat yo'q</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Qayerga sarflanayotgani noma'lum — faqat buxгалтерiyada ko'rinadi.
               </p>
-              <ul class="mt-6 space-y-3">
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span class="text-sm sm:text-base text-muted">Avtomatik ombor hisobi</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span class="text-sm sm:text-base text-muted">Ogohlantirishlar</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span class="text-sm sm:text-base text-muted">Sarf tahlili</span>
-                </li>
-              </ul>
-              <div class="mt-8">
-                <button data-plan-trigger="starter" class="btn-solid">Tizimni bepul sinab ko'rish</button>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Qo'lda hisob-kitob xatolari</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Inson omili noto'g'ri ma'lumotlarga olib keladi — kamomad sababini aniqlash qiyin.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Oldindan bashorat qilib bo'lmaydi</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Qaysi mahsulot tugayotgani va qachon buyurtma qilish kerakligini oldindan bilish mumkin emas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Octopos qanday yordam beradi?
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+            Avtomatik hisob-kitob va nazorat — kamomadlar o'z-o'zidan kamayadi.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Avtomatik ombor hisobi</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Har bir sotilgan mahsulot avtomatik hisobdan chiqariladi — qo'lda hisob-kitob kerak emas.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Zaxira ogohlantirishlari</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Chegaralarni sozlang — mahsulot tugayotganini yoki sarf oshayotganini darhol bilasiz.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Sarf tahlili</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Qaysi mahsulot ko'proq sarflanayotgani va nima uchun — barcha ma'lumotlar tahlilda.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Buyurtmani rejalashtirish</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Tizim qachon va qancha buyurtma qilish kerakligini aniqlaydi — ortiqcha ham, kam ham bo'lmaydi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Uch qadamda boshlang
+          </h2>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+                  {n}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">
+                    {i === 0 ? "Mahsulotlarni qo'shing" : i === 1 ? "Sotish avtomatik hisobdan chiqaradi" : "Nazorat qiling"}
+                  </h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                    {i === 0 ? "Barcha mahsulotlarni va boshlang'ich qoldiqlarni tizimga kiriting." : i === 1 ? "Har bir sotish avtomatik ravishda ombordagi qoldiqlarni kamaytiradi." : "Kamomadlarni oldindan ko'ring va o'z vaqtida buyurtma bering."}
+                  </p>
+                </div>
               </div>
             </div>
-            <div class="flex-1 min-w-0 w-full">
-              <LeadForm lang="uz" />
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
-    <SeoFaq items={faqItems} lang="uz" />
-</main>
 
-  <script type="application/ld+json">
-    {
+    <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
+          Kamomadlarni yo'qotmoqchimisiz?
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">
+          Barcha Octopos ilovalarini birinchi oyda risksiz sinab ko'ring. Karta talab qilinmaydi.
+        </p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>30 kun bepul sinov</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Sozlashda yordam</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Maxsus demo tayyorlaymiz</span>
+            </li>
+          </ul>
+          <div><LeadForm lang="uz" /></div>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "https://octopos.uz/uz/" },
+        { "@type": "ListItem", "position": 1, "name": "Bosh sahifa", "item": "https://octopos.uz/uz" },
         { "@type": "ListItem", "position": 2, "name": "Yechimlar", "item": "https://octopos.uz/uz/yechimlar" },
         { "@type": "ListItem", "position": 3, "name": "Kamomadni yo'qotish" }
       ]
-    }
-  </script>
-  <script type="application/ld+json">
-    {
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Kafedagi kamomadni yo'qotish — Octopos",
-      "description": "Har bir mahsulot hisobda — ortiqcha sarflarga joy yo'q",
+      "name": "Kafedagi kamomadni yo'qotish — Har bir mahsulot hisobda",
+      "description": pageDescription,
       "url": "https://octopos.uz/uz/yechimlar/kamomadni-yoqotish",
-      "inLanguage": "uz"
-    }
-  </script>
+      "inLanguage": "uz",
+      "isPartOf": { "@type": "WebSite", "name": "Octopos", "url": "https://octopos.uz" },
+      "about": { "@type": "SoftwareApplication", "name": "Octopos", "applicationCategory": "BusinessApplication" }
+    })} />
+
+    <SeoFaq items={faqItems} lang="uz" />
+  </main>
 </Layout>

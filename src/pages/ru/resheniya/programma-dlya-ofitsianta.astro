@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
@@ -89,5 +89,7 @@ const breadcrumbs = [
     </section>
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://octopos.uz/ru"},{"@type":"ListItem","position":2,"name":"Решения","item":"https://octopos.uz/ru/resheniya"},{"@type":"ListItem","position":3,"name":"Программа для официанта"}]})} />
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"Программа для официанта — Принимайте заказы быстро","description":pageDescription,"url":"https://octopos.uz/ru/resheniya/programma-dlya-ofitsianta","inLanguage":"ru","isPartOf":{"@type":"WebSite","name":"Octopos","url":"https://octopos.uz"},"about":{"@type":"SoftwareApplication","name":"Octopos","applicationCategory":"BusinessApplication"}})} />
+    <SeoFaq items={faqItems} lang="ru" />
+
   </main>
 </Layout>

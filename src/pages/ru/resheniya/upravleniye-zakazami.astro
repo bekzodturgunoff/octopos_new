@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import LeadForm from '../../../components/LeadForm.astro';
-import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
 
 export const prerender = true;
 
@@ -38,6 +38,9 @@ const breadcrumbs = [
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">Начать бесплатный месяц</button>
           <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">Подробнее</a>
+        </div>
+        <div class="mt-10 mx-auto max-w-3xl float-animation mockup-shadow">
+          <img src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp" alt="Управление заказами Octopos" width="1150" height="780" class="w-full h-auto object-contain" loading="eager" fetchpriority="high" />
         </div>
       </div>
     </section>
@@ -89,5 +92,7 @@ const breadcrumbs = [
     </section>
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://octopos.uz/ru"},{"@type":"ListItem","position":2,"name":"Решения","item":"https://octopos.uz/ru/resheniya"},{"@type":"ListItem","position":3,"name":"Управление заказами"}]})} />
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"Управление заказами — Контроль на каждом этапе","description":pageDescription,"url":"https://octopos.uz/ru/resheniya/upravleniye-zakazami","inLanguage":"ru","isPartOf":{"@type":"WebSite","name":"Octopos","url":"https://octopos.uz"},"about":{"@type":"SoftwareApplication","name":"Octopos","applicationCategory":"BusinessApplication"}})} />
+    <SeoFaq items={faqItems} lang="ru" />
+
   </main>
 </Layout>
