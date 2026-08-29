@@ -15,11 +15,11 @@ const featuresHref = `${prefix || '/'}#suite`;
 const pricingHref = `${prefix || '/'}#pricing`;
 const faqHref = `${prefix || '/'}#faq`;
 
-const solutionsBase = isEn ? null : `/${currentLang}`;
+const solutionsBase = (isEn || currentLang === 'ko') ? null : `/${currentLang}`;
 const solutions = solutionsBase ? [
-  { label: 'POS', href: `${solutionsBase}/resheniya/pos-sistema` },
-  { label: 'Kitchen', href: `${solutionsBase}/resheniya/kuhonniy-ekran` },
-  { label: 'QR Menu', href: `${solutionsBase}/resheniya/qr-menyu` },
+  { label: 'POS', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'pos-sistema' : 'pos-tizim'}` },
+  { label: currentLang === 'ru' ? 'Кухонный экран' : 'Oshxona ekrani', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'kuhonniy-ekran' : 'oshxona-ekrani'}` },
+  { label: 'QR Menu', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/qr-menyu` },
   { label: currentLang === 'ru' ? 'Отчёты ресторана' : 'Restoran hisobotlari', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'otchyoty-restorana' : 'restoran-hisobotlari'}` },
   { label: currentLang === 'ru' ? 'Управление заказами' : 'Buyurtma boshqaruvi', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'upravleniye-zakazami' : 'buyurtma-boshqaruvi'}` },
   { label: currentLang === 'ru' ? 'Складской учёт' : 'Ombor hisobi', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'skladskoy-uchyot' : 'ombor-hisobi'}` },
@@ -200,6 +200,15 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
       const hasLangPrefix = segments.length > 0 && supported.includes(segments[0]);
       const rest = hasLangPrefix ? segments.slice(1) : segments;
       const path = rest.length ? `/${rest.join("/")}` : "/";
+
+      // Solutions pages use different path segments per language
+      // (e.g. uz/yechimlar vs ru/resheniya), so redirect to home
+      const isSolutionsPage = rest.some((s) => s === "yechimlar" || s === "resheniya");
+      const currentLang = hasLangPrefix ? segments[0] : "en";
+      if (isSolutionsPage && lang !== currentLang) {
+        return lang === "en" ? "/" : `/${lang}`;
+      }
+
       return lang === "en" ? path : `/${lang}${path === "/" ? "" : path}`;
     };
 
