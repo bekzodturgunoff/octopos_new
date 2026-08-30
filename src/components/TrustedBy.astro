@@ -72,6 +72,7 @@ const logos = [
   .ticker-track {
     display: flex;
     width: max-content;
+    flex-shrink: 0;
     will-change: transform;
     animation: scroll 30s linear infinite;
   }
@@ -83,6 +84,8 @@ const logos = [
   .ticker-group {
     display: flex;
     align-items: center;
+    justify-content: space-around;
+    min-width: 100%;
     gap: 4rem;
     padding-right: 4rem;
     flex-shrink: 0;
@@ -132,6 +135,13 @@ const logos = [
     }
     100% {
       transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ticker-group {
+      gap: 2rem;
+      padding-right: 2rem;
     }
   }
 
