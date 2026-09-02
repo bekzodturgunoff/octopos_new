@@ -56,12 +56,12 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
             <span class="absolute -bottom-2 left-0 h-[2px] w-full origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"></span>
           </a>
           {solutions.length > 0 && (
-            <div class="relative group">
-              <button class={`flex items-center gap-1 transition-colors duration-300 hover:text-on-surface ${focusRing}`} aria-expanded="false" aria-haspopup="true">
+            <div class="relative group" data-dropdown>
+              <button data-dropdown-trigger class={`flex items-center gap-1 transition-colors duration-300 hover:text-on-surface ${focusRing}`} aria-expanded="false" aria-haspopup="true">
                 <span class="inline-block" data-i18n="navSolutions">{t('navSolutions')}</span>
-                <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+                <svg data-dropdown-chevron class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
               </button>
-              <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 hidden group-hover:block z-50">
+              <div data-dropdown-panel class="dropdown-panel absolute left-1/2 -translate-x-1/2 top-full hidden group-hover:block z-50">
                 <div class="min-w-[220px] rounded-xl border border-border-secondary bg-surface-200 shadow-lg py-2">
                   {solutions.map((s) => (
                     <a href={s.href} class="block px-4 py-2.5 text-sm text-on-surface-secondary hover:bg-neutral hover:text-on-surface transition-colors rounded-lg mx-1">
@@ -402,6 +402,55 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
       }
     };
 
+    const bindSolutionsDropdown = () => {
+      const dropdowns = document.querySelectorAll('[data-dropdown]');
+      dropdowns.forEach((wrapper) => {
+        if (wrapper._boundDropdown) return;
+        wrapper._boundDropdown = true;
+
+        const btn = wrapper.querySelector('[data-dropdown-trigger]');
+        const panel = wrapper.querySelector('[data-dropdown-panel]');
+        if (!btn || !panel) return;
+
+        const chevron = wrapper.querySelector('[data-dropdown-chevron]');
+
+        const isOpen = () => wrapper.hasAttribute('data-open');
+
+        const open = () => {
+          wrapper.setAttribute('data-open', '');
+          panel.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          if (chevron) chevron.classList.add('rotate-180');
+        };
+
+        const close = () => {
+          wrapper.removeAttribute('data-open');
+          panel.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        };
+
+        const toggle = (e) => {
+          e.stopPropagation();
+          isOpen() ? close() : open();
+        };
+
+        btn.addEventListener('click', toggle);
+
+        document.addEventListener('click', (e) => {
+          if (!wrapper.contains(e.target) && isOpen()) close();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isOpen()) {
+            close();
+            btn.focus();
+          }
+        });
+      });
+    };
+
+    bindSolutionsDropdown();
     bindTheme();
     bindMenu();
     bindLanguage();
@@ -483,6 +532,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
     })();
 
     window.addEventListener('pageshow', () => {
+      bindSolutionsDropdown();
       bindTheme();
       bindMenu();
       bindLanguage();
