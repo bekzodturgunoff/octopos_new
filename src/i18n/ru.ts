@@ -469,7 +469,7 @@ export const ru = {
   integrationsUzumDesc: "Заказы доставки Uzum Tezkor появляются на кухонном экране в реальном времени.",
 
   // ── Нам доверяют (лента логотипов клиентов) ──
-  trustedByEyebrow: "НАМ ДОВЕРЯЮТ",
+  trustedByEyebrow: "Нам доверяют",
   trustedByHeading: "Рестораны, которые уже работают на Octopos",
   trustedBySubheading: "От небольших кафе до сетей — реальный бизнес, реальные результаты.",
 } as const;

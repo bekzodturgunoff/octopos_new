@@ -11,7 +11,7 @@ const t = createT(currentLang);
 const logos = [
   { name: 'Baba Food', src: '/restaurants/baba-food.png' },
   { name: 'Bonet', src: '/restaurants/bonet.png' },
-  { name: 'Family Café', src: '/restaurants/family-cafe.png' },
+  { name: 'Family Café', src: '/restaurants/family-cafe.png', darkInvert: true },
   { name: 'Mantidee', src: '/restaurants/mantidee.png' },
   { name: 'Tandir', src: '/restaurants/tandir.png', lightInvert: true },
   { name: 'Street Food', src: '/restaurants/street-food.png' },
@@ -42,7 +42,7 @@ const marqueeGroups = [logos, logos, logos];
               <img
                 src={logo.src}
                 alt={`${logo.name} — Octopos customer`}
-                class:list={[{ 'light-invert': logo.lightInvert }]}
+                class:list={[{ 'light-invert': logo.lightInvert, 'dark-invert': logo.darkInvert }]}
               />
             </div>
           ))}
@@ -108,6 +108,7 @@ const marqueeGroups = [logos, logos, logos];
     opacity: 1;
   }
 
+  /* White-content logos (e.g. Tandir): invert to dark so they show on the light theme. */
   .logo-item img.light-invert {
     filter: grayscale(100%) invert(1);
     opacity: 0.5;
@@ -118,11 +119,26 @@ const marqueeGroups = [logos, logos, logos];
     opacity: 1;
   }
 
-  @media (prefers-color-scheme: dark) {
-    .logo-item img.light-invert {
-      filter: grayscale(100%);
-      opacity: 0.5;
-    }
+  /* In the dark theme their original white already shows — drop the inversion. */
+  :global(html.dark) .logo-item img.light-invert {
+    filter: grayscale(100%);
+    opacity: 0.6;
+  }
+
+  :global(html.dark) .logo-item img.light-invert:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  /* Black-content logos (e.g. Cafe Family): invert to light so they show on the dark theme. */
+  :global(html.dark) .logo-item img.dark-invert {
+    filter: grayscale(100%) invert(1);
+    opacity: 0.6;
+  }
+
+  :global(html.dark) .logo-item img.dark-invert:hover {
+    filter: grayscale(0%) invert(1);
+    opacity: 1;
   }
 
   @keyframes scroll {

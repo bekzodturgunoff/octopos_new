@@ -463,7 +463,7 @@ export const uz = {
   integrationsUzumDesc: "Uzum Tezkor yetkazib berish buyurtmalari oshxona ekranida real vaqtda paydo boʻladi.",
 
   // ── Ishonch (mijoz logotiplari tasmasi) ──
-  trustedByEyebrow: "ISHONGAN RESTORAN VA KAFELER",
+  trustedByEyebrow: "Ishongan restoran va kafeler",
   trustedByHeading: "Allaqachon Octoposda ishlayotgan restoran va kafeler",
   trustedBySubheading: "Bitta kafedан ko'p filialligacha — haqiqiy bizneslar, haqiqiy natijalar.",
 } as const;
