@@ -1,0 +1,244 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+
+export const prerender = true;
+
+const pageTitle = 'Kitchen Display — Deliver orders quickly';
+const pageDescription =
+  'Kitchen display system: auto-route orders by station, timers, audio alerts and real-time status — all on one screen.';
+
+const faqItems = [
+  { q: "How does the kitchen display work?", a: "Orders appear on screen automatically, routed to the correct station." },
+  { q: "Can it replace paper tickets?", a: "Yes, fully replaces paper tickets with a digital display." },
+  { q: "Does it have timers?", a: "Yes, visual and audio timers alert when orders are taking too long." },
+];
+
+const breadcrumbs = [
+  { label: "Home", href: "/en/" },
+  { label: "Solutions", href: "/en/solutions" },
+  { label: "Kitchen Display" },
+];
+---
+
+<Layout lang="en" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/oshxona-ekrani' },
+    { lang: 'ru', href: '/ru/resheniya/kuhonniy-ekran' },
+    { lang: 'en', href: '/en/solutions/kitchen-display' },
+    { lang: 'ko', href: '/ko/solutions/kitchen-display' },
+    { lang: 'x-default', href: '/en/solutions/kitchen-display' },
+  ]}>
+  <Header />
+
+  <main id="main-content" class="space-y-0">
+
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">
+          Kitchen Display — deliver orders quickly
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+          Auto-route orders by station, timers, audio alerts and real-time status — all on one screen.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">
+            Start free trial
+          </button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
+            Learn more
+          </a>
+        </div>
+        <div class="mt-10 mx-auto max-w-3xl float-animation mockup-shadow">
+          <img src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp" alt="Kitchen display by Octopos" width="1150" height="780" class="w-full h-auto object-contain" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Why kitchens need a display
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Paper tickets get lost</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Paper tickets pile up, get misplaced or become unreadable — orders are delayed.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">No order prioritization</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Without visibility, urgent orders wait behind regular ones — customers get frustrated.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Kitchen bottlenecks</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                No real-time overview means bottlenecks go unnoticed until it's too late.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Built for kitchen speed
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+            Every feature designed to keep your kitchen moving fast and accurate.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Auto station routing</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Orders are automatically sent to the correct prep station — no manual sorting needed.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Visual timers</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Color-coded timers show how long each order has been waiting — catch delays early.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Order priority</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Highlight VIP or rush orders so the kitchen knows what to prepare first.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Real-time status</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                See order status from anywhere — management and front-of-house stay in the loop.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Get started in three steps
+          </h2>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+                  {n}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">
+                    {i === 0 ? "Install a screen" : i === 1 ? "Connect to POS" : "Kitchen runs faster"}
+                  </h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                    {i === 0 ? "Set up a tablet or monitor in your kitchen — no special hardware required." : i === 1 ? "Orders flow directly from the POS to the kitchen display automatically." : "Start processing orders faster with real-time routing and alerts."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
+          Upgrade your kitchen
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">
+          Try all Octopos apps risk-free for the first month. No credit card required.
+        </p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>30 days free</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Setup assistance</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Personal demo</span>
+            </li>
+          </ul>
+          <div><LeadForm lang="en" /></div>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://octopos.uz/en" },
+        { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://octopos.uz/en/solutions" },
+        { "@type": "ListItem", "position": 3, "name": "Kitchen Display" }
+      ]
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Kitchen Display — Deliver orders quickly",
+      "description": pageDescription,
+      "url": "https://octopos.uz/en/solutions/kitchen-display",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "name": "Octopos", "url": "https://octopos.uz" },
+      "about": { "@type": "SoftwareApplication", "name": "Octopos", "applicationCategory": "BusinessApplication" }
+    })} />
+
+    <SeoFaq items={faqItems} lang="en" />
+  </main>
+</Layout>

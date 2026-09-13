@@ -5,6 +5,7 @@ export const en = {
   navPricing: "Pricing",
   navFaq: "FAQ",
   navDocs: "Docs",
+  navStartFree: "Start Free",
   navThemeToggle: "Toggle theme",
   navLanguage: "Language",
 
@@ -14,11 +15,11 @@ export const en = {
   seoKeywords:
     "restaurant POS, restaurant management software, POS system for restaurants, cafe POS, kitchen display system, KDS, QR menu ordering, restaurant automation, restaurant software Uzbekistan, POS Tashkent, restaurant software Central Asia",
 
-  heroHeading: "Run your whole restaurant on one platform",
+  heroHeading: "Stop losing orders. Run the best kitchen in town.",
   heroBody:
-    "Five connected apps — Guest, POS, Kitchen, Order Display, and Dash — move every order through service in sync, from the first table scan to the closing report.",
-  heroPrimaryCta: "Start Free Month",
-  heroSecondaryCta: "Explore the suite",
+    "Five connected apps move every order from the guest's table to the kitchen to the closing report — automatically, even without internet.",
+  heroPrimaryCta: "Start Free",
+  heroSecondaryCta: "See how it works →",
 
   heroMetricDowntimeTitle: "Fewer delays",
   heroMetricDowntimeCopy:
@@ -198,7 +199,7 @@ export const en = {
   pricingEnterpriseCta: "Contact Sales",
 
 
-  pricingFinalHeading: "Ready to modernize your restaurant?",
+  pricingFinalHeading: "Your competitors are already on it.",
   pricingFinalCta: "Get Octopos Today",
 
 
@@ -432,9 +433,9 @@ export const en = {
   journeyDashB4: "Multi-location management",
 
   // ── Integrations ──
-  integrationsHeading: "Works with the tools your guests already use",
+  integrationsHeading: "More orders, zero extra work",
   integrationsBody:
-    "Octopos plugs into the payment, delivery, and messaging apps your city knows — so every order lands in your kitchen exactly where it should.",
+    "Delivery orders from Yandex Eats and Uzum Tezkor land directly in your kitchen — no phone calls, no tablets, no re-keying.",
 
   integrationsFeatureTitle: "Yandex Eats delivery orders flow straight into your kitchen",
   integrationsFeatureBody:
@@ -492,6 +493,73 @@ export const en = {
   planPerMonth: "/mo",
   planPerYear: "/yr",
   planFree: "Free",
+
+  heroEyebrow: "Uzbekistan's #1 restaurant OS",
+  heroTrust: "✓ No credit card · ✓ Live today · ✓ Works offline",
+  painItem1: "Orders reach the kitchen too late",
+  painItem2: "Staff write on paper and make mistakes",
+  painItem3: "You count cash to know today's revenue",
+  statsRestaurants: "500+",
+  statsRestaurantsLabel: "Active restaurants",
+  statsOrders: "1M+",
+  statsOrdersLabel: "Orders processed",
+  statsUptime: "99.9%",
+  statsUptimeLabel: "Uptime",
+  statsStartFree: "Free",
+  statsStartFreeLabel: "No card required",
+  soliqEyebrow: "SOLIQ.UZ INTEGRATION",
+  soliqHeading: "Government receipts. Automatic.",
+  soliqSubheading: "Every payment is sent to Soliq.uz automatically and a government-required QR receipt prints instantly. You never touch it.",
+  soliqFeature1: "Every transaction syncs to Soliq.uz in real time",
+  soliqFeature2: "QR receipts print instantly from your POS printer",
+  soliqFeature3: "Stay compliant with no manual filing",
+  storefrontEyebrow: "ONLINE STOREFRONT",
+  storefrontHeading: "Your restaurant, open online — Free",
+  storefrontSubheading: "Turn on your storefront from Dash. Customers browse your menu, pay with Click or Payme, and orders go straight to the kitchen.",
+  storefrontFeature1: "Your own online storefront URL",
+  storefrontFeature2: "Click and Payme payments built in",
+  storefrontFeature3: "Orders go to the kitchen automatically",
+  storefrontFeature4: "Pickup or delivery",
+  storefrontFeature5: "Full orders dashboard in Dash",
+  storefrontCta: "Turn on your online store →",
+  comparisonHeading: "Why Octopos?",
+  comparisonSub: "What competitors don't give you.",
+  comparisonRow1: "Starting price",
+  comparisonRow2: "Offline mode",
+  comparisonRow3: "Soliq.uz receipt",
+  comparisonRow4: "Online storefront",
+  comparisonRow5: "Kitchen display (KDS)",
+  comparisonRow6: "Multiple locations",
+  comparisonRow7: "Special hardware",
+  comparisonRow8: "Click / Payme",
+  comparisonFeature: "Capability",
+  comparisonOctopos: "Octopos",
+  comparisonLocal: "Local tools",
+  comparisonEnterprise: "Enterprise",
+  comparisonFree: "Free",
+  comparisonLocalPrice: "99k UZS/mo",
+  comparisonEnterprisePrice: "$200+/mo",
+  comparisonYes: "Included",
+  comparisonNo: "Not included",
+  comparisonSometimes: "Sometimes",
+  comparisonOnlinePrice: "Free",
+  comparisonBasic: "Basic",
+  comparisonNoHardware: "No special hardware",
+  comparisonRequired: "Required",
+  receiptBrand: "OCTOPOS",
+  receiptLine1: "Pilaf × 1 .......... 38,000",
+  receiptLine2: "Lagman × 2 .......... 64,000",
+  receiptTotal: "TOTAL: 102,000 UZS",
+  receiptLabel: "Soliq.uz verified",
+  storefrontMockBrand: "Octopos",
+  storefrontMockMenu: "Menu and pickup",
+  storefrontMockMeta: "Click / Payme payments",
+  storefrontMockCta: "Place order",
+  storefrontMockAlt: "Octopos online menu and ordering screen",
+  pricingFallbackBody: "Start with the core tools and add more as your restaurant grows. No credit card required.",
+  ctaSubheading: "Start free today. No credit card. Go live this weekend.",
+  stickyText: "Start free — no credit card",
+  stickyButton: "Start →",
 } as const;
 
 export type TranslationKey = keyof typeof en;

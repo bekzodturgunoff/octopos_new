@@ -1,0 +1,108 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+
+export const prerender = true;
+
+const pageTitle = 'POS 시스템 — 매장과 좌석을 한눈에 관리';
+const pageDescription =
+  '레스토랑용 POS 시스템: 시각적 매장 도면, 좌석 관리와 빠른 주문 접수 — 몇 번의 탭으로. iOS, Android 및 웹.';
+
+const faqItems = [
+  { q: "POS 시스템은 무엇을 하나요?", a: "주문 접수, 결제 처리, 영수증 출력 및 매출 추적을 합니다." },
+  { q: "하드웨어와 연동되나요?", a: "네, 열 프린터, 스캐너 및 금고와 완전히 연동됩니다." },
+  { q: "오프라인에서 작동하나요?", a: "네, 인터넷 없이도 주문을 접수하고 결제를 처리할 수 있습니다." },
+];
+
+const breadcrumbs = [
+  { label: "홈", href: "/ko/" },
+  { label: "솔루션", href: "/ko/solutions" },
+  { label: "POS 시스템" },
+];
+---
+
+<Layout lang="ko" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/pos-tizim' },
+    { lang: 'ru', href: '/ru/resheniya/pos-sistema' },
+    { lang: 'en', href: '/en/solutions/pos-system' },
+    { lang: 'ko', href: '/ko/solutions/pos-system' },
+    { lang: 'x-default', href: '/en/solutions/pos-system' },
+  ]}>
+  <Header />
+  <main id="main-content" class="space-y-0">
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">POS 시스템 — 매장과 좌석을 한눈에 관리하세요</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">색상으로 구분된 좌석 상태, 빠른 주문 접수와 사유 추적 — 하나의 태블릿에서.</p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">무료 체험 시작</button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">더 알아보기</a>
+        </div>
+        <div class="mt-10 mx-auto max-w-3xl float-animation mockup-shadow">
+          <img src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp" alt="Octopos POS 시스템" width="1150" height="780" class="w-full h-auto object-contain" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12"><h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">POS 시스템이 필요한 이유</h2></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">느린 서비스</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">웨이터가 테이블을 돌아다니며 시간을 낭비합니다. 주문 접수가 너무 오래 걸립니다.</p></div></div>
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">오류</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">수동으로 입력한 주문은 테이블, 수량 또는 재료에서 잘못될 수 있습니다.</p></div></div>
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">시야 부족</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">어떤 좌석이 점유되어 있고 어떤 좌석이 비어 있는지 명확하게 보이지 않습니다. 매장 관리가 어렵습니다.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12"><h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">Octopos POS는 무엇을 하나요</h2><p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">시각적 매장 도면, 좌석 관리와 빠른 주문 접수 — 하나의 앱에서.</p></div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">실시간 매장 도면</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">초록색 — 비어 있음, 노란색 — 예약됨, 빨간색 — 점유됨. 전체 매장이 한눈에 보입니다.</p></div></div>
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">매장, 배달 및 포장</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">주문 유형을 선택하고 올바른 경로로 전송합니다 — 모든 것이 자동화됩니다.</p></div></div>
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">사유별 계산서 분할</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">계산서를 분할하거나 취소하거나 제공합니다 — 모든 작업은 사유와 함께 기록됩니다.</p></div></div>
+          <div class="card flex flex-col gap-4 p-6"><span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></span><div class="flex flex-col gap-1.5"><h3 class="text-lg font-semibold tracking-tight">현금, 카드 및 지연 결제</h3><p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">모든 결제 유형이 지원됩니다 — Click, Payme 등.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12"><h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">세 단계로 시작하세요</h2></div>
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>{n}</div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">{i === 0 ? "매장 도면 설계" : i === 1 ? "메뉴 등록" : "팀이 작업 시작"}</h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">{i === 0 ? "좌석 배치와 위치를 설정합니다." : i === 1 ? "요리, 가격 및 재료를 입력합니다." : "웨이터가 즉시 주문을 접수하기 시작합니다."}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">POS 시스템을 체험하세요</h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">첫 달 모든 Octopos 앱을 위험 없이 무료로 사용해 보세요. 신용카드가 필요 없습니다.</p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary"><svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>30일 무료</span></li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary"><svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>설정 지원</span></li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary"><svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>개인 데모</span></li>
+          </ul>
+          <div><LeadForm lang="ko" /></div>
+        </div>
+      </div>
+    </section>
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://octopos.uz/ko"},{"@type":"ListItem","position":2,"name":"솔루션","item":"https://octopos.uz/ko/solutions"},{"@type":"ListItem","position":3,"name":"POS 시스템"}]})} />
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":"POS 시스템 — 매장과 좌석을 한눈에 관리","description":pageDescription,"url":"https://octopos.uz/ko/solutions/pos-system","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"Octopos","url":"https://octopos.uz"},"about":{"@type":"SoftwareApplication","name":"Octopos","applicationCategory":"BusinessApplication"}})} />
+    <SeoFaq items={faqItems} lang="ko" />
+</main>
+</Layout>

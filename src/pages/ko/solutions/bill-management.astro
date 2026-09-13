@@ -1,0 +1,269 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+
+export const prerender = true;
+
+const pageTitle = '계산 관리 — 레스토랑 회계를 정리하세요';
+const pageDescription =
+  '레스토랑의 모든 과정을 투명하고 정확하게 관리하세요. 인건비를 줄이고, 매장과 재고를 완벽하게 연결하세요. Octopos로 주문부터 보고서까지 모든 단계를 통제하세요.';
+
+const faqItems = [
+  { q: "수기 회계가 위험한 이유는?", a: "수기 회계는 인력에 의존합니다 — 오류와 불일치가 발생합니다. Octopos는 모든 거래를 자동으로 기록합니다." },
+  { q: "Octopos는 다른 POS 시스템과 어떻게 다른가요?", a: "Octopos는 단순한 계산대가 아닙니다 — 재고, 주방, 보고서 및 관리를 하나의 플랫폼에서 통합합니다." },
+  { q: "무료 체험이 있나요?", a: "네, 30일 무료 체험이 가능합니다. 신용카드가 필요 없습니다." },
+];
+
+const breadcrumbs = [
+  { label: "홈", href: "/ko/" },
+  { label: "솔루션", href: "/ko/solutions" },
+  { label: "계산 관리" },
+];
+---
+
+<Layout lang="ko" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/hisob-tartibi' },
+    { lang: 'ru', href: '/ru/resheniya/poryadok-v-uchete' },
+    { lang: 'en', href: '/en/solutions/bill-management' },
+    { lang: 'ko', href: '/ko/solutions/bill-management' },
+    { lang: 'x-default', href: '/en/solutions/bill-management' },
+  ]}>
+  <Header />
+
+  <main id="main-content" class="space-y-0">
+
+    <!-- Hero Section -->
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">
+          계산 관리 — 레스토랑 회계를 정리하세요
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+          인건비를 줄이고, 매장과 재고를 완벽하게 연결하세요. 모든 주문, 계산 및 재고가 실시간으로 표시됩니다 — 더 이상의 추측, 오류 또는 혼란이 없습니다.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">
+            무료 체험 시작
+          </button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
+            더 알아보기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            레스토랑이 회계에 어려움을 겪는 이유
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">수기 입력 오류</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                웨이터가 주문을 수동으로 입력하면 수량, 가격 및 재료에서 오류가 발생합니다. 이는 회계에 직접적인 영향을 미칩니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">회계 불일치</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                매장과 재고가 연결되지 않으면 비용과 잔액이 일치하지 않습니다. 발견하기에는 이미 늦을 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">실시간 시야 부족</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                실시간으로 무슨 일이 일어나고 있는지 볼 수 없는 오너는 하루 마감 보고서에만 의존합니다 — 완전하지 않습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            투명성과 정확성 — 하나의 시스템에서
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+            Octopos는 모든 거래를 자동으로 기록합니다. 언제 어디서나 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">거래 통제</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                영수증의 모든 수정 및 취소는 시스템에 기록되며 관리자 승인이 필요합니다. 모든 작업은 흔적을 남깁니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">정확한 재고 추적</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                각 판매 시 기술 카드에 따라 제품이 자동으로 재고에서 차감됩니다. 재고 수준은 항상 최신 상태를 유지합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">실시간 보고서</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                수익, 비용 및 이익 추세를 즉시 확인할 수 있습니다. 일, 주 또는 월별로 분석하세요 — 클릭 한 번이면 됩니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">무단 변경 제한</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                각 직원은 할당된 기능에만 접근합니다. 큰 거래나 변경은 자동으로 차단됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            세 단계로 시작하세요
+          </h2>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+                  {n}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">
+                    {i === 0 ? "메뉴와 좌석 추가" : i === 1 ? "팀이 작업 시작" : "보고서 확인"}
+                  </h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                    {i === 0 ? "한 번 설정하면 시스템이 나머지를 처리합니다." : i === 1 ? "웨이터와 주방이 즉시 주문을 접수하기 시작합니다." : "수익, 잔액 및 이익을 실시간으로 모니터링합니다."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+  <!-- CTA -->
+    <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
+          레스토랑을 통제하세요
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">
+          첫 달 모든 Octopos 앱을 위험 없이 무료로 사용해 보세요. 신용카드가 필요 없습니다.
+        </p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>30일 무료</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>설정 지원</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>개인 데모</span>
+            </li>
+          </ul>
+          <div>
+            <LeadForm lang="ko" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://octopos.uz/ko" },
+        { "@type": "ListItem", "position": 2, "name": "솔루션", "item": "https://octopos.uz/ko/solutions" },
+        { "@type": "ListItem", "position": 3, "name": "계산 관리" }
+      ]
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "계산 관리 — 레스토랑 회계를 정리하세요",
+      "description": pageDescription,
+      "url": "https://octopos.uz/ko/solutions/bill-management",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Octopos",
+        "url": "https://octopos.uz"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Octopos",
+        "applicationCategory": "BusinessApplication"
+      }
+    })} />
+
+    <SeoFaq items={faqItems} lang="ko" />
+</main>
+</Layout>

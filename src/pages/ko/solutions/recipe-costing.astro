@@ -1,0 +1,241 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+
+export const prerender = true;
+
+const pageTitle = '레시피 원가 계산 — 정확한 원가와 통제';
+const pageDescription =
+  '자동 레시피 원가 계산: 정확한 가격 책정, 레시피 카드, 수익성 분석 및 재고 연동 — 모두 한 곳에서.';
+
+const faqItems = [
+  { q: "레시피 원가 계산은 어떻게 작동하나요?", a: "각 요리는 재료와 함께 연결됩니다. 시스템이 자동으로 원가를 계산합니다." },
+  { q: "가격을 쉽게 업데이트할 수 있나요?", a: "네, 재료 가격을 변경하면 모든 요리 원가가 즉시 업데이트됩니다." },
+  { q: "재고와 연동되나요?", a: "네, 각 판매 시 재료 사용량이 재고에서 차감됩니다." },
+];
+
+const breadcrumbs = [
+  { label: "홈", href: "/ko/" },
+  { label: "솔루션", href: "/ko/solutions" },
+  { label: "레시피 원가 계산" },
+];
+---
+
+<Layout lang="ko" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/taom-kalkulyatsiyasi' },
+    { lang: 'ru', href: '/ru/resheniya/kalkulyatsiya-blud' },
+    { lang: 'en', href: '/en/solutions/recipe-costing' },
+    { lang: 'ko', href: '/ko/solutions/recipe-costing' },
+    { lang: 'x-default', href: '/en/solutions/recipe-costing' },
+  ]}>
+  <Header />
+
+  <main id="main-content" class="space-y-0">
+
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">
+          레시피 원가 계산 — 정확한 원가와 통제
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+          자동 레시피 원가 계산: 정확한 가격 책정, 레시피 카드, 수익성 분석 및 재고 연동 — 모두 한 곳에서.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">
+            무료 체험 시작
+          </button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
+            더 알아보기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            레시피 원가 계산이 중요한 이유
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">알려지지 않은 식재료비</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                셰프가 눈대중으로 요리합니다 — 각 요리의 원가가 매번 달라집니다.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">마진 추측</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                실제 원가가 계산되지 않았습니다 — 올바른 가격을 설정할 수 없습니다.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">낭비와 과다 배분</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                셰프가 필요 이상의 재료를 사용합니다 — 실제 소비량이 추적되지 않습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            실제 원가를 파악하세요
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+            정확한 레시피와 최신 가격에 기반한 자동 원가 계산.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">자동 원가 계산</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                재료를 입력하면 시스템이 각 요리의 원가를 자동으로 계산합니다.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">레시피 카드</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                레시피가 시스템에 기록됩니다 — 셰프가 항상 동일한 기준으로 조리합니다.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">수익성 분석</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                어떤 요리가 더 많은 이익을 가져오고 어떤 요리가 재작업이 필요한지 항상 알고 있습니다.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">재고 연동</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                팔린 요리가 자동으로 재고에서 재료를 차감합니다 — 이중 계산이 필요 없습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            세 단계로 시작하세요
+          </h2>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+                  {n}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">
+                    {i === 0 ? "레시피 등록" : i === 1 ? "재료 연결" : "실시간 원가 추적"}
+                  </h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                    {i === 0 ? "각 요리에 재료와 수량을 추가합니다." : i === 1 ? "실제 원가와 수익성이 자동으로 결정됩니다." : "가격을 조정하거나 수익성 없는 요리를 수익성 있는 요리로 교체합니다."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
+          레시피 원가 계산을 시작하세요
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">
+          첫 달 모든 Octopos 앱을 위험 없이 무료로 사용해 보세요. 신용카드가 필요 없습니다.
+        </p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>30일 무료</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>설정 지원</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>개인 데모</span>
+            </li>
+          </ul>
+          <div><LeadForm lang="ko" /></div>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://octopos.uz/ko" },
+        { "@type": "ListItem", "position": 2, "name": "솔루션", "item": "https://octopos.uz/ko/solutions" },
+        { "@type": "ListItem", "position": 3, "name": "레시피 원가 계산" }
+      ]
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "레시피 원가 계산 — 정확한 원가와 통제",
+      "description": pageDescription,
+      "url": "https://octopos.uz/ko/solutions/recipe-costing",
+      "inLanguage": "ko",
+      "isPartOf": { "@type": "WebSite", "name": "Octopos", "url": "https://octopos.uz" },
+      "about": { "@type": "SoftwareApplication", "name": "Octopos", "applicationCategory": "BusinessApplication" }
+    })} />
+
+    <SeoFaq items={faqItems} lang="ko" />
+  </main>
+</Layout>

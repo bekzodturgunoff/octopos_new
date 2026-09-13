@@ -1,0 +1,244 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import SeoFaq from '../../../components/SeoFaq.astro';
+
+export const prerender = true;
+
+const pageTitle = 'Inventory Tracking — Monitor stock levels in real time';
+const pageDescription =
+  'Automatic inventory: with every sale, ingredients are deducted by recipe. Stock updates in real time — no manual counting needed.';
+
+const faqItems = [
+  { q: "How does automatic inventory work?", a: "Each sale deducts ingredients based on recipes. Stock levels update live." },
+  { q: "Can I set low-stock alerts?", a: "Yes, get notified when ingredients fall below your threshold." },
+  { q: "Does it handle multiple locations?", a: "Yes, track inventory across all locations from one dashboard." },
+];
+
+const breadcrumbs = [
+  { label: "Home", href: "/en/" },
+  { label: "Solutions", href: "/en/solutions" },
+  { label: "Inventory Tracking" },
+];
+---
+
+<Layout lang="en" title={pageTitle} description={pageDescription}
+  customHreflangs={[
+    { lang: 'uz', href: '/uz/yechimlar/ombor-hisobi' },
+    { lang: 'ru', href: '/ru/resheniya/skladskoy-uchyot' },
+    { lang: 'en', href: '/en/solutions/inventory-tracking' },
+    { lang: 'ko', href: '/ko/solutions/inventory-tracking' },
+    { lang: 'x-default', href: '/en/solutions/inventory-tracking' },
+  ]}>
+  <Header />
+
+  <main id="main-content" class="space-y-0">
+
+    <section class="w-full px-4 sm:px-6 pt-20 sm:pt-28 pb-12 sm:pb-16">
+      <div class="mx-auto max-w-7xl text-center">
+        <h1 class="max-w-3xl mx-auto text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface">
+          Inventory Tracking — monitor stock levels in real time
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+          Automatic inventory: with every sale, ingredients are deducted by recipe. Stock updates in real time — no manual counting needed.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <button data-plan-trigger="starter" class="btn-solid px-8 py-3.5 text-sm font-semibold">
+            Start free trial
+          </button>
+          <a href="#features" class="btn-ghost px-8 py-3.5 text-sm font-semibold">
+            Learn more
+          </a>
+        </div>
+        <div class="mt-10 mx-auto max-w-3xl float-animation mockup-shadow">
+          <img src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp" alt="Inventory tracking by Octopos" width="1150" height="780" class="w-full h-auto object-contain" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Why inventory tracking matters
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Manual counting errors</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Paper counts and spreadsheets lead to mistakes — you never truly know your stock levels.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Stockouts and waste</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Running out of ingredients or over-ordering — both hurt your bottom line.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">No real-time visibility</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Without live data, you can't make informed purchasing or menu decisions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Automatic inventory control
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary">
+            Every sale automatically updates your stock — no manual work required.
+          </p>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Auto deduction by recipe</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Each sale automatically deducts the exact ingredients used — accurate and effortless.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Low-stock alerts</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Get notified before you run out — never miss an order due to missing ingredients.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Waste tracking</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Track discarded or spoiled items — identify waste patterns and reduce costs.
+              </p>
+            </div>
+          </div>
+          <div class="card flex flex-col gap-4 p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-bright-green text-dark-green">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-lg font-semibold tracking-tight">Multi-location support</h3>
+              <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                Manage inventory across all locations from a single dashboard — complete visibility.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
+            Get started in three steps
+          </h2>
+        </div>
+        <div class="relative flex flex-col md:flex-row items-start justify-between gap-4 sm:gap-5">
+          <div class="absolute top-6 left-[16.67%] right-[16.67%] hidden md:block h-px bg-border-secondary" aria-hidden="true"></div>
+          {['01', '02', '03'].map((n, i) => (
+            <div class="relative z-10 w-full md:w-1/3">
+              <div class="card flex flex-col items-center gap-4 p-6 text-center text-on-surface">
+                <div class={`flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-on-surface border border-border-secondary ${['bg-bright-green/15', 'bg-bright-blue/15', 'bg-bright-yellow/15'][i]}`}>
+                  {n}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <h3 class="text-lg font-semibold tracking-tight">
+                    {i === 0 ? "Add your ingredients" : i === 1 ? "Link to recipes" : "Track stock automatically"}
+                  </h3>
+                  <p class="text-sm sm:text-base leading-relaxed text-on-surface-secondary">
+                    {i === 0 ? "Enter your ingredients with purchase prices and units of measure." : i === 1 ? "Connect each menu item to its ingredients — deductions happen automatically." : "Watch your stock levels update live as you sell."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="lead-capture" class="w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div class="relative mx-auto max-w-7xl overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16 panel">
+        <h2 class="relative mx-auto max-w-3xl text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.02]">
+          Take control of your inventory
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-xl text-base sm:text-lg opacity-80">
+          Try all Octopos apps risk-free for the first month. No credit card required.
+        </p>
+        <div class="relative mt-8 grid sm:grid-cols-2 gap-10 items-start max-w-4xl mx-auto text-left">
+          <ul class="mt-2 space-y-3">
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>30 days free</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Setup assistance</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary">
+              <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-on-surface-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Personal demo</span>
+            </li>
+          </ul>
+          <div><LeadForm lang="en" /></div>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://octopos.uz/en" },
+        { "@type": "ListItem", "position": 2, "name": "Solutions", "item": "https://octopos.uz/en/solutions" },
+        { "@type": "ListItem", "position": 3, "name": "Inventory Tracking" }
+      ]
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Inventory Tracking — Monitor stock levels in real time",
+      "description": pageDescription,
+      "url": "https://octopos.uz/en/solutions/inventory-tracking",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "name": "Octopos", "url": "https://octopos.uz" },
+      "about": { "@type": "SoftwareApplication", "name": "Octopos", "applicationCategory": "BusinessApplication" }
+    })} />
+
+    <SeoFaq items={faqItems} lang="en" />
+  </main>
+</Layout>

@@ -1,0 +1,71 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+const segment = Astro.url.pathname.split('/').filter(Boolean)[0] || 'en';
+const lang = SUPPORTED_LANGS.includes(segment as (typeof SUPPORTED_LANGS)[number]) ? segment : 'en';
+const t = createT(lang);
+const soliqFeatures = ['soliqFeature1', 'soliqFeature2', 'soliqFeature3'] as const;
+const storefrontFeatures = ['storefrontFeature1', 'storefrontFeature2', 'storefrontFeature3', 'storefrontFeature4', 'storefrontFeature5'] as const;
+---
+<section class="w-full bg-surface-200 px-4 py-16 sm:px-6 sm:py-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="soliqEyebrow">{t('soliqEyebrow')}</span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-on-surface sm:text-4xl" data-i18n="soliqHeading">{t('soliqHeading')}</h2>
+      <p class="mt-4 max-w-xl leading-relaxed text-on-surface-secondary" data-i18n="soliqSubheading">{t('soliqSubheading')}</p>
+      <ul class="mt-7 grid gap-3">
+        {soliqFeatures.map((key) => <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary"><span class="feature-check" aria-hidden="true"></span><span data-i18n={key}>{t(key)}</span></li>)}
+      </ul>
+    </div>
+    <div class="reveal flex justify-center">
+      <div class="receipt-mockup" aria-label="Soliq.uz fiscal receipt">
+        <div class="receipt-header">{t('receiptBrand')}</div>
+        <div>{t('receiptLine1')}</div>
+        <div>{t('receiptLine2')}</div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-total">{t('receiptTotal')}</div>
+        <div class="receipt-qr" aria-hidden="true"><span>QR</span></div>
+        <div class="receipt-label">{t('receiptLabel')}</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="w-full px-4 py-16 sm:px-6 sm:py-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="reveal flex justify-center lg:order-1">
+      <div class="phone-frame storefront-phone">
+        <div class="phone-frame__screen">
+          <img src="/app_images/PHONE_MOCKUP_POS_MENU_VIEW.webp" alt={t('storefrontMockAlt')} width="1522" height="2968" loading="lazy" decoding="async" class="block h-full w-full object-cover" />
+        </div>
+      </div>
+    </div>
+    <div class="reveal lg:order-2">
+      <span class="eyebrow" data-i18n="storefrontEyebrow">{t('storefrontEyebrow')}</span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-on-surface sm:text-4xl" data-i18n="storefrontHeading">{t('storefrontHeading')}</h2>
+      <p class="mt-4 max-w-xl leading-relaxed text-on-surface-secondary" data-i18n="storefrontSubheading">{t('storefrontSubheading')}</p>
+      <ul class="mt-7 grid gap-3">
+        {storefrontFeatures.map((key) => <li class="flex items-start gap-2.5 text-sm text-on-surface-secondary"><span class="feature-check" aria-hidden="true"></span><span data-i18n={key}>{t(key)}</span></li>)}
+      </ul>
+      <a href="#pricing" class="mt-7 inline-flex font-semibold text-on-surface-accent hover:underline" data-i18n="storefrontCta">{t('storefrontCta')}</a>
+    </div>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const items = document.querySelectorAll('#main-content .reveal');
+    if (!items.length) return;
+    const show = (item) => item.classList.add('is-visible');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(show);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((item) => observer.observe(item));
+  })();
+</script>

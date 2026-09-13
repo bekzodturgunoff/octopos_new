@@ -1,0 +1,56 @@
+---
+import { createT, SUPPORTED_LANGS } from '../i18n';
+const segment = Astro.url.pathname.split('/').filter(Boolean)[0] || 'en';
+const lang = SUPPORTED_LANGS.includes(segment as (typeof SUPPORTED_LANGS)[number]) ? segment : 'en';
+const t = createT(lang);
+const rows = [
+  ['comparisonRow1', 'comparisonFree', 'comparisonLocalPrice', 'comparisonEnterprisePrice'],
+  ['comparisonRow2', 'comparisonYes', 'comparisonNo', 'comparisonNo'],
+  ['comparisonRow3', 'comparisonYes', 'comparisonNo', 'comparisonSometimes'],
+  ['comparisonRow4', 'comparisonOnlinePrice', 'comparisonNo', 'comparisonNo'],
+  ['comparisonRow5', 'comparisonYes', 'comparisonBasic', 'comparisonYes'],
+  ['comparisonRow6', 'comparisonYes', 'comparisonNo', 'comparisonYes'],
+  ['comparisonRow7', 'comparisonNoHardware', 'comparisonNoHardware', 'comparisonRequired'],
+  ['comparisonRow8', 'comparisonYes', 'comparisonNo', 'comparisonNo'],
+] as const;
+---
+<section id="comparison" class="w-full px-4 py-16 sm:px-6 sm:py-24">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal max-w-2xl">
+      <h2 class="text-3xl font-bold tracking-tight text-on-surface sm:text-4xl" data-i18n="comparisonHeading">{t('comparisonHeading')}</h2>
+      <p class="mt-4 text-on-surface-secondary" data-i18n="comparisonSub">{t('comparisonSub')}</p>
+    </div>
+    <div class="mt-10 overflow-x-auto">
+      <div class="comparison-grid min-w-[680px]">
+        <div class="comparison-cell comparison-header text-left">{t('comparisonFeature')}</div><div class="comparison-cell comparison-header comparison-highlight">{t('comparisonOctopos')}</div><div class="comparison-cell comparison-header">{t('comparisonLocal')}</div><div class="comparison-cell comparison-header">{t('comparisonEnterprise')}</div>
+        {rows.map(([key, octopos, local, enterprise]) => (
+          <>
+            <div class="comparison-cell font-medium text-on-surface-secondary" data-i18n={key}>{t(key)}</div>
+            <div class="comparison-cell comparison-highlight font-semibold text-on-surface-accent" data-i18n={octopos}>{t(octopos)}</div>
+            <div class="comparison-cell text-on-surface-secondary" data-i18n={local}>{t(local)}</div>
+            <div class="comparison-cell text-on-surface-secondary" data-i18n={enterprise}>{t(enterprise)}</div>
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const items = document.querySelectorAll('#comparison .reveal');
+    if (!items.length) return;
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach((item) => observer.observe(item));
+  })();
+</script>

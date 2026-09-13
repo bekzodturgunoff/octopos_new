@@ -15,15 +15,16 @@ const featuresHref = `${prefix || '/'}#suite`;
 const pricingHref = `${prefix || '/'}#pricing`;
 const faqHref = `${prefix || '/'}#faq`;
 
-const solutionsBase = (isEn || currentLang === 'ko') ? null : `/${currentLang}`;
-const solutions = solutionsBase ? [
-  { label: 'POS', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'pos-sistema' : 'pos-tizim'}` },
-  { label: currentLang === 'ru' ? 'Кухонный экран' : 'Oshxona ekrani', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'kuhonniy-ekran' : 'oshxona-ekrani'}` },
-  { label: 'QR Menu', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/qr-menyu` },
-  { label: currentLang === 'ru' ? 'Отчёты ресторана' : 'Restoran hisobotlari', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'otchyoty-restorana' : 'restoran-hisobotlari'}` },
-  { label: currentLang === 'ru' ? 'Управление заказами' : 'Buyurtma boshqaruvi', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'upravleniye-zakazami' : 'buyurtma-boshqaruvi'}` },
-  { label: currentLang === 'ru' ? 'Складской учёт' : 'Ombor hisobi', href: `${solutionsBase}/${currentLang === 'ru' ? 'resheniya' : 'yechimlar'}/${currentLang === 'ru' ? 'skladskoy-uchyot' : 'ombor-hisobi'}` },
-] : [];
+const solutionsBase = `/${currentLang}`;
+const solutionsFolder = currentLang === 'uz' ? 'yechimlar' : currentLang === 'ru' ? 'resheniya' : 'solutions';
+const solutions = [
+  { label: 'POS', href: `${solutionsBase}/${solutionsFolder}/${currentLang === 'uz' ? 'pos-tizim' : currentLang === 'ru' ? 'pos-sistema' : 'pos-system'}` },
+  { label: currentLang === 'ru' ? 'Кухонный экран' : currentLang === 'uz' ? 'Oshxona ekrani' : currentLang === 'ko' ? '주방 디스플레이' : 'Kitchen Display', href: `${solutionsBase}/${solutionsFolder}/${currentLang === 'uz' ? 'oshxona-ekrani' : currentLang === 'ru' ? 'kuhonniy-ekran' : 'kitchen-display'}` },
+  { label: 'QR Menu', href: `${solutionsBase}/${solutionsFolder}/qr-menu` },
+  { label: currentLang === 'ru' ? 'Отчёты ресторана' : currentLang === 'uz' ? 'Restoran hisobotlari' : currentLang === 'ko' ? '레스토랑 보고서' : 'Restaurant Reports', href: `${solutionsBase}/${solutionsFolder}/${currentLang === 'uz' ? 'restoran-hisobotlari' : currentLang === 'ru' ? 'otchyoty-restorana' : 'restaurant-reports'}` },
+  { label: currentLang === 'ru' ? 'Управление заказами' : currentLang === 'uz' ? 'Buyurtma boshqaruvi' : currentLang === 'ko' ? '주문 관리' : 'Order Management', href: `${solutionsBase}/${solutionsFolder}/${currentLang === 'uz' ? 'buyurtma-boshqaruvi' : currentLang === 'ru' ? 'upravleniye-zakazami' : 'order-management'}` },
+  { label: currentLang === 'ru' ? 'Складской учёт' : currentLang === 'uz' ? 'Ombor hisobi' : currentLang === 'ko' ? '재고 추적' : 'Inventory Tracking', href: `${solutionsBase}/${solutionsFolder}/${currentLang === 'uz' ? 'ombor-hisobi' : currentLang === 'ru' ? 'skladskoy-uchyot' : 'inventory-tracking'}` },
+];
 
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2';
 ---
@@ -111,6 +112,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </span>
           </button>
+          <button type="button" data-plan-trigger="starter" class="btn-solid h-9 px-5 text-sm" data-i18n="navStartFree">{t('navStartFree')}</button>
         </div>
 
         <div class="flex items-center gap-2 md:hidden">
@@ -229,6 +231,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
         const targetPath = buildLocalizedPath(lang);
         const currentPath = window.location.pathname;
         if (targetPath !== currentPath) {
+          try { sessionStorage.setItem('lang-switch', '1'); } catch (_) {}
           window.location.assign(`${targetPath}${window.location.search}${window.location.hash}`);
         }
       }

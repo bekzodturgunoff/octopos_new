@@ -57,6 +57,15 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
 
 <html lang={activeLang}>
   <head>
+    <script is:inline>
+      if (history.scrollRestoration) history.scrollRestoration = 'manual';
+      try {
+        if (sessionStorage.getItem('lang-switch')) {
+          sessionStorage.removeItem('lang-switch');
+          window.scrollTo(0, 0);
+        }
+      } catch (_) {}
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" id="theme-color-meta" />
@@ -445,12 +454,14 @@ const pageTitle = propTitle ? `${propTitle} | Octopos` : t('seoTitle');
     </script>
 
     <script is:inline>
-      if (history.scrollRestoration) {
-        history.scrollRestoration = 'manual';
-      }
-      window.addEventListener('beforeunload', function() {
-        window.scrollTo(0, 0);
-      });
+      try {
+        if (sessionStorage.getItem('lang-switch')) {
+          sessionStorage.removeItem('lang-switch');
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
+      } catch (_) {}
     </script>
     <button
       id="scroll-top"

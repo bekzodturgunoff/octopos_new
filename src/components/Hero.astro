@@ -1,6 +1,5 @@
 ---
 import { createT, SUPPORTED_LANGS } from '../i18n';
-import { Image } from 'astro:assets';
 import Button from './ui/Button.astro';
 
 const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
@@ -9,37 +8,20 @@ const currentLang = SUPPORTED_LANGS.includes((pathSegments[0] || '') as (typeof 
   : 'en';
 const t = createT(currentLang);
 ---
-<section class="relative overflow-hidden px-4 sm:px-6 pt-6 sm:pt-2 pb-6">
-  <div class="relative mx-auto mt-6 sm:mt-20 max-w-6xl">
-    <div class="relative float-animation mockup-shadow">
-      <Image
-        src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp"
-        alt="Point of Sale tablet — the front-of-house command center"
-        width={2710}
-        height={1920}
-        sizes="(max-width: 640px) 100vw, 1150px"
-        class="w-full h-auto object-contain"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
+<section id="hero" class="hero-section relative overflow-hidden px-4 sm:px-6 pt-6 pb-14 sm:py-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+    <div class="flex flex-col">
+      <h1 class="mt-5 max-w-2xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-on-surface sm:text-6xl" data-i18n="heroHeading">{t('heroHeading')}</h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-on-surface-secondary sm:text-xl" data-i18n="heroBody">{t('heroBody')}</p>
+      <img src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp" alt="Octopos POS — visual floor plan and order management" width="1400" height="900" loading="eager" decoding="async" class="block h-auto w-full order-2 lg:order-none mt-8 lg:hidden" />
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row order-3 lg:order-none">
+        <Button data-plan-trigger="starter" color="brand" size="2xl" class="h-[52px] w-full px-7 sm:w-auto">
+          <span data-i18n="heroPrimaryCta">{t('heroPrimaryCta')}</span>
+        </Button>
+        <a href="#suite" class="inline-flex h-[52px] items-center justify-center rounded-full border border-border-secondary px-7 text-base font-semibold text-on-surface transition-colors hover:border-accent hover:text-on-surface-accent" data-i18n="heroSecondaryCta">{t('heroSecondaryCta')}</a>
+      </div>
+      <p class="mt-4 text-sm text-on-surface-secondary order-4 lg:order-none" data-i18n="heroTrust">{t('heroTrust')}</p>
     </div>
-  </div>
-  <div class="mx-auto mt-10 sm:mt-12 flex max-w-5xl flex-col items-center gap-4 text-center">
-    <h1
-      class="max-w-3xl text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.05] text-on-surface"
-      data-i18n="heroHeading"
-    >{t('heroHeading')}</h1>
-
-    <p
-      class="max-w-2xl text-base sm:text-lg leading-relaxed text-on-surface-secondary"
-      data-i18n="heroBody"
-    >{t('heroBody')}</p>
-
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-      <Button data-plan-trigger="starter" color="brand" size="2xl" class="w-full sm:w-auto">
-        <span data-i18n="heroPrimaryCta">{t('heroPrimaryCta')}</span>
-      </Button>
-    </div>
+    <img src="/app_images/TABLE_MOCKUP_POS_MENU_VIEW.webp" alt="Octopos POS — visual floor plan and order management" width="1400" height="900" loading="eager" decoding="async" class="block h-auto w-full hidden lg:block" />
   </div>
 </section>
