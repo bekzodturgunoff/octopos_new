@@ -34,7 +34,7 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 text-base sm:text-lg font-semibold text-on-surface">
           <a href={homeHref} aria-label="Octopos Home" class={`flex items-center sm:text-sm text-on-surface-accent transition-transform duration-200 hover:scale-[1.03] ${focusRing}`}>
-            <span class="mr-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface p-1 overflow-hidden dark:bg-transparent">
+            <span class="mr-2 inline-flex items-center justify-center w-8 h-8 overflow-hidden">
               <Image
                 src={logoDark}
                 alt="Octopos logo"
@@ -204,8 +204,8 @@ const focusRing = 'focus-visible:outline-2 focus-visible:outline-accent focus-vi
       const path = rest.length ? `/${rest.join("/")}` : "/";
 
       // Solutions pages use different path segments per language
-      // (e.g. uz/yechimlar vs ru/resheniya), so redirect to home
-      const isSolutionsPage = rest.some((s) => s === "yechimlar" || s === "resheniya");
+      // (e.g. uz/yechimlar vs ru/resheniya vs en/solutions), so redirect to home
+      const isSolutionsPage = rest.some((s) => s === "yechimlar" || s === "resheniya" || s === "solutions");
       const currentLang = hasLangPrefix ? segments[0] : "en";
       if (isSolutionsPage && lang !== currentLang) {
         return lang === "en" ? "/" : `/${lang}`;
