@@ -11,9 +11,9 @@ const {
 
 const pageTitle = title;
 
-let ogImageRaw = '/og.jpg';
+let ogImageRaw = '/og.webp';
 if (image) {
-  ogImageRaw = typeof image === 'string' ? image : (image && image.src) ? image.src : '/og.jpg';
+  ogImageRaw = typeof image === 'string' ? image : (image && image.src) ? image.src : '/og.webp';
 }
 const siteOrigin = typeof Astro !== 'undefined' && Astro.site ? String(Astro.site) : '';
 const ogImage = ogImageRaw && siteOrigin && ogImageRaw.startsWith('/') ? new URL(ogImageRaw, siteOrigin).toString() : ogImageRaw;
