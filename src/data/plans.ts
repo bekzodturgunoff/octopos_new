@@ -57,8 +57,20 @@ export async function fetchPlans(lang: string, signal?: AbortSignal): Promise<an
   );
   if (!r.ok) throw new Error(`plans.get ${r.status}`);
   const j: any = await r.json();
-  return Array.isArray(j.plans) ? j.plans : [];
+  const plans = Array.isArray(j.plans) ? j.plans : [];
+  // The API's Uzbek text uses straight apostrophes ("Onlayn do'kon"); the site uses oʻ gʻ ʼ.
+  return apiLang === "uz" ? uzTypeDeep(plans) : plans;
 }
+
+/** uzType on every string in a JSON value (plan names, descriptions, features…). */
+const uzTypeDeep = (v: any): any =>
+  typeof v === "string"
+    ? uzType(v)
+    : Array.isArray(v)
+      ? v.map(uzTypeDeep)
+      : v && typeof v === "object"
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, uzTypeDeep(x)]))
+        : v;
 
 type Label = (key: string) => string;
 

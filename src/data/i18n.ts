@@ -506,6 +506,7 @@ export const STRINGS: Record<string, Dict> = {
   "nf.title": { en: "Page not found", ru: "Страница не найдена", ko: "페이지를 찾을 수 없습니다", tr: "Sayfa bulunamadı" },
   "nf.body": { en: "There is no page at this address, or it has moved. Continue from the home page.", ru: "По этому адресу страницы нет или она была перенесена. Продолжите с главной.", ko: "이 주소에는 페이지가 없거나 이동되었습니다. 홈에서 계속하세요.", tr: "Bu adreste sayfa yok ya da taşındı. Ana sayfadan devam edin." },
   "nf.home": { en: "Home page", ru: "На главную", ko: "홈으로", tr: "Ana sayfa" },
+  "nf.telegram": { en: "Message us on Telegram", ru: "Написать в Telegram", ko: "텔레그램으로 문의", tr: "Telegram'dan yazın" },
   "ft.agent": { en: "Octopos Agent", ru: "Octopos Agent", ko: "Octopos Agent", tr: "Octopos Agent" },
   "nav.cta": {
     en: "Try it free",

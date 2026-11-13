@@ -14,10 +14,20 @@ import Footer from "../components/Footer.astro";
         Bu manzilda sahifa yoʻq yoki u koʻchirilgan. Bosh sahifadan davom eting.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/" class="btn-solid btn"><span data-i18n="nf.home">Bosh sahifa</span></a>
-        <a href="/apps" class="btn-outline btn"><span data-i18n="nav.apps">Ilovalar</span></a>
+        <a href="/" data-nf-local class="btn-solid btn"><span data-i18n="nf.home">Bosh sahifa</span></a>
+        <a href="https://t.me/octopos_support" target="_blank" rel="noopener" class="btn-outline btn"><span data-i18n="nf.telegram">Telegramda yozing</span></a>
       </div>
     </div>
   </main>
   <Footer />
 </Layout>
+
+<script>
+  // One 404.html answers every unknown URL, so /en/… and /ru/… misses get the
+  // home link in their own language (the text is translated by TopNav's applyLang).
+  import { getLang, localizePath } from "../data/i18n";
+  const lang = getLang();
+  document.querySelectorAll<HTMLAnchorElement>("a[data-nf-local]").forEach((a) => {
+    a.href = localizePath(lang, a.getAttribute("href") ?? "/");
+  });
+</script>

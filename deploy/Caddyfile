@@ -1,0 +1,25 @@
+# octopos.uz: static Astro build (dist/) behind Cloudflare.
+# Real 404s: unknown URLs get dist/404.html with status 404 (no index.html fallback).
+# Set the site address and root to match the server.
+octopos.uz, www.octopos.uz {
+	root * /srv/octopos/dist
+	encode zstd gzip
+
+	@www host www.octopos.uz
+	redir @www https://octopos.uz{uri} 301
+
+	# Astro writes sitemap-index.xml; old links and search engines ask for sitemap.xml.
+	redir /sitemap.xml /sitemap-index.xml 301
+
+	# /en and /en/ → /en/index.html. No fallback to /index.html.
+	try_files {path} {path}/index.html {path}.html
+	file_server
+
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
