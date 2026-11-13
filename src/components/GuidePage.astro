@@ -94,21 +94,24 @@ const jsonLd = [
         ))
       }
 
-      <aside class="card mt-12 p-6 lg:p-8">
-        <h2 class="font-geist text-[18px] font-semibold">{ui.sources}</h2>
-        <ul class="mt-4 flex flex-col gap-3">
-          {guide.sources.map((s) => (
-            <li class="font-geist text-[15px] leading-[1.5]">
-              <a href={s.url} rel="noopener" target="_blank" class="text-link underline underline-offset-4">{s.label}</a>
-              <span class="text-muted"> · {fmt(s.date)}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-5 font-geist text-[14px] leading-[1.55] text-muted">{ui.note}</p>
-      </aside>
+      {/* Practical guides with no outside facts have no sources, and no legal note. */}
+      {guide.sources.length > 0 && (
+        <aside class="card mt-12 p-6 lg:p-8">
+          <h2 class="font-geist text-[18px] font-semibold">{ui.sources}</h2>
+          <ul class="mt-4 flex flex-col gap-3">
+            {guide.sources.map((s) => (
+              <li class="font-geist text-[15px] leading-[1.5]">
+                <a href={s.url} rel="noopener" target="_blank" class="text-link underline underline-offset-4">{s.label}</a>
+                <span class="text-muted"> · {fmt(s.date)}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 font-geist text-[14px] leading-[1.55] text-muted">{ui.note}</p>
+        </aside>
+      )}
 
       {others.length > 0 && (
-        <div class="mt-12">
+        <div class="mt-12 flex flex-col gap-4">
           {others.map((g) => (
             <a href={guidePath(g, lang)} class="card block p-6 transition-colors duration-200 ease-out hover:bg-[color-mix(in_oklab,var(--color-card)_88%,white)] lg:p-8">
               <span class="font-geist text-[13px] font-semibold text-muted">{ui.hub}</span>
