@@ -6,7 +6,7 @@
  * is `uz` it restores the original server-rendered text.
  *
  * Template placeholders: `{n}` (data-n), `{name}` (data-name).
- * Attribute translations: `data-i18n-attr="aria-label:key;alt:key2"`.
+ * Attribute translations: `data-i18n-attr="aria-label:key,alt:key2"` (comma-separated; both translators split on commas).
  */
 
 export const LANGS = [
@@ -1111,12 +1111,24 @@ export const STRINGS: Record<string, Dict> = {
   },
   "plan3d.heading": { en: "Your floor, exactly as it is", ru: "Ваш зал — как настоящий", ko: "실제 그대로의 매장", tr: "Salonunuz, tıpkı kendisi gibi" },
   "plan3d.body": {
-    en: "Draw your floors, rooms, walls and tables once in Dash. The till opens the very same plan: occupied tables in green, with bookings and table QR codes tied to it.",
-    ru: "Один раз нарисуйте в Dash этажи, комнаты, стены и столы. На кассе откроется тот же план: занятые столы зелёные, брони и QR-коды столов привязаны к нему.",
-    ko: "Dash에서 층, 방, 벽, 테이블을 한 번만 그리세요. 계산대에서도 같은 배치도가 열리고, 사용 중인 테이블은 초록색이며 예약과 테이블 QR 코드도 여기에 연결됩니다.",
-    tr: "Katları, odaları, duvarları ve masaları Dash'te bir kez çizin. Kasada aynı plan açılır: dolu masalar yeşil, rezervasyonlar ve masa QR kodları bu plana bağlı.",
+    en: "Draw your floors, rooms, walls and tables once in Dash. The till opens the very same plan: occupied tables stand out, with bookings and table QR codes tied to it.",
+    ru: "Один раз нарисуйте в Dash этажи, комнаты, стены и столы. На кассе откроется тот же план: занятые столы сразу видны, брони и QR-коды столов привязаны к нему.",
+    ko: "Dash에서 층, 방, 벽, 테이블을 한 번만 그리세요. 계산대에서도 같은 배치도가 열리고, 사용 중인 테이블이 한눈에 보이고 예약과 테이블 QR 코드도 여기에 연결됩니다.",
+    tr: "Katları, odaları, duvarları ve masaları Dash'te bir kez çizin. Kasada aynı plan açılır: dolu masalar hemen göze çarpar, rezervasyonlar ve masa QR kodları bu plana bağlı.",
   },
   "plan3d.hint": { en: "Drag to turn it", ru: "Потяните, чтобы повернуть", ko: "드래그해서 돌려 보세요", tr: "Döndürmek için sürükleyin" },
+  "plan3d.schemes": { en: "Color scheme", ru: "Цветовая схема", ko: "색상 구성", tr: "Renk düzeni" },
+  "plan3d.scheme.default": { en: "Default", ru: "По умолчанию", ko: "기본", tr: "Varsayılan" },
+  "plan3d.scheme.blue": { en: "Blue", ru: "Синий", ko: "파란색", tr: "Mavi" },
+  "plan3d.scheme.indigo": { en: "Indigo", ru: "Индиго", ko: "남색", tr: "Çivit" },
+  "plan3d.scheme.coral": { en: "Coral", ru: "Коралловый", ko: "코랄", tr: "Mercan" },
+  "plan3d.scheme.rose": { en: "Rose", ru: "Розовый", ko: "로즈", tr: "Gül" },
+  "plan3d.scheme.violet": { en: "Violet", ru: "Фиолетовый", ko: "바이올렛", tr: "Menekşe" },
+  "plan3d.scheme.teal": { en: "Teal", ru: "Бирюзовый", ko: "틸", tr: "Deniz yeşili" },
+  "plan3d.scheme.volt": { en: "Volt", ru: "Вольт", ko: "볼트", tr: "Volt" },
+  "plan3d.scheme.sunglow": { en: "Sunglow", ru: "Санглоу", ko: "선글로우", tr: "Sunglow" },
+  "plan3d.scheme.hotline": { en: "Hotline", ru: "Хотлайн", ko: "핫라인", tr: "Hotline" },
+  "plan3d.scheme.cobalt": { en: "Cobalt", ru: "Кобальтовый", ko: "코발트", tr: "Kobalt" },
   "plan3d.aria": { en: "Site plan in 3D", ru: "План заведения в 3D", ko: "매장 배치도 3D", tr: "Mekân planı 3D" },
   "app.whatItDoes": { en: "What it does", ru: "Что умеет", ko: "주요 기능", tr: "Neler yapar" },
   "app.screens": { en: "Screens", ru: "Экраны", ko: "화면", tr: "Ekranlar" },

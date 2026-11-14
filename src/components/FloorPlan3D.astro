@@ -6,8 +6,7 @@
  * around it are left out, and it turns slowly by itself until someone takes hold of it.
  *
  * Faces are built here at build time from src/data/floor-plan.ts; the script below only projects,
- * sorts and draws them. Theme-inverted like the other Dash/POS mocks: Dash's dark palette on the
- * light page, its light palette on the dark page.
+ * sorts and draws them. Coloured from the Octopos palette and following the page's theme (not inverted).
  *
  * Drag turns it (sideways) and tilts it (up and down); Shift-drag moves it; a pinch comes closer.
  * On a touchscreen a vertical swipe still scrolls the page.
@@ -16,7 +15,7 @@ import { floorPlan, type PlanNode } from "../data/floor-plan";
 
 type Point = { x: number; y: number };
 type Vec3 = Point & { z: number };
-type Fill = "floor" | "obj" | "other" | "wall" | "leg" | "green";
+type Fill = "floor" | "outdoor" | "staff" | "obj" | "seat" | "other" | "plant" | "wall" | "leg" | "green";
 type Face = { points: Vec3[]; fill: Fill; shade: number; area: boolean; smooth?: boolean; label?: { at: Vec3; text: string } };
 
 const ROUND_SIDES = 28;
@@ -94,7 +93,12 @@ function facesOf(node: PlanNode): Face[] {
   const origin = originOf(node);
   const at = (x: number, y: number): Point => rotatePoint({ x: origin.x + x, y: origin.y + y }, origin, g.rotation ?? 0);
   const area = AREAS.has(node.type);
-  const fill: Fill = area ? "floor" : OCCUPIABLE.has(node.type) ? (node.color === "green" ? "green" : "obj") : "other";
+  // Each kind of floor its own tone (hall, terrace, kitchen), as the POS shows them; busy tables lime.
+  const fill: Fill = area
+    ? node.type === "outdoor" ? "outdoor" : node.type === "staffArea" ? "staff" : "floor"
+    : OCCUPIABLE.has(node.type)
+      ? node.color === "green" ? "green" : node.type === "sofa" || node.type === "booth" ? "seat" : "obj"
+      : node.type === "plant" ? "plant" : node.type === "pillar" ? "wall" : "other";
   if (area) {
     const outline = [at(0, 0), at(g.width ?? 0, 0), at(g.width ?? 0, g.depth ?? 0), at(0, g.depth ?? 0)];
     return [{ points: outline.map((p) => ({ ...p, z: 0 })), fill, shade: 1, area: true }];
@@ -178,26 +182,108 @@ const data = {
   faces: faces.map((f) => [f.fill, Math.round(f.shade * 100), f.area ? 1 : 0, f.smooth ? 1 : 0, f.points.flatMap((p) => [r(p.x), r(p.y), r(p.z)]), f.label ? [r(f.label.at.x), r(f.label.at.y), r(f.label.at.z), f.label.text] : 0, f.group]),
   groups: groups.map((g) => g.flatMap((p) => [r(p.x), r(p.y)])),
 };
+
+/**
+ * The POS colour schemes (Settings › Appearance › Rang sxemasi), with their real values from
+ * kdsx-react's index.css, light and dark. Six re-tint everything (slate left out on purpose); volt, sunglow, hotline and cobalt
+ * only change the accent. A visitor picks one with the dots above the plan.
+ */
+type Tokens = { s200: string; s300: string; s400: string; s500: string; s600: string; border: string; primary: string; secondary: string; accent: string; emphasis: string };
+const DEFAULT_LIGHT: Tokens = { s200: "96.49% 0.015 119.1", s300: "94.79% 0.013 115.84", s400: "92.97% 0.013 115.84", s500: "91.35% 0.015 119.12", s600: "88.71% 0.014 115.86", border: "56.54% 0.038 131.64", primary: "22.26% 0.027 133.88", secondary: "39.23% 0.036 133.1", accent: "85.7% 0.17 134.56", emphasis: "28.69% 0.084 135.05" };
+const DEFAULT_DARK: Tokens = { ...DEFAULT_LIGHT, s200: "20.86% 0.009 137.84", s300: "23.89% 0.009 137.83", s400: "25.15% 0.009 137.82", s500: "27.1% 0.011 139.43", s600: "30.87% 0.008 137.81", border: "37.54% 0.023 135.14", primary: "91.24% 0.03 125.98", secondary: "82.4% 0.04 129.72" };
+const tinted = (hue: number, light: Partial<Tokens>, dark: Partial<Tokens>) => ({ light, dark: { ...dark, accent: light.accent, emphasis: light.emphasis }, hue });
+const SCHEMES: Record<string, { light: Partial<Tokens>; dark: Partial<Tokens> }> = {
+  default: { light: {}, dark: {} },
+  blue: tinted(252, { s200: "96.49% 0.008 252", s300: "94.79% 0.011 252", s400: "92.97% 0.013 252", s500: "91.35% 0.015 252", s600: "88.71% 0.018 252", border: "56.54% 0.04 253", primary: "22.26% 0.045 258", secondary: "39.23% 0.05 255", accent: "80.9% 0.105 251.8", emphasis: "28.2% 0.091 267.9" }, { s200: "20.86% 0.013 252", s300: "23.89% 0.015 252", s400: "25.15% 0.016 252", s500: "27.1% 0.018 252", s600: "30.87% 0.02 252", border: "37.54% 0.035 254", primary: "91.24% 0.02 252", secondary: "82.4% 0.035 253" }),
+  indigo: tinted(276, { s200: "96.49% 0.009 276", s300: "94.79% 0.012 276", s400: "92.97% 0.014 276", s500: "91.35% 0.016 276", s600: "88.71% 0.019 276", border: "56.54% 0.045 276", primary: "22.26% 0.05 279", secondary: "39.23% 0.055 278", accent: "78.5% 0.115 274.7", emphasis: "25.7% 0.09 281.3" }, { s200: "20.86% 0.014 277", s300: "23.89% 0.016 277", s400: "25.15% 0.017 277", s500: "27.1% 0.019 277", s600: "30.87% 0.021 277", border: "37.54% 0.04 278", primary: "91.24% 0.022 276", secondary: "82.4% 0.038 277" }),
+  coral: tinted(55, { s200: "96.49% 0.014 55", s300: "94.79% 0.016 55", s400: "92.97% 0.018 55", s500: "91.35% 0.02 55", s600: "88.71% 0.022 55", border: "56.54% 0.055 45", primary: "22.26% 0.045 40", secondary: "39.23% 0.05 42", accent: "82% 0.15 45", emphasis: "26.5% 0.055 40" }, { s200: "20.86% 0.013 55", s300: "23.89% 0.014 55", s400: "25.15% 0.015 55", s500: "27.1% 0.016 55", s600: "30.87% 0.018 55", border: "37.54% 0.045 47", primary: "91.24% 0.025 55", secondary: "82.4% 0.035 53" }),
+  rose: tinted(10, { s200: "96.49% 0.013 10", s300: "94.79% 0.015 10", s400: "92.97% 0.017 10", s500: "91.35% 0.019 10", s600: "88.71% 0.021 10", border: "56.54% 0.06 10", primary: "22.26% 0.045 5", secondary: "39.23% 0.05 5", accent: "82% 0.145 8", emphasis: "26.5% 0.075 355" }, { s200: "20.86% 0.012 10", s300: "23.89% 0.014 10", s400: "25.15% 0.015 10", s500: "27.1% 0.016 10", s600: "30.87% 0.018 10", border: "37.54% 0.05 12", primary: "91.24% 0.024 10", secondary: "82.4% 0.034 8" }),
+  violet: tinted(305, { s200: "96.49% 0.013 305", s300: "94.79% 0.016 305", s400: "92.97% 0.018 305", s500: "91.35% 0.02 305", s600: "88.71% 0.022 305", border: "56.54% 0.06 305", primary: "22.26% 0.05 305", secondary: "39.23% 0.055 303", accent: "78.5% 0.135 300", emphasis: "26.5% 0.09 305" }, { s200: "20.86% 0.014 305", s300: "23.89% 0.016 305", s400: "25.15% 0.017 305", s500: "27.1% 0.019 305", s600: "30.87% 0.021 305", border: "37.54% 0.045 305", primary: "91.24% 0.024 300", secondary: "82.4% 0.04 302" }),
+  teal: tinted(180, { s200: "96.49% 0.014 180", s300: "94.79% 0.015 180", s400: "92.97% 0.017 180", s500: "91.35% 0.019 180", s600: "88.71% 0.02 180", border: "56.54% 0.055 185", primary: "22.26% 0.04 190", secondary: "39.23% 0.045 190", accent: "84% 0.125 185", emphasis: "25.5% 0.055 195" }, { s200: "20.86% 0.012 180", s300: "23.89% 0.013 180", s400: "25.15% 0.014 180", s500: "27.1% 0.016 180", s600: "30.87% 0.017 180", border: "37.54% 0.042 185", primary: "91.24% 0.026 180", secondary: "82.4% 0.036 182" }),
+  volt: { light: { accent: "88% 0.21 130" }, dark: { accent: "88% 0.21 130" } },
+  sunglow: { light: { accent: "82% 0.16 90" }, dark: { accent: "82% 0.16 90" } },
+  hotline: { light: { accent: "74% 0.2 330" }, dark: { accent: "74% 0.2 330" } },
+  cobalt: { light: { accent: "76% 0.136 240" }, dark: { accent: "76% 0.136 240" } },
+};
+/** The line under the dots, per language; {name} is the scheme picked, in the page's language. */
+const LIVE: Record<string, string> = {
+  uz: "{name} — kassangiz ham xuddi shunday boʻladi.",
+  en: "{name}. Your till will look just like this.",
+  ru: "{name} — ваша касса будет выглядеть именно так.",
+  ko: "{name} — 우리 계산대도 바로 이렇게 바뀝니다.",
+  tr: "{name} — kasanız da tam böyle görünecek.",
+};
+const SCHEME_NAMES: Record<string, string> = { default: "Standart", blue: "Koʻk", indigo: "Indigo", coral: "Marjon", rose: "Pushti", violet: "Binafsha", teal: "Teal", volt: "Volt", sunglow: "Sunglou", hotline: "Hotlayn", cobalt: "Kobalt" };
+
+/** The plan's colours from one scheme's tokens, as the POS floor plan uses them (floor-map.tsx). */
+function planVars(t: Tokens, dark: boolean) {
+  const c = (v: string, a?: number) => `oklch(${v}${a !== undefined ? ` / ${a}` : ""})`;
+  return [
+    `--p-floor:${c(t.s200)}`,
+    `--p-outdoor:color-mix(in oklab, ${c(t.s200)} ${dark ? 84 : 82}%, ${c(t.accent)})`,
+    `--p-staff:${c(t.s300)}`,
+    `--p-seat:${c(t.s400)}`,
+    `--p-obj:${c(t.s500)}`,
+    `--p-other:${c(t.s600)}`,
+    `--p-leg:${c(t.s600)}`,
+    `--p-wall:${c(t.secondary)}`,
+    `--p-plant:${c(t.accent)}`,
+    `--p-green:${c(t.accent)}`,
+    `--p-shade:${dark ? "oklch(10% 0.01 137)" : c(t.primary)}`,
+    `--p-border:${c(t.secondary, 0.4)}`,
+    `--p-border-2:${c(t.border, dark ? 0.6 : 0.35)}`,
+    `--p-text:${c(t.secondary)}`,
+    `--p-text-on-green:${c(t.emphasis)}`,
+    `--p-dot:${c(t.accent)}`,
+  ].join(";");
+}
+const schemeCss = Object.entries(SCHEMES)
+  .map(([name, sc]) => {
+    const sel = name === "default" ? `.plan3d-wrap:not([data-scheme]), .plan3d-wrap[data-scheme="default"]` : `.plan3d-wrap[data-scheme="${name}"]`;
+    const light = planVars({ ...DEFAULT_LIGHT, ...sc.light } as Tokens, false);
+    const dark = planVars({ ...DEFAULT_DARK, ...sc.dark } as Tokens, true);
+    const darkSel = (root: string) => sel.split(", ").map((x) => `${root} ${x}`).join(", ");
+    return `${sel}{${light}}\n${darkSel(':root[data-theme="dark"]')}{${dark}}\n@media (prefers-color-scheme: dark){${darkSel(':root:not([data-theme="light"])')}{${dark}}}`;
+  })
+  .join("\n");
+const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_NAMES[name], color: `oklch(${({ ...DEFAULT_LIGHT, ...sc.light } as Tokens).accent})` }));
 ---
 
-<div class="plan3d invert-theme" data-plan3d role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria">
-  <svg class="absolute inset-0 h-full w-full" aria-hidden="true"></svg>
-  <script is:inline type="application/json" set:html={JSON.stringify(data)} />
+<style is:global set:html={schemeCss}></style>
+
+<div class="plan3d-wrap" data-plan3d-wrap>
+  {/* The POS colour schemes: the plan re-tints as the POS would in that scheme, and the line under
+      the dots names the one picked. */}
+  <div>
+      <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Rang sxemasi" data-i18n-attr="aria-label:plan3d.schemes">
+        {dots.map((d, i) => (
+          <button
+            type="button"
+            role="radio"
+            aria-checked={i === 0 ? "true" : "false"}
+            aria-label={d.label}
+            title={d.label}
+            data-i18n-attr={`aria-label:plan3d.scheme.${d.name},title:plan3d.scheme.${d.name}`}
+            data-scheme-dot={d.name}
+            class="plan3d-dot"
+            style={`--dot:${d.color}`}
+          ></button>
+        ))}
+      </div>
+      {/* Rewritten by the script on every pick and language change, from the templates below. */}
+      <p class="mt-3 min-h-[1.5em] font-geist text-[14px] text-muted" aria-live="polite" data-scheme-live data-templates={JSON.stringify(LIVE)}>
+        {LIVE.uz.replace("{name}", SCHEME_NAMES.default)}
+      </p>
+  </div>
+  <div class="plan3d mt-6" data-plan3d role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria">
+    <svg class="absolute inset-0 h-full w-full" aria-hidden="true"></svg>
+    <script is:inline type="application/json" set:html={JSON.stringify(data)} />
+  </div>
 </div>
 
 <style>
-  /* Dash's palette (kdsx-react index.css): dark tokens on the light page, light tokens on the dark one. */
+  /* Colours come from the POS scheme picked above (generated from SCHEMES into the global style). */
   .plan3d {
-    --p-floor: oklch(20.86% 0.009 137.84);
-    --p-obj: oklch(25.15% 0.009 137.82);
-    --p-other: oklch(23.89% 0.009 137.83);
-    --p-leg: oklch(25.15% 0.009 137.82);
-    --p-wall: oklch(82.4% 0.04 129.72);
-    --p-green: oklch(85.7% 0.17 134.56);
-    --p-border: oklch(37.54% 0.023 135.14);
-    --p-border-2: oklch(27.29% 0.013 135.11);
-    --p-text: oklch(91.24% 0.03 125.98);
-    --p-text-on-green: oklch(22.26% 0.027 133.88);
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -212,28 +298,21 @@ const data = {
   @media (min-width: 640px) { .plan3d { aspect-ratio: 16 / 10; } }
   @media (min-width: 1024px) { .plan3d { aspect-ratio: auto; height: 680px; } }
 
-  :global(:root[data-theme="dark"]) .plan3d {
-    --p-floor: oklch(96.49% 0.015 119.1);
-    --p-obj: oklch(92.97% 0.013 115.84);
-    --p-other: oklch(94.79% 0.013 115.84);
-    --p-leg: oklch(92.97% 0.013 115.84);
-    --p-wall: oklch(39.23% 0.036 133.1);
-    --p-border: oklch(56.54% 0.038 131.64);
-    --p-border-2: oklch(95.7% 0.005 117.93);
-    --p-text: oklch(22.26% 0.027 133.88);
+  .plan3d-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: var(--dot);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 12%, transparent);
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+    transition: outline-color 150ms ease-out, transform 150ms ease-out;
   }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .plan3d {
-      --p-floor: oklch(96.49% 0.015 119.1);
-      --p-obj: oklch(92.97% 0.013 115.84);
-      --p-other: oklch(94.79% 0.013 115.84);
-      --p-leg: oklch(92.97% 0.013 115.84);
-      --p-wall: oklch(39.23% 0.036 133.1);
-      --p-border: oklch(56.54% 0.038 131.64);
-      --p-border-2: oklch(95.7% 0.005 117.93);
-      --p-text: oklch(22.26% 0.027 133.88);
-    }
-  }
+  .plan3d-dot:hover { transform: scale(1.08); }
+  .plan3d-dot[aria-checked="true"] { outline-color: var(--color-ink); }
+  .plan3d-dot:focus-visible { outline-color: var(--color-accent); outline-width: 3px; }
+  @media (prefers-reduced-motion: reduce) { .plan3d-dot { transition: none; } .plan3d-dot:hover { transform: none; } }
 </style>
 
 <script>
@@ -249,7 +328,44 @@ const data = {
 
   function shadeOf(fill: string, shade: number) {
     // Dash darkens a side with brightness(); here the same, mixed towards black, so nothing is filtered per frame.
-    return shade >= 100 ? `var(--p-${fill})` : `color-mix(in oklab, var(--p-${fill}) ${shade}%, black)`;
+    return shade >= 100 ? `var(--p-${fill})` : `color-mix(in oklab, var(--p-${fill}) ${shade}%, var(--p-shade))`;
+  }
+
+  const SCHEME_KEY = "octopos.plan3d.scheme";
+  for (const wrap of document.querySelectorAll<HTMLElement>("[data-plan3d-wrap]")) {
+    const dots = [...wrap.querySelectorAll<HTMLButtonElement>("[data-scheme-dot]")];
+    // The line under the dots: the scheme's name as its dot is labelled (already in the page's language).
+    const live = wrap.querySelector<HTMLElement>("[data-scheme-live]");
+    const templates = JSON.parse(live?.dataset.templates ?? "{}") as Record<string, string>;
+    const say = () => {
+      if (!live) return;
+      const current = dots.find((d) => d.getAttribute("aria-checked") === "true") ?? dots[0];
+      const template = templates[document.documentElement.lang] ?? templates.uz;
+      if (template) live.textContent = template.replace("{name}", current.getAttribute("aria-label") ?? "");
+    };
+    document.addEventListener("langchange", () => say());
+    const pick = (name: string, save: boolean) => {
+      if (!dots.some((d) => d.dataset.schemeDot === name)) return;
+      wrap.dataset.scheme = name;
+      for (const d of dots) d.setAttribute("aria-checked", String(d.dataset.schemeDot === name));
+      if (save) try { localStorage.setItem(SCHEME_KEY, name); } catch {}
+      say();
+    };
+
+    try { const saved = localStorage.getItem(SCHEME_KEY); if (saved) pick(saved, false); } catch {}
+    say();
+    dots.forEach((d, i) => {
+      d.addEventListener("click", () => pick(d.dataset.schemeDot!, true));
+      // Arrow keys move along the dots, as a radio group does.
+      d.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = dots[(i + step + dots.length) % dots.length];
+        next.focus();
+        pick(next.dataset.schemeDot!, true);
+      });
+    });
   }
 
   for (const host of document.querySelectorAll<HTMLElement>("[data-plan3d]")) {
