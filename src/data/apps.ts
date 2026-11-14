@@ -44,6 +44,8 @@ export const apps: App[] = [
     order: [
       "main",
       "floor",
+      "bookings",
+      "booking-detail",
       "menu",
       "orders",
       "checkout",
@@ -70,17 +72,22 @@ export const apps: App[] = [
     ],
     features: [
       "Oflayn rejim: internet uzilsa ham savdo davom etadi",
-      "Stol va zal rejasi — bo'limlarni sudrab joylashtirish imkoniyati",
+      "Zal rejasi Dash'da chizilganidek: xonalar, devorlar va stollar, kattalashtirish va to'liq ekran",
       "Hisobni bo'lib to'lash va qisman to'lovlarni qabul qilish",
       "Menejer PIN-kodi: bekor qilish va qaytarimlarni nazorat qilish",
       "ESC/POS orqali chop etish va kassa tortmasini boshqarish",
-      "Stollarni bron qilish va zal rejasida band stollarni ko'rish",
+      "Bronlar: sana va vaqt, mehmonlar soni, davomiylik, ism va telefon; kun va hafta ko'rinishi",
       "Mijoz uchun ikkinchi ekran: buyurtma va summa ko'rinib turadi",
       "Kassaga naqd kiritish va olishni qayd etish",
+      "Oldindan buyurtma: bron bilan birga taomlar — nima, qancha va qaysi vaqtga tayyor bo'lsin",
+      "Bron holati: «Bron qilingan» → «Keldi», mehmonlarni joylash; stolga sig'masa ogohlantirish",
+      "Stollarni birlashtirish, ajratish va ko'chirish; chaqiruv shu stolga xizmat qilayotgan ofitsiantga boradi",
     ],
     frames: {
       "pos-main-view": "Zal va menyu orqali buyurtmani tezkor qabul qilish",
-      "pos-floor-plan": "Zal rejasi: bo'limlar va stollar holati",
+      "pos-floor-plan": "Zal rejasi: Dash'da chizilgan reja, band stollar yashil",
+      "pos-bookings": "Bronlar: stollar bo'yicha kun jadvali",
+      "pos-booking-detail": "Bron: mehmonlar, telefon va oldindan buyurtma",
       "pos-menu": "Taomlar menyusi: bo'limlar va narxlar",
       "pos-orders": "Buyurtmalar ro'yxati va ularning holati",
       "pos-orders-filter": "Buyurtmalarni holatiga ko'ra filtrlash",
@@ -155,7 +162,7 @@ export const apps: App[] = [
     desc: "Daromad, xarajatlar, marja, ombor qoldig'i va bir nechta filial bo'yicha real vaqt rejimidagi chuqur tahlil.",
     // Real Dash screenshots (a client's account, restaurant name shown as "Bonet",
     // staff and customer names replaced). The home screen is the hero (DashHero).
-    order: ["orders-list", "order-detail", "reports-summary", "reports-items", "reports-categories", "reports-payments", "reports-session", "reports-staff", "finance-statements", "reports-stock-value", "inventory-movements", "catalog-library", "storefront-site", "access-roles", "floor-editor"],
+    order: ["orders-list", "order-detail", "reports-summary", "reports-items", "reports-categories", "reports-payments", "reports-session", "reports-staff", "finance-statements", "reports-stock-value", "inventory-movements", "catalog-library", "storefront-site", "access-roles", "floor-editor", "floor-3d"],
     exclude: [
       "dash-main",
       "dash-reports",
@@ -191,6 +198,8 @@ export const apps: App[] = [
       "Omborlar orasida tovar ko'chirish",
       "Xodimlar savdosi: kim qancha sotdi va qancha ishlab topdi",
       "Hub & Spoke: yangi filiallarni asosiy hisobga ulash",
+      "Joy rejasi: har bir filial uchun qavatlar, xonalar, devorlar va stollar, 3D ko'rinish",
+      "Stol QR kodlari rejadan chop etiladi: mehmon stoldan fikr qoldiradi va hisobni to'laydi",
     ],
     frames: {
       "dash-main": "Boshqaruv paneli: foyda, xarajat va trendlar",
@@ -217,7 +226,8 @@ export const apps: App[] = [
       "dash-catalog-library": "Mahsulotlar ro'yxati: narxlar va variantlar",
       "dash-storefront-site": "Onlayn do'kon: sayt sozlamalari va chop etish",
       "dash-access-roles": "Rollar va huquqlar: kassir, ofitsiant, kuryer, menejer",
-      "dash-floor-editor": "Zal rejasi: bo'limlar va stollar",
+      "dash-floor-editor": "Joy rejasi: qavatlar, xonalar, stollar va stol QR kodi",
+      "dash-floor-3d": "Joy rejasining 3D ko'rinishi",
     },
     meta: [
       { label: "Tur", value: "Tahlil Paneli" },

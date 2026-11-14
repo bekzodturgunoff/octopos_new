@@ -1,0 +1,501 @@
+---
+/**
+ * The Dash site plan's 3D view (kdsx-dash-v2 › components/plan-view-3d.tsx), copied: the same
+ * camera, the same faces (tables on legs, round ones on a pedestal, walls stood up, rooms laid as
+ * floors), the same shading and painter's order, drawn into SVG the same way. Only the buttons
+ * around it are left out, and it turns slowly by itself until someone takes hold of it.
+ *
+ * Faces are built here at build time from src/data/floor-plan.ts; the script below only projects,
+ * sorts and draws them. Theme-inverted like the other Dash/POS mocks: Dash's dark palette on the
+ * light page, its light palette on the dark page.
+ *
+ * Drag turns it (sideways) and tilts it (up and down); Shift-drag moves it; a pinch comes closer.
+ * On a touchscreen a vertical swipe still scrolls the page.
+ */
+import { floorPlan, type PlanNode } from "../data/floor-plan";
+
+type Point = { x: number; y: number };
+type Vec3 = Point & { z: number };
+type Fill = "floor" | "obj" | "other" | "wall" | "leg" | "green";
+type Face = { points: Vec3[]; fill: Fill; shade: number; area: boolean; smooth?: boolean; label?: { at: Vec3; text: string } };
+
+const ROUND_SIDES = 28;
+const DEFAULT_HEIGHT = 75;
+const DEFAULT_WALL_HEIGHT = 280;
+const AREAS = new Set(["room", "outdoor", "staffArea"]);
+const OCCUPIABLE = new Set(["table", "roundTable", "tapchan", "booth", "sofa", "barSeat"]);
+const TOPS: Partial<Record<PlanNode["type"], number>> = { table: 4, roundTable: 4, barSeat: 6 };
+const LEG = 6;
+const LEG_INSET = 6;
+
+const byID = new Map(floorPlan.map((n) => [n.id, n]));
+function originOf(node: PlanNode): Point {
+  let x = node.geometry.x ?? 0;
+  let y = node.geometry.y ?? 0;
+  let parent = node.parentID ? byID.get(node.parentID) : undefined;
+  while (parent) {
+    x += parent.geometry.x ?? 0;
+    y += parent.geometry.y ?? 0;
+    parent = parent.parentID ? byID.get(parent.parentID) : undefined;
+  }
+  return { x, y };
+}
+function rotatePoint(p: Point, origin: Point, degrees: number): Point {
+  if (!degrees) return p;
+  const r = (degrees * Math.PI) / 180;
+  const dx = p.x - origin.x;
+  const dy = p.y - origin.y;
+  return { x: origin.x + dx * Math.cos(r) - dy * Math.sin(r), y: origin.y + dx * Math.sin(r) + dy * Math.cos(r) };
+}
+function ring(width: number, depth: number): Point[] {
+  return Array.from({ length: ROUND_SIDES }, (_, i) => {
+    const a = (i / ROUND_SIDES) * Math.PI * 2;
+    return { x: width / 2 + (Math.cos(a) * width) / 2, y: depth / 2 + (Math.sin(a) * depth) / 2 };
+  });
+}
+function prism(outline: Point[], bottom: number, top: number, fill: Fill): Face[] {
+  const turning = outline.reduce((sum, p, i) => {
+    const q = outline[(i + 1) % outline.length];
+    return sum + (p.x * q.y - q.x * p.y);
+  }, 0);
+  const footprint = turning < 0 ? [...outline].reverse() : outline;
+  const faces: Face[] = [{ points: footprint.map((p) => ({ ...p, z: top })), fill, shade: 1, area: false }];
+  footprint.forEach((p, i) => {
+    const q = footprint[(i + 1) % footprint.length];
+    faces.push({
+      points: [{ ...p, z: bottom }, { ...q, z: bottom }, { ...q, z: top }, { ...p, z: top }],
+      fill,
+      shade: Math.abs(q.x - p.x) > Math.abs(q.y - p.y) ? 0.82 : 0.7,
+      area: false,
+      smooth: footprint.length > 8,
+    });
+  });
+  return faces;
+}
+function furniture(node: PlanNode, footprint: Point[], at: (x: number, y: number) => Point, bottom: number, top: number, fill: Fill): Face[] | undefined {
+  const thickness = TOPS[node.type];
+  const g = node.geometry;
+  if (!thickness || (g.shape !== "rect" && g.shape !== "ellipse") || top - thickness <= bottom) return undefined;
+  const w = g.width ?? 0;
+  const d = g.depth ?? 0;
+  const under = top - thickness;
+  const lid = prism(footprint, under, top, fill);
+  if (g.shape === "ellipse" || node.type === "barSeat") {
+    const r = Math.max(3, Math.min(w, d) / 10);
+    const post = ring(r * 2, r * 2).map((p) => at(w / 2 - r + p.x, d / 2 - r + p.y));
+    return [...lid, ...prism(post, bottom, under, "leg")];
+  }
+  const corners = [[LEG_INSET, LEG_INSET], [w - LEG_INSET - LEG, LEG_INSET], [w - LEG_INSET - LEG, d - LEG_INSET - LEG], [LEG_INSET, d - LEG_INSET - LEG]];
+  const legs = corners.flatMap(([x, y]) => prism([at(x, y), at(x + LEG, y), at(x + LEG, y + LEG), at(x, y + LEG)], bottom, under, "leg"));
+  return [...lid, ...legs];
+}
+function facesOf(node: PlanNode): Face[] {
+  const g = node.geometry;
+  const origin = originOf(node);
+  const at = (x: number, y: number): Point => rotatePoint({ x: origin.x + x, y: origin.y + y }, origin, g.rotation ?? 0);
+  const area = AREAS.has(node.type);
+  const fill: Fill = area ? "floor" : OCCUPIABLE.has(node.type) ? (node.color === "green" ? "green" : "obj") : "other";
+  if (area) {
+    const outline = [at(0, 0), at(g.width ?? 0, 0), at(g.width ?? 0, g.depth ?? 0), at(0, g.depth ?? 0)];
+    return [{ points: outline.map((p) => ({ ...p, z: 0 })), fill, shade: 1, area: true }];
+  }
+  if (g.shape === "line") {
+    const height = g.height || DEFAULT_WALL_HEIGHT;
+    const half = (g.thickness || 10) / 2;
+    const points = (g.points ?? []).map(([x, y]) => at(x, y));
+    return points.slice(1).flatMap((q, i) => {
+      const p = points[i];
+      const length = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+      const nx = (-(q.y - p.y) / length) * half;
+      const ny = ((q.x - p.x) / length) * half;
+      return prism([{ x: p.x + nx, y: p.y + ny }, { x: q.x + nx, y: q.y + ny }, { x: q.x - nx, y: q.y - ny }, { x: p.x - nx, y: p.y - ny }], 0, height, "wall");
+    });
+  }
+  const height = g.height || DEFAULT_HEIGHT;
+  const footprint = g.shape === "ellipse" ? ring(g.width ?? 0, g.depth ?? 0).map((p) => at(p.x, p.y)) : [at(0, 0), at(g.width ?? 0, 0), at(g.width ?? 0, g.depth ?? 0), at(0, g.depth ?? 0)];
+  const faces = furniture(node, footprint, at, 0, height, fill) ?? prism(footprint, 0, height, fill);
+  const middle = footprint.reduce((m, p) => ({ x: m.x + p.x / footprint.length, y: m.y + p.y / footprint.length }), { x: 0, y: 0 });
+  if (node.label) faces[0].label = { at: { ...middle, z: height }, text: node.label };
+  return faces;
+}
+
+/**
+ * What gets ordered as one piece, with the footprint it stands on. Dash orders single faces by their
+ * average depth, which lets a long wall's middle decide for a table at its near end; here whole
+ * objects are ordered by which side of a line between their footprints the camera is on.
+ * A wall is one piece per run, so each run is ordered on its own.
+ */
+type Group = Point[];
+const groups: Group[] = [];
+const faces: (Face & { group: number })[] = [];
+const octagon = (node: PlanNode) => {
+  const g = node.geometry;
+  const o = originOf(node);
+  return Array.from({ length: 8 }, (_, i) => {
+    const a = (i / 8) * Math.PI * 2;
+    // Circumscribed, so the octagon holds the whole ellipse.
+    const k = 1 / Math.cos(Math.PI / 8);
+    return rotatePoint({ x: o.x + (g.width ?? 0) / 2 + (Math.cos(a) * (g.width ?? 0) * k) / 2, y: o.y + (g.depth ?? 0) / 2 + (Math.sin(a) * (g.depth ?? 0) * k) / 2 }, o, g.rotation ?? 0);
+  });
+};
+/** Inside a wall's thickness: a window, or a door set into a wall rather than across a gap. Never seen in 3D. */
+const inWall = (node: PlanNode) => node.type === "window" || (node.type === "door" && node.parentID !== undefined && (node.geometry.width ?? 0) < (node.geometry.depth ?? 0));
+for (const node of floorPlan) {
+  if (inWall(node)) continue;
+  const own = facesOf(node);
+  const g = node.geometry;
+  if (AREAS.has(node.type)) {
+    for (const f of own) faces.push({ ...f, group: -1 });
+  } else if (g.shape === "line") {
+    // prism() gives five faces a run: its top first, then its four sides.
+    for (let i = 0; i < own.length; i += 5) {
+      // Ordered by the run short of its ends, so two runs meeting at a corner never share ground.
+      const [a, b, c2, d] = own[i].points;
+      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const t = Math.min(len / 2 - 1, (g.thickness ?? 10) / 2 + 1) / len;
+      const cut = (p: Point, q: Point, k: number) => ({ x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k });
+      groups.push([cut(a, b, t), cut(b, a, t), cut(c2, d, t), cut(d, c2, t)]);
+      for (const f of own.slice(i, i + 5)) faces.push({ ...f, group: groups.length - 1 });
+    }
+  } else {
+    const o = originOf(node);
+    groups.push(
+      g.shape === "ellipse"
+        ? octagon(node)
+        : [{ x: 0, y: 0 }, { x: g.width ?? 0, y: 0 }, { x: g.width ?? 0, y: g.depth ?? 0 }, { x: 0, y: g.depth ?? 0 }].map((p) => rotatePoint({ x: o.x + p.x, y: o.y + p.y }, o, g.rotation ?? 0)),
+    );
+    for (const f of own) faces.push({ ...f, group: groups.length - 1 });
+  }
+}
+const xs = faces.flatMap((f) => f.points.map((p) => p.x));
+const ys = faces.flatMap((f) => f.points.map((p) => p.y));
+const extent = { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+
+// Compact for the page: [fill, shade×100, area, smooth, flat xyz…, label?, group]
+const r = (v: number) => Math.round(v * 10) / 10;
+const data = {
+  extent,
+  faces: faces.map((f) => [f.fill, Math.round(f.shade * 100), f.area ? 1 : 0, f.smooth ? 1 : 0, f.points.flatMap((p) => [r(p.x), r(p.y), r(p.z)]), f.label ? [r(f.label.at.x), r(f.label.at.y), r(f.label.at.z), f.label.text] : 0, f.group]),
+  groups: groups.map((g) => g.flatMap((p) => [r(p.x), r(p.y)])),
+};
+---
+
+<div class="plan3d invert-theme" data-plan3d role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria">
+  <svg class="absolute inset-0 h-full w-full" aria-hidden="true"></svg>
+  <script is:inline type="application/json" set:html={JSON.stringify(data)} />
+</div>
+
+<style>
+  /* Dash's palette (kdsx-react index.css): dark tokens on the light page, light tokens on the dark one. */
+  .plan3d {
+    --p-floor: oklch(20.86% 0.009 137.84);
+    --p-obj: oklch(25.15% 0.009 137.82);
+    --p-other: oklch(23.89% 0.009 137.83);
+    --p-leg: oklch(25.15% 0.009 137.82);
+    --p-wall: oklch(82.4% 0.04 129.72);
+    --p-green: oklch(85.7% 0.17 134.56);
+    --p-border: oklch(37.54% 0.023 135.14);
+    --p-border-2: oklch(27.29% 0.013 135.11);
+    --p-text: oklch(91.24% 0.03 125.98);
+    --p-text-on-green: oklch(22.26% 0.027 133.88);
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    /* A vertical swipe still scrolls the page; sideways turns the plan, two fingers zoom. */
+    touch-action: pan-y;
+  }
+  .plan3d:active { cursor: grabbing; }
+  @media (min-width: 640px) { .plan3d { aspect-ratio: 16 / 10; } }
+  @media (min-width: 1024px) { .plan3d { aspect-ratio: auto; height: 680px; } }
+
+  :global(:root[data-theme="dark"]) .plan3d {
+    --p-floor: oklch(96.49% 0.015 119.1);
+    --p-obj: oklch(92.97% 0.013 115.84);
+    --p-other: oklch(94.79% 0.013 115.84);
+    --p-leg: oklch(92.97% 0.013 115.84);
+    --p-wall: oklch(39.23% 0.036 133.1);
+    --p-border: oklch(56.54% 0.038 131.64);
+    --p-border-2: oklch(95.7% 0.005 117.93);
+    --p-text: oklch(22.26% 0.027 133.88);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .plan3d {
+      --p-floor: oklch(96.49% 0.015 119.1);
+      --p-obj: oklch(92.97% 0.013 115.84);
+      --p-other: oklch(94.79% 0.013 115.84);
+      --p-leg: oklch(92.97% 0.013 115.84);
+      --p-wall: oklch(39.23% 0.036 133.1);
+      --p-border: oklch(56.54% 0.038 131.64);
+      --p-border-2: oklch(95.7% 0.005 117.93);
+      --p-text: oklch(22.26% 0.027 133.88);
+    }
+  }
+</style>
+
+<script>
+  type Camera = { yaw: number; pitch: number; zoom: number; pan: { x: number; y: number } };
+  type Raw = [string, number, 0 | 1, 0 | 1, number[], 0 | [number, number, number, string], number];
+
+  const START: Camera = { yaw: 30, pitch: 45, zoom: 1.3, pan: { x: 0, y: 30 } };
+  const MIN_PITCH = 15;
+  const MAX_PITCH = 89;
+  /** Degrees a second it turns by itself, until someone takes hold of it, and for a while after. */
+  const SPIN = 7;
+  const RESUME_AFTER = 4000;
+
+  function shadeOf(fill: string, shade: number) {
+    // Dash darkens a side with brightness(); here the same, mixed towards black, so nothing is filtered per frame.
+    return shade >= 100 ? `var(--p-${fill})` : `color-mix(in oklab, var(--p-${fill}) ${shade}%, black)`;
+  }
+
+  for (const host of document.querySelectorAll<HTMLElement>("[data-plan3d]")) {
+    const svg = host.querySelector("svg")!;
+    const data = JSON.parse(host.querySelector("script")!.textContent!) as { extent: { x: number; y: number; width: number; height: number }; faces: Raw[]; groups: number[][] };
+    const { extent } = data;
+    const centre = { x: extent.x + extent.width / 2, y: extent.y + extent.height / 2 };
+    const radius = Math.hypot(extent.width, extent.height) / 2 || 500;
+    const faces = data.faces.map(([fill, shade, area, smooth, flat, label, group]) => {
+      const points = [];
+      for (let i = 0; i < flat.length; i += 3) points.push({ x: flat[i], y: flat[i + 1], z: flat[i + 2] });
+      return { fill, color: shadeOf(fill, shade), area: area === 1, smooth: smooth === 1, points, label: label || undefined, group };
+    });
+    // Each object's footprint and the directions across its edges, to find a line between two of them.
+    const footprints = data.groups.map((flat) => {
+      const pts = [];
+      for (let i = 0; i < flat.length; i += 2) pts.push({ x: flat[i], y: flat[i + 1] });
+      const axes = pts.map((p, i) => {
+        const q = pts[(i + 1) % pts.length];
+        const l = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+        return { x: -(q.y - p.y) / l, y: (q.x - p.x) / l };
+      });
+      return { pts, axes };
+    });
+    const span = (pts: { x: number; y: number }[], n: { x: number; y: number }) => {
+      let lo = Infinity, hi = -Infinity;
+      for (const p of pts) {
+        const d = p.x * n.x + p.y * n.y;
+        if (d < lo) lo = d;
+        if (d > hi) hi = d;
+      }
+      return [lo, hi];
+    };
+    /**
+     * Which of two objects is nearer the camera: for things standing on one floor, the one on the
+     * camera's side of a line between their footprints. -1: a nearer, 1: b nearer, 0: no line between them.
+     */
+    function nearer(a: number, b: number, view: { x: number; y: number }) {
+      const A = footprints[a], B = footprints[b];
+      let best = 0, side = 0;
+      for (const n of [...A.axes, ...B.axes]) {
+        const [aLo, aHi] = span(A.pts, n);
+        const [bLo, bHi] = span(B.pts, n);
+        const towards = n.x * view.x + n.y * view.y;
+        if (Math.abs(towards) <= Math.abs(best)) continue;
+        if (aHi <= bLo + 0.5) { best = towards; side = towards > 0 ? 1 : -1; }
+        else if (bHi <= aLo + 0.5) { best = towards; side = towards > 0 ? -1 : 1; }
+      }
+      return side;
+    }
+
+    let size = { width: host.clientWidth, height: host.clientHeight };
+    let camera: Camera = { ...START, pan: { ...START.pan } };
+    let dirty = true;
+
+    function draw() {
+      dirty = false;
+      const margin = size.width < 640 ? 8 : 24;
+      // Closer on a wide screen, where the box is wider than it is tall; and a little further off as it
+      // tilts towards top-down, where the plan stands tallest on screen.
+      const fit = size.width < 640 ? 0.98 : 1;
+      const lean = 1 - 0.35 * Math.max(0, (camera.pitch - 45) / (MAX_PITCH - 45));
+      const scale = ((Math.min(size.width, size.height) / 2 - margin) / radius) * camera.zoom * fit * lean * (size.width < 640 ? 1 / START.zoom : 1);
+      const yaw = (camera.yaw * Math.PI) / 180;
+      const pitch = (camera.pitch * Math.PI) / 180;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const project = (p: { x: number; y: number; z: number }) => {
+        const dx = p.x - centre.x;
+        const dy = p.y - centre.y;
+        const rx = dx * cy - dy * sy;
+        const ry = dx * sy + dy * cy;
+        return { x: size.width / 2 + camera.pan.x + rx * scale, y: size.height / 2 + camera.pan.y + (ry * sp - p.z * cp) * scale, depth: ry * cp + p.z * sp };
+      };
+      // Floors first, the furthest away first; then each object whole, in the order the camera sees them.
+      type Drawn = { face: (typeof faces)[number]; pts: { x: number; y: number; depth: number }[]; depth: number };
+      const floors: Drawn[] = [];
+      const pieces = new Map<number, { faces: Drawn[]; x0: number; x1: number; y0: number; y1: number; depth: number }>();
+      for (const face of faces) {
+        const pts = face.points.map(project);
+        let depth = 0, area2 = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i], q = pts[(i + 1) % pts.length];
+          depth += p.depth;
+          area2 += p.x * q.y - q.x * p.y;
+        }
+        if (!face.area && area2 <= 0) continue;
+        const d = { face, pts, depth: depth / pts.length };
+        if (face.group < 0) { floors.push(d); continue; }
+        let piece = pieces.get(face.group);
+        if (!piece) pieces.set(face.group, (piece = { faces: [], x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity, depth: -Infinity }));
+        piece.faces.push(d);
+        for (const p of pts) {
+          if (p.x < piece.x0) piece.x0 = p.x;
+          if (p.x > piece.x1) piece.x1 = p.x;
+          if (p.y < piece.y0) piece.y0 = p.y;
+          if (p.y > piece.y1) piece.y1 = p.y;
+        }
+        piece.depth = Math.max(piece.depth, d.depth);
+      }
+      floors.sort((a, b) => a.depth - b.depth);
+
+      // Order the objects: an edge from behind to in front for every two that cover each other on screen.
+      const ids = [...pieces.keys()];
+      const view = { x: sy, y: cy };
+      const after = new Map<number, number[]>(ids.map((id) => [id, []]));
+      const waiting = new Map<number, number>(ids.map((id) => [id, 0]));
+      for (let i = 0; i < ids.length; i++) {
+        const a = pieces.get(ids[i])!;
+        for (let j = i + 1; j < ids.length; j++) {
+          const b = pieces.get(ids[j])!;
+          if (a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0) continue;
+          let side = nearer(ids[i], ids[j], view);
+          if (!side) side = a.depth > b.depth ? -1 : 1;
+          const [back, front] = side > 0 ? [ids[i], ids[j]] : [ids[j], ids[i]];
+          after.get(back)!.push(front);
+          waiting.set(front, waiting.get(front)! + 1);
+        }
+      }
+      const order: number[] = [];
+      const ready = ids.filter((id) => waiting.get(id) === 0);
+      const done = new Set<number>();
+      while (order.length < ids.length) {
+        if (!ready.length) {
+          // A ring of objects each partly in front of the next: take the furthest and go on.
+          let pick = -1;
+          for (const id of ids) if (!done.has(id) && (pick < 0 || pieces.get(id)!.depth < pieces.get(pick)!.depth)) pick = id;
+          ready.push(pick);
+          waiting.set(pick, 0);
+        }
+        ready.sort((a, b) => pieces.get(b)!.depth - pieces.get(a)!.depth);
+        const id = ready.pop()!;
+        if (done.has(id)) continue;
+        done.add(id);
+        order.push(id);
+        for (const next of after.get(id)!) {
+          const left = waiting.get(next)! - 1;
+          waiting.set(next, left);
+          if (left === 0 && !done.has(next)) ready.push(next);
+        }
+      }
+
+      const fontSize = Math.max(9, Math.min(12, scale * 40));
+      const polygon = ({ face, pts }: Drawn) => {
+        const stroke = face.smooth ? face.color : face.area ? "var(--p-border)" : "var(--p-border-2)";
+        return `<polygon points="${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="${face.color}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>`;
+      };
+      let out = floors.map(polygon).join("");
+      for (const id of order) {
+        const piece = pieces.get(id)!;
+        piece.faces.sort((a, b) => a.depth - b.depth);
+        for (const d of piece.faces) out += polygon(d);
+        // Its label with it, so a wall in front covers it as it covers the table.
+        for (const { face } of piece.faces) {
+          if (!face.label) continue;
+          const [x, y, z, text] = face.label;
+          const at = project({ x, y, z });
+          const colour = face.fill === "green" ? "var(--p-text-on-green)" : "var(--p-text)";
+          out += `<text x="${at.x.toFixed(1)}" y="${at.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${colour}" font-size="${fontSize.toFixed(1)}" font-weight="600">${text}</text>`;
+        }
+      }
+      svg.innerHTML = out;
+    }
+
+    // ---- turning by itself, while on screen
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let heldUntil = 0;
+    let last = 0;
+    function frame(now: number) {
+      const dt = last ? Math.min(now - last, 64) : 0;
+      last = now;
+      if (!still.matches && !drag && !pinch && now > heldUntil) {
+        camera.yaw -= (SPIN * dt) / 1000;
+        dirty = true;
+      }
+      if (dirty) draw();
+      if (visible) requestAnimationFrame(frame);
+      else last = 0;
+    }
+    new IntersectionObserver(([entry]) => {
+      const was = visible;
+      visible = entry.isIntersecting;
+      if (visible && !was) requestAnimationFrame(frame);
+    }).observe(host);
+    new ResizeObserver(([entry]) => {
+      size = { width: entry.contentRect.width, height: entry.contentRect.height };
+      dirty = true;
+      if (!visible) draw();
+    }).observe(host);
+
+    // ---- taking hold of it (Dash's own gestures, without the wheel: the page keeps its scroll)
+    const pointers = new Map<number, { x: number; y: number }>();
+    let drag: { client: { x: number; y: number }; camera: Camera; pan: boolean; moved: boolean } | undefined;
+    let pinch: { distance: number; mid: { x: number; y: number }; camera: Camera } | undefined;
+    const hold = () => (heldUntil = performance.now() + RESUME_AFTER);
+
+    host.addEventListener("pointerdown", (e) => {
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      host.setPointerCapture?.(e.pointerId);
+      hold();
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, camera: { ...camera } };
+        drag = undefined;
+        return;
+      }
+      drag = { client: { x: e.clientX, y: e.clientY }, camera: { ...camera }, pan: e.shiftKey || e.button === 1, moved: false };
+    });
+    host.addEventListener("pointermove", (e) => {
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        camera = {
+          ...pinch.camera,
+          zoom: Math.min(Math.max(pinch.camera.zoom * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.distance), 0.6), 4),
+          pan: { x: pinch.camera.pan.x + mid.x - pinch.mid.x, y: pinch.camera.pan.y + mid.y - pinch.mid.y },
+        };
+        dirty = true;
+        hold();
+        return;
+      }
+      const d = drag;
+      if (!d) return;
+      const dx = e.clientX - d.client.x;
+      const dy = e.clientY - d.client.y;
+      if (Math.hypot(dx, dy) > 3) d.moved = true;
+      if (!d.moved) return;
+      if (d.pan) camera = { ...d.camera, pan: { x: d.camera.pan.x + dx, y: d.camera.pan.y + dy } };
+      else camera = { ...d.camera, yaw: d.camera.yaw - dx * 0.4, pitch: Math.min(Math.max(d.camera.pitch + dy * 0.3, MIN_PITCH), MAX_PITCH) };
+      dirty = true;
+      hold();
+      if (!visible) draw();
+    });
+    const end = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pinch && pointers.size < 2) pinch = undefined;
+      if (pointers.size === 0) drag = undefined;
+      hold();
+    };
+    host.addEventListener("pointerup", end);
+    host.addEventListener("pointercancel", end);
+    // Double-click/tap puts it back where it started.
+    host.addEventListener("dblclick", () => {
+      camera = { ...START, pan: { ...START.pan }, yaw: camera.yaw };
+      dirty = true;
+    });
+  }
+</script>

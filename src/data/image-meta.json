@@ -558,8 +558,8 @@
   ]
  },
  "/app_images/pos-restaurant/pos-floor-plan.webp": {
-  "w": 2560,
-  "h": 1600,
+  "w": 2880,
+  "h": 1800,
   "variants": [
    {
     "u": "/app_images/pos-restaurant/pos-floor-plan.w800.webp",
@@ -1267,6 +1267,60 @@
    },
    {
     "u": "/app_images/dash/dash-floor-editor.w2048.webp",
+    "w": 2048
+   }
+  ]
+ },
+ "/app_images/dash/dash-floor-3d.webp": {
+  "w": 2880,
+  "h": 1800,
+  "variants": [
+   {
+    "u": "/app_images/dash/dash-floor-3d.w800.webp",
+    "w": 800
+   },
+   {
+    "u": "/app_images/dash/dash-floor-3d.w1280.webp",
+    "w": 1280
+   },
+   {
+    "u": "/app_images/dash/dash-floor-3d.w2048.webp",
+    "w": 2048
+   }
+  ]
+ },
+ "/app_images/pos-restaurant/pos-bookings.webp": {
+  "w": 2880,
+  "h": 1800,
+  "variants": [
+   {
+    "u": "/app_images/pos-restaurant/pos-bookings.w800.webp",
+    "w": 800
+   },
+   {
+    "u": "/app_images/pos-restaurant/pos-bookings.w1280.webp",
+    "w": 1280
+   },
+   {
+    "u": "/app_images/pos-restaurant/pos-bookings.w2048.webp",
+    "w": 2048
+   }
+  ]
+ },
+ "/app_images/pos-restaurant/pos-booking-detail.webp": {
+  "w": 2880,
+  "h": 1800,
+  "variants": [
+   {
+    "u": "/app_images/pos-restaurant/pos-booking-detail.w800.webp",
+    "w": 800
+   },
+   {
+    "u": "/app_images/pos-restaurant/pos-booking-detail.w1280.webp",
+    "w": 1280
+   },
+   {
+    "u": "/app_images/pos-restaurant/pos-booking-detail.w2048.webp",
     "w": 2048
    }
   ]
