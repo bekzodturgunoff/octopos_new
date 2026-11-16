@@ -240,7 +240,7 @@ const links = [
 </style>
 
 <script>
-  import { applyLang, getLang, localizePath, type Lang } from "../data/i18n";
+  import { getLang, localizePath, type Lang } from "../data/i18n-core";
 
   /* ---------- theme ---------- */
   const THEME_KEY = "theme";
@@ -328,7 +328,10 @@ const links = [
   };
 
   const initial = getLang();
-  applyLang(initial);
+  // Translated pages are prerendered; the dictionary re-applies them (and the parts drawn in the
+  // browser). Uzbek pages are the page's own text, so they skip the download.
+  if (initial === "uz") document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: initial } }));
+  else void import("../data/i18n").then((m) => m.applyLang(initial));
   syncLangUI(initial);
 
   const closeMenu = () => {

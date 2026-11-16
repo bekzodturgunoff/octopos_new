@@ -2,11 +2,6 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import imageMeta from "./image-meta.json";
 
-export interface MetaRow {
-  label: string;
-  value: string;
-}
-
 export interface App {
   /** Folder name inside public/app_images/ */
   slug: string;
@@ -15,11 +10,8 @@ export interface App {
   name: string;
   /** Short type badge (index card + meta) */
   tur: string;
-  /** Index card meta line (devices) */
-  devices: string;
   /** Uzbek one-liner shown under the app title */
   desc: string;
-  meta: MetaRow[];
   /** Uzbek feature bullets for the home page (4–5 per app) */
   features: string[];
   /** Uzbek caption per screenshot, keyed by filename base (no extension) */
@@ -39,7 +31,6 @@ export const apps: App[] = [
     no: "01",
     name: "RestaurantPOS",
     tur: "Restoran POS",
-    devices: "Planshet · Kassa",
     desc: "Real vaqt rejimidagi zal rejasi, soniyalarda buyurtma qabul qilish, hisobni bo'lib to'lash va qat'iy kassa nazorati. Planshet va monobloklar uchun.",
     order: [
       "main",
@@ -108,22 +99,12 @@ export const apps: App[] = [
       "Screen Shot 2026-10-08 at 7.14.52 PM": "Ilovaning qo'shimcha ekrani",
       "Screen Shot 2026-10-08 at 7.15.10 PM": "Ilovaning qo'shimcha ekrani",
     },
-    meta: [
-      { label: "Tur", value: "Restoran POS" },
-      { label: "Qurilmalar", value: "Planshet · Monoblok · Kassa" },
-      { label: "Oflayn", value: "Ha — Lokal Server" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "Payme · Click" },
-      { label: "Chiqim", value: "ESC/POS · Kassa tortmasi" },
-      { label: "Yordam", value: "Telegram" },
-    ],
   },
   {
     slug: "pos-market",
     no: "02",
     name: "MarketPOS",
     tur: "Market POS",
-    devices: "Planshet · Kassa",
     desc: "Bozor va do'konlar uchun MarketPOS: buyurtmalar, cheklar va yetkazib berishni boshqarish. Restoran POS imkoniyatlariga qo'shimcha ravishda katta savdo hajmi uchun funksiyalar.",
     order: ["orders", "checkout", "delivery", "notifications", "settings"],
     features: [
@@ -143,22 +124,12 @@ export const apps: App[] = [
       "pos-market-notifications": "Yangi buyurtma bildirishnomalari",
       "pos-market-settings": "Do'kon sozlamalari",
     },
-    meta: [
-      { label: "Tur", value: "Market POS" },
-      { label: "Qurilmalar", value: "Planshet · Monoblok · Kassa" },
-      { label: "Oflayn", value: "Ha — Lokal Server" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "Payme · Click" },
-      { label: "Chiqim", value: "Chek · Yetkazib Berish" },
-      { label: "Yordam", value: "Telegram" },
-    ],
   },
   {
     slug: "dash",
     no: "03",
     name: "Dash",
     tur: "Boshqaruv",
-    devices: "Web · iOS · Android",
     desc: "Daromad, xarajatlar, marja, ombor qoldig'i va bir nechta filial bo'yicha real vaqt rejimidagi chuqur tahlil.",
     // Real Dash screenshots (a client's account, restaurant name shown as "Bonet",
     // staff and customer names replaced). The home screen is the hero (DashHero).
@@ -229,22 +200,12 @@ export const apps: App[] = [
       "dash-floor-editor": "Joy rejasi: qavatlar, xonalar, stollar va stol QR kodi",
       "dash-floor-3d": "Joy rejasining 3D ko'rinishi",
     },
-    meta: [
-      { label: "Tur", value: "Tahlil Paneli" },
-      { label: "Qurilmalar", value: "Mac · PC · Telefon" },
-      { label: "Oflayn", value: "Cloud — Real Vaqt" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "Excel · API" },
-      { label: "Chiqim", value: "Onlayn Hisobot" },
-      { label: "Yordam", value: "Telegram" },
-    ],
   },
   {
     slug: "kitchen",
     no: "04",
     name: "Kitchen",
     tur: "KDS Tizimi",
-    devices: "TV · Planshet",
     desc: "Qog'ozsiz aqlli oshxona. Taomlarni stansiyalar (bar, gril, sovuq sex) bo'yicha saralash va tayyorlash vaqtini nazorat qilish.",
     order: [
       "active-orders",
@@ -254,15 +215,6 @@ export const apps: App[] = [
       "stop-list",
       "more-settings",
       "more",
-    ],
-    meta: [
-      { label: "Tur", value: "Oshxona Ekrani" },
-      { label: "Qurilmalar", value: "TV · Planshet · Monoblok" },
-      { label: "Oflayn", value: "Ha — Lokal Server" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "RestaurantPOS · Order" },
-      { label: "Chiqim", value: "Qog'oz Cheksiz" },
-      { label: "Yordam", value: "Telegram" },
     ],
     features: [
       "Stansiyalar bo'yicha real vaqt rejimidagi buyurtmalar paneli",
@@ -286,18 +238,8 @@ export const apps: App[] = [
     no: "05",
     name: "Display",
     tur: "ODS Ekran",
-    devices: "Smart TV · HDMI",
     desc: "Mehmonlar va kuryerlar uchun zal ekranida tayyor buyurtmalar raqamlarini katta shrift va ovozli chaqiriq bilan ko'rsatish.",
     order: ["settings"],
-    meta: [
-      { label: "Tur", value: "Berish ekrani" },
-      { label: "Qurilmalar", value: "Smart TV · HDMI · Kiosk" },
-      { label: "Oflayn", value: "Ha — Lokal Server" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "RestaurantPOS · Oshxona" },
-      { label: "Chiqim", value: "Full HD · 4K" },
-      { label: "Yordam", value: "Telegram" },
-    ],
     features: [
       "Tayyor buyurtmalar raqamlarini katta shrift bilan ko'rsatish",
       "Buyurtma tayyor bo'lganda ovozli signal va yashil chegara",
@@ -315,17 +257,7 @@ export const apps: App[] = [
     no: "06",
     name: "Order",
     tur: "QR Menyu",
-    devices: "Telefon · QR",
     desc: "Ilova o'rnatmasdan, stol ustidagi QR-kod orqali taomlarni fotosuratlari bilan ko'rish, savatga qo'shish va darhol to'lash.",
-    meta: [
-      { label: "Tur", value: "QR Stol Menyusi" },
-      { label: "Qurilmalar", value: "Telefon · Planshet" },
-      { label: "Oflayn", value: "Ha — Lokal Server" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "RestaurantPOS · Payme" },
-      { label: "Chiqim", value: "Stol QR Kodlari" },
-      { label: "Yordam", value: "Telegram" },
-    ],
     features: [
       "QR-kod — ilovasiz, to'g'ridan-to'g'ri brauzerda",
       "Ofitsiantni chaqirish, hisob so'rash va fikr bildirish",
@@ -339,7 +271,6 @@ export const apps: App[] = [
     no: "07",
     name: "Store",
     tur: "Veb-Do'kon",
-    devices: "Web · PC",
     desc: "O'z domeningiz va brendingiz ostida ishlaydigan tezkor veb-sayt. Buyurtmalar to'g'ridan-to'g'ri umumiy kassaga integratsiyalanadi.",
     // Gallery: yeah.uz, a live shop on the Octopos storefront (market template).
     order: ["hero", "catalog", "product", "mobile", "dark"],
@@ -359,31 +290,15 @@ export const apps: App[] = [
       "website-mobile": "Telefondagi ko'rinish",
       "website-dark": "Tungi rejim",
     },
-    meta: [
-      { label: "Tur", value: "Veb-Sayt + Do'kon" },
-      { label: "Qurilmalar", value: "Brauzer · Mobil" },
-      { label: "Oflayn", value: "Cloud — Onlayn" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Integratsiya", value: "Payme · Click" },
-      { label: "Chiqim", value: "SEO · Domen · Brend" },
-      { label: "Yordam", value: "Telegram" },
-    ],
   },
   {
     slug: "dispatch",
     no: "08",
     name: "Dispatch",
     tur: "Logistika",
-    devices: "Planshet · Web",
     soon: true,
     // Capabilities as built in kdsx-pos-v2 (dispatch route, delivery panel, inbox), not plans.
     desc: "Yetkazib berish buyurtmalarini o'z kuryerlaringizga bering: tayinlang yoki ishni taklif qiling, kuryerlar javobini Xabarlarda ko'ring.",
-    meta: [
-      { label: "Tur", value: "Kuryer Boshqaruvi" },
-      { label: "Qurilmalar", value: "Planshet · Web" },
-      { label: "Tillar", value: "O'zbek · Rus · Ingliz" },
-      { label: "Yordam", value: "Telegram" },
-    ],
     features: [
       "Yetkazib berish buyurtmasiga kuryer tayinlash yoki almashtirish",
       "Ishni barcha kuryerlarga yoki tanlanganlarga taklif qilish",

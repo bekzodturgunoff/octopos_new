@@ -139,7 +139,10 @@ const trialAPIBaseURL =
 </div>
 
 <script>
-  import { STRINGS, getLang, type Lang } from "../data/i18n";
+  import { getLang, loadStrings, type Dict, type Lang } from "../data/i18n-core";
+
+  let STRINGS: Record<string, Dict> = {};
+  void loadStrings().then((s) => (STRINGS = s));
 
   const UZ: Record<string, string> = {
     "wizard.startTrial": "Sinovni boshlash",

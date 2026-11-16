@@ -34,11 +34,12 @@ const contacts = [
   { href: "tel:+998501886669", label: "+998 50 188 66 69" },
   { href: "mailto:support@octopos.uz", label: "support@octopos.uz" },
 ];
-const pay = [
+const pay: { src: string; alt: string; w: number; name?: string }[] = [
   { src: "/payments/payme.webp", alt: "Payme", w: 56 },
   // The footer is always the dark band: Click's white-lettered artwork.
   { src: "/payments/click-dark.svg", alt: "Click", w: 70 },
-  { src: "/payments/dodo-payments.webp", alt: "Dodo Payments", w: 45 },
+  // A square mark with no wordmark of its own, so its name is set beside it.
+  { src: "/payments/dodo-payments.webp", alt: "Dodo Payments", w: 22, name: "Dodo Payments" },
 ];
 const legal: { href: string; key: string; uz: string }[] = [];
 const social: { href: string; label: string }[] = [];
@@ -94,9 +95,16 @@ const link =
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
         <span class="font-geist text-[14px] text-muted" data-i18n="ft.payments">To'lov usullari</span>
         {/* Brand marks in their own colours, straight on the dark band. */}
-        {pay.map((l) => (
-          <img src={l.src} alt={l.alt} class="h-[22px] w-auto" width={Math.round((l.w * 22) / 18)} height="22" loading="lazy" decoding="async" />
-        ))}
+        {pay.map((l) =>
+          l.name ? (
+            <span class="flex items-center gap-2 font-geist text-[14px] font-medium text-ink">
+              <img src={l.src} alt="" class="h-[22px] w-[22px]" width="22" height="22" loading="lazy" decoding="async" />
+              {l.name}
+            </span>
+          ) : (
+            <img src={l.src} alt={l.alt} class="h-[22px] w-auto" width={Math.round((l.w * 22) / 18)} height="22" loading="lazy" decoding="async" />
+          ),
+        )}
       </div>
 
       {(legal.length > 0 || social.length > 0) && (

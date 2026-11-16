@@ -25,7 +25,7 @@ import Footer from "../components/Footer.astro";
 <script>
   // One 404.html answers every unknown URL, so /en/… and /ru/… misses get the
   // home link in their own language (the text is translated by TopNav's applyLang).
-  import { getLang, localizePath } from "../data/i18n";
+  import { getLang, localizePath } from "../data/i18n-core";
   const lang = getLang();
   document.querySelectorAll<HTMLAnchorElement>("a[data-nf-local]").forEach((a) => {
     a.href = localizePath(lang, a.getAttribute("href") ?? "/");

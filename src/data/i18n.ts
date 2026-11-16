@@ -9,21 +9,11 @@
  * Attribute translations: `data-i18n-attr="aria-label:key,alt:key2"` (comma-separated; both translators split on commas).
  */
 
-export const LANGS = [
-  { code: "uz", native: "O'zbekcha" },
-  { code: "en", native: "English" },
-  { code: "ru", native: "Русский" },
-  { code: "ko", native: "한국어" },
-  { code: "tr", native: "Türkçe" },
-] as const;
 
-export type Lang = (typeof LANGS)[number]["code"];
-export type Dict = Partial<Record<Lang, string>>;
 
-/** All route locales. `uz` is the default and lives at the site root. */
-export const LOCALES = ["uz", "en", "ru", "ko", "tr"] as const;
-/** Locales that get a URL prefix (`/en`, `/ru`, `/ko`, `/tr`). */
-export const PREFIXED_LOCALES = ["en", "ru", "ko", "tr"] as const;
+
+import { LANGS, LOCALES, PREFIXED_LOCALES, getLang, isLang, localizePath, setLang, type Dict, type Lang } from "./i18n-core";
+export { LANGS, LOCALES, PREFIXED_LOCALES, getLang, isLang, localizePath, setLang, type Dict, type Lang };
 
 export const STRINGS: Record<string, Dict> = {
   /* ---------- top nav ---------- */
@@ -530,12 +520,6 @@ export const STRINGS: Record<string, Dict> = {
     ko: "POS, 주방 디스플레이, QR 메뉴, 온라인 스토어, 배달까지 하나의 시스템으로. 재고, 회계 영수증, 리포트도 함께 들어 있습니다. 인터넷이 끊겨도 판매는 멈추지 않습니다.",
     tr: "Kasa, mutfak ekranı, QR menü, online mağaza ve teslimat tek sistemde. Stok, mali fişler ve raporlar da burada. İnternet kesilse bile satış durmaz.",
   },
-  "hero.cta": {
-    en: "Try it free →",
-    ru: "Попробовать бесплатно →",
-    ko: "무료로 시작하기 →",
-    tr: "Ücretsiz dene →",
-  },
 
   /* ---------- apps section / apps index ---------- */
   "apps.body": {
@@ -627,12 +611,6 @@ export const STRINGS: Record<string, Dict> = {
     ru: "Все приложения →",
     ko: "모든 앱 보기 →",
     tr: "Tüm uygulamalar →",
-  },
-  "imgCount": {
-    en: "{n} images",
-    ru: "{n} изображений",
-    ko: "{n}개 이미지",
-    tr: "{n} görsel",
   },
   "imgPending": {
     en: "Screenshots coming soon",
@@ -1117,23 +1095,12 @@ export const STRINGS: Record<string, Dict> = {
     tr: "Katları, odaları, duvarları ve masaları Dash'te bir kez çizin. Kasada aynı plan açılır: dolu masalar hemen göze çarpar, rezervasyonlar ve masa QR kodları bu plana bağlı.",
   },
   "plan3d.hint": { en: "Drag to turn it", ru: "Потяните, чтобы повернуть", ko: "드래그해서 돌려 보세요", tr: "Döndürmek için sürükleyin" },
-  "plan3d.schemes": { en: "Color scheme", ru: "Цветовая схема", ko: "색상 구성", tr: "Renk düzeni" },
-  "plan3d.scheme.default": { en: "Default", ru: "По умолчанию", ko: "기본", tr: "Varsayılan" },
-  "plan3d.scheme.blue": { en: "Blue", ru: "Синий", ko: "파란색", tr: "Mavi" },
-  "plan3d.scheme.indigo": { en: "Indigo", ru: "Индиго", ko: "남색", tr: "Çivit" },
-  "plan3d.scheme.coral": { en: "Coral", ru: "Коралловый", ko: "코랄", tr: "Mercan" },
-  "plan3d.scheme.rose": { en: "Rose", ru: "Розовый", ko: "로즈", tr: "Gül" },
-  "plan3d.scheme.violet": { en: "Violet", ru: "Фиолетовый", ko: "바이올렛", tr: "Menekşe" },
-  "plan3d.scheme.teal": { en: "Teal", ru: "Бирюзовый", ko: "틸", tr: "Deniz yeşili" },
-  "plan3d.scheme.volt": { en: "Volt", ru: "Вольт", ko: "볼트", tr: "Volt" },
-  "plan3d.scheme.sunglow": { en: "Sunglow", ru: "Санглоу", ko: "선글로우", tr: "Sunglow" },
-  "plan3d.scheme.hotline": { en: "Hotline", ru: "Хотлайн", ko: "핫라인", tr: "Hotline" },
-  "plan3d.scheme.cobalt": { en: "Cobalt", ru: "Кобальтовый", ko: "코발트", tr: "Kobalt" },
+  "plan3d.tap": { en: "Tap to turn it", ru: "Нажмите, чтобы вращать", ko: "탭해서 돌려 보세요", tr: "Döndürmek için dokunun" },
+  "plan3d.done": { en: "Done", ru: "Готово", ko: "완료", tr: "Tamam" },
   "plan3d.aria": { en: "Site plan in 3D", ru: "План заведения в 3D", ko: "매장 배치도 3D", tr: "Mekân planı 3D" },
   "app.whatItDoes": { en: "What it does", ru: "Что умеет", ko: "주요 기능", tr: "Neler yapar" },
   "app.screens": { en: "Screens", ru: "Экраны", ko: "화면", tr: "Ekranlar" },
   "app.soon": { en: "Coming soon", ru: "Скоро", ko: "출시 예정", tr: "Yakında" },
-  "v.Planshet · Web": { en: "Tablet · Web", ru: "Планшет · Веб", ko: "태블릿 · 웹", tr: "Tablet · Web" },
 
 
   /* ---------- detail page ---------- */
@@ -1167,12 +1134,6 @@ export const STRINGS: Record<string, Dict> = {
     ko: "사양",
     tr: "Özellikler",
   },
-  "common.showAllPhotos": {
-    en: "Show all screenshots",
-    ru: "Показать все скриншоты",
-    ko: "스크린샷 모두 보기",
-    tr: "Tüm ekran görüntüleri",
-  },
   "theme.toggle": {
     en: "Theme",
     ru: "Тема",
@@ -1193,38 +1154,6 @@ export const STRINGS: Record<string, Dict> = {
   },
 
   /* ---------- meta labels ---------- */
-  "meta.Tur": { en: "Type", ru: "Тип", ko: "유형", tr: "Tür" },
-  "meta.Qurilmalar": {
-    en: "Devices",
-    ru: "Устройства",
-    ko: "기기",
-    tr: "Cihazlar",
-  },
-  "meta.Oflayn": {
-    en: "Offline",
-    ru: "Офлайн",
-    ko: "오프라인",
-    tr: "Çevrimdışı",
-  },
-  "meta.Tillar": {
-    en: "Languages",
-    ru: "Языки",
-    ko: "언어",
-    tr: "Diller",
-  },
-  "meta.Integratsiya": {
-    en: "Integrations",
-    ru: "Интеграции",
-    ko: "연동",
-    tr: "Entegrasyonlar",
-  },
-  "meta.Chiqim": { en: "Output", ru: "Вывод", ko: "출력", tr: "Çıktı" },
-  "meta.Yordam": {
-    en: "Support",
-    ru: "Поддержка",
-    ko: "지원",
-    tr: "Destek",
-  },
 
   /* ---------- meta values (translated only; brand names stay as-is) ---------- */
   "v.Restoran POS": {
@@ -1238,162 +1167,6 @@ export const STRINGS: Record<string, Dict> = {
     ru: "POS для магазина",
     ko: "마켓 POS",
     tr: "Market POS",
-  },
-  "v.Tahlil Paneli": {
-    en: "Analytics panel",
-    ru: "Аналитическая панель",
-    ko: "분석 패널",
-    tr: "Analiz paneli",
-  },
-  "v.Oshxona Ekrani": {
-    en: "Kitchen display",
-    ru: "Экран кухни",
-    ko: "키친 디스플레이",
-    tr: "Mutfak ekranı",
-  },
-  "v.Berish ekrani": {
-    en: "Pickup screen",
-    ru: "Экран выдачи",
-    ko: "수령 화면",
-    tr: "Teslim ekranı",
-  },
-  "v.QR Stol Menyusi": {
-    en: "QR table menu",
-    ru: "QR-меню стола",
-    ko: "테이블 QR 메뉴",
-    tr: "Masa QR menüsü",
-  },
-  "v.Veb-Sayt + Do'kon": {
-    en: "Website + store",
-    ru: "Сайт + магазин",
-    ko: "웹사이트 + 스토어",
-    tr: "Web sitesi + mağaza",
-  },
-  "v.Kuryer Boshqaruvi": {
-    en: "Courier management",
-    ru: "Управление курьерами",
-    ko: "쿠리어 관리",
-    tr: "Kurye yönetimi",
-  },
-  "v.Ha — Lokal Server": {
-    en: "Yes — local server",
-    ru: "Да — локальный сервер",
-    ko: "예 — 로컬 서버",
-    tr: "Evet — yerel sunucu",
-  },
-  "v.Cloud — Real Vaqt": {
-    en: "Cloud — real time",
-    ru: "Облако — реальное время",
-    ko: "클라우드 — 실시간",
-    tr: "Bulut — gerçek zamanlı",
-  },
-  "v.GPS — Real Vaqt": {
-    en: "GPS — real time",
-    ru: "GPS — реальное время",
-    ko: "GPS — 실시간",
-    tr: "GPS — gerçek zamanlı",
-  },
-  "v.Cloud — Onlayn": {
-    en: "Cloud — Online",
-    ru: "Облако — онлайн",
-    ko: "클라우드 — 온라인",
-    tr: "Bulut — Çevrimiçi",
-  },
-  "v.O'zbek · Rus · Ingliz": {
-    en: "Uzbek · Russian · English",
-    ru: "Узбекский · Русский · Английский",
-    ko: "우즈벡어 · 러시아어 · 영어",
-    tr: "Özbekçe · Rusça · İngilizce",
-  },
-  "v.Planshet · Monoblok · Kassa": {
-    en: "Tablet · All-in-one · POS",
-    ru: "Планшет · Моноблок · POS",
-    ko: "태블릿 · 올인원 · POS",
-    tr: "Tablet · Hepsi bir arada · POS",
-  },
-  "v.Mac · PC · Telefon": {
-    en: "Mac · PC · Phone",
-    ru: "Mac · PC · Телефон",
-    ko: "Mac · PC · 전화",
-    tr: "Mac · PC · Telefon",
-  },
-  "v.TV · Planshet · Monoblok": {
-    en: "TV · Tablet · All-in-one",
-    ru: "TV · Планшет · Моноблок",
-    ko: "TV · 태블릿 · 올인원",
-    tr: "TV · Tablet · Hepsi bir arada",
-  },
-  "v.Smart TV · HDMI · Kiosk": {
-    en: "Smart TV · HDMI · Kiosk",
-    ru: "Smart TV · HDMI · Киоск",
-    ko: "스마트 TV · HDMI · 키오스크",
-    tr: "Akıllı TV · HDMI · Kiosk",
-  },
-  "v.Telefon · Planshet": {
-    en: "Phone · Tablet",
-    ru: "Телефон · Планшет",
-    ko: "전화 · 태블릿",
-    tr: "Telefon · Tablet",
-  },
-  "v.Brauzer · Mobil": {
-    en: "Browser · Mobile",
-    ru: "Браузер · Мобильный",
-    ko: "브라우저 · 모바일",
-    tr: "Tarayıcı · Mobil",
-  },
-  "v.Telefon · Web": {
-    en: "Phone · Web",
-    ru: "Телефон · Web",
-    ko: "전화 · 웹",
-    tr: "Telefon · Web",
-  },
-  "v.ESC/POS · Kassa Chog'i": {
-    en: "ESC/POS · Cash drawer",
-    ru: "ESC/POS · Денежный ящик",
-    ko: "ESC/POS · 현금 서랍",
-    tr: "ESC/POS · Kasa çekmecesi",
-  },
-  "v.Chek · Yetkazib Berish": {
-    en: "Receipt · Delivery",
-    ru: "Чек · Доставка",
-    ko: "영수증 · 배달",
-    tr: "Fiş · Teslimat",
-  },
-  "v.Onlayn Hisobot": {
-    en: "Online reports",
-    ru: "Онлайн-отчёты",
-    ko: "온라인 리포트",
-    tr: "Çevrimiçi raporlar",
-  },
-  "v.Stol QR Kodlari": {
-    en: "Table QR codes",
-    ru: "QR-коды столов",
-    ko: "테이블 QR 코드",
-    tr: "Masa QR kodları",
-  },
-  "v.SEO · Domen · Brend": {
-    en: "SEO · Domain · Brand",
-    ru: "SEO · Домен · Бренд",
-    ko: "SEO · 도메인 · 브랜드",
-    tr: "SEO · Alan adı · Marka",
-  },
-  "v.Yo'nalish · Statistika": {
-    en: "Routes · Statistics",
-    ru: "Маршруты · Статистика",
-    ko: "경로 · 통계",
-    tr: "Rotalar · İstatistikler",
-  },
-  "v.Qog'oz Cheksiz": {
-    en: "Paperless",
-    ru: "Без бумаги",
-    ko: "종이 없음",
-    tr: "Kağıtsız",
-  },
-  "v.RestaurantPOS · Oshxona": {
-    en: "RestaurantPOS · Kitchen",
-    ru: "RestaurantPOS · Кухня",
-    ko: "RestaurantPOS · 주방",
-    tr: "RestaurantPOS · Mutfak",
   },
 
   /* ---------- frame notes (screenshots) ---------- */
@@ -2700,12 +2473,6 @@ export const STRINGS: Record<string, Dict> = {
   "v.Logistika": { en: "Logistics", ru: "Логистика", ko: "물류", tr: "Lojistik" },
 
   /* ---------- meta values (after claim cleanup) ---------- */
-  "v.Payme · Click": { en: "Payme · Click", ru: "Payme · Click", ko: "Payme · Click", tr: "Payme · Click" },
-  "v.Telegram": { en: "Telegram", ru: "Telegram", ko: "Telegram", tr: "Telegram" },
-  "v.RestaurantPOS · Order": { en: "RestaurantPOS · Order", ru: "RestaurantPOS · Order", ko: "RestaurantPOS · Order", tr: "RestaurantPOS · Order" },
-  "v.RestaurantPOS · Payme": { en: "RestaurantPOS · Payme", ru: "RestaurantPOS · Payme", ko: "RestaurantPOS · Payme", tr: "RestaurantPOS · Payme" },
-  "v.Telegram · Maps API": { en: "Telegram · Maps API", ru: "Telegram · Maps API", ko: "Telegram · Maps API", tr: "Telegram · Maps API" },
-  "v.Full HD · 4K": { en: "Full HD · 4K", ru: "Full HD · 4K", ko: "Full HD · 4K", tr: "Full HD · 4K" },
 
   /* ---------- start-free wizard ---------- */
   "wizard.title": {
@@ -2933,42 +2700,9 @@ export const STRINGS: Record<string, Dict> = {
 
 /* ---------------- runtime ---------------- */
 
-export function isLang(v: unknown): v is Lang {
-  return (
-    typeof v === "string" &&
-    LANGS.some((l) => l.code === v)
-  );
-}
 
-/** Current locale is decided by the URL path (`/en/...`), so each language
- *  is a real, crawlable URL. Uzbek is the default at the site root. */
-export function getLang(): Lang {
-  try {
-    const seg = location.pathname.split("/")[1] ?? "";
-    if ((PREFIXED_LOCALES as readonly string[]).includes(seg)) return seg as Lang;
-  } catch (_) {}
-  return "uz";
-}
 
-/** Build the URL for `lang` from any current path (strips an existing
- *  locale prefix first). Used by the language switcher for navigation. */
-export function localizePath(lang: Lang, pathname?: string): string {
-  let p = pathname ?? "/";
-  if (typeof location !== "undefined" && pathname === undefined) {
-    p = location.pathname;
-  }
-  const parts = p.split("/");
-  if ((LOCALES as readonly string[]).includes(parts[1] ?? "")) parts.splice(1, 1);
-  const rest = parts.join("/") || "/";
-  if (lang === "uz") return rest.startsWith("/") ? rest : `/${rest}`;
-  return `/${lang}${rest.startsWith("/") ? rest : `/${rest}`}`;
-}
 
-export function setLang(l: Lang): void {
-  try {
-    localStorage.setItem("lang", l);
-  } catch (_) {}
-}
 
 /** Translation lookup. With one arg uses the current client language
  *  (falls back to null → caller keeps the server-rendered Uzbek text). */

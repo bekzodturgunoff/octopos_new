@@ -5,217 +5,21 @@
  * floors), the same shading and painter's order, drawn into SVG the same way. Only the buttons
  * around it are left out, and it turns slowly by itself until someone takes hold of it.
  *
- * Faces are built here at build time from src/data/floor-plan.ts; the script below only projects,
- * sorts and draws them. Coloured from the Octopos palette and following the page's theme (not inverted).
+ * Faces are built in the browser from src/data/floor-plan.ts by src/lib/plan3d.ts (a few KB of
+ * plan instead of ~100 KB of faces in the HTML); the script below projects, sorts and draws them. Coloured from the Octopos palette and following the page's theme (not inverted).
  *
  * Drag turns it (sideways) and tilts it (up and down); Shift-drag moves it; a pinch comes closer.
  * On a touchscreen a vertical swipe still scrolls the page.
  */
-import { floorPlan, type PlanNode } from "../data/floor-plan";
-
-type Point = { x: number; y: number };
-type Vec3 = Point & { z: number };
-type Fill = "floor" | "outdoor" | "staff" | "obj" | "seat" | "other" | "plant" | "wall" | "leg" | "green";
-type Face = { points: Vec3[]; fill: Fill; shade: number; area: boolean; smooth?: boolean; label?: { at: Vec3; text: string } };
-
-const ROUND_SIDES = 28;
-const DEFAULT_HEIGHT = 75;
-const DEFAULT_WALL_HEIGHT = 280;
-const AREAS = new Set(["room", "outdoor", "staffArea"]);
-const OCCUPIABLE = new Set(["table", "roundTable", "tapchan", "booth", "sofa", "barSeat"]);
-const TOPS: Partial<Record<PlanNode["type"], number>> = { table: 4, roundTable: 4, barSeat: 6 };
-const LEG = 6;
-const LEG_INSET = 6;
-
-const byID = new Map(floorPlan.map((n) => [n.id, n]));
-function originOf(node: PlanNode): Point {
-  let x = node.geometry.x ?? 0;
-  let y = node.geometry.y ?? 0;
-  let parent = node.parentID ? byID.get(node.parentID) : undefined;
-  while (parent) {
-    x += parent.geometry.x ?? 0;
-    y += parent.geometry.y ?? 0;
-    parent = parent.parentID ? byID.get(parent.parentID) : undefined;
-  }
-  return { x, y };
-}
-function rotatePoint(p: Point, origin: Point, degrees: number): Point {
-  if (!degrees) return p;
-  const r = (degrees * Math.PI) / 180;
-  const dx = p.x - origin.x;
-  const dy = p.y - origin.y;
-  return { x: origin.x + dx * Math.cos(r) - dy * Math.sin(r), y: origin.y + dx * Math.sin(r) + dy * Math.cos(r) };
-}
-function ring(width: number, depth: number): Point[] {
-  return Array.from({ length: ROUND_SIDES }, (_, i) => {
-    const a = (i / ROUND_SIDES) * Math.PI * 2;
-    return { x: width / 2 + (Math.cos(a) * width) / 2, y: depth / 2 + (Math.sin(a) * depth) / 2 };
-  });
-}
-function prism(outline: Point[], bottom: number, top: number, fill: Fill): Face[] {
-  const turning = outline.reduce((sum, p, i) => {
-    const q = outline[(i + 1) % outline.length];
-    return sum + (p.x * q.y - q.x * p.y);
-  }, 0);
-  const footprint = turning < 0 ? [...outline].reverse() : outline;
-  const faces: Face[] = [{ points: footprint.map((p) => ({ ...p, z: top })), fill, shade: 1, area: false }];
-  footprint.forEach((p, i) => {
-    const q = footprint[(i + 1) % footprint.length];
-    faces.push({
-      points: [{ ...p, z: bottom }, { ...q, z: bottom }, { ...q, z: top }, { ...p, z: top }],
-      fill,
-      shade: Math.abs(q.x - p.x) > Math.abs(q.y - p.y) ? 0.82 : 0.7,
-      area: false,
-      smooth: footprint.length > 8,
-    });
-  });
-  return faces;
-}
-function furniture(node: PlanNode, footprint: Point[], at: (x: number, y: number) => Point, bottom: number, top: number, fill: Fill): Face[] | undefined {
-  const thickness = TOPS[node.type];
-  const g = node.geometry;
-  if (!thickness || (g.shape !== "rect" && g.shape !== "ellipse") || top - thickness <= bottom) return undefined;
-  const w = g.width ?? 0;
-  const d = g.depth ?? 0;
-  const under = top - thickness;
-  const lid = prism(footprint, under, top, fill);
-  if (g.shape === "ellipse" || node.type === "barSeat") {
-    const r = Math.max(3, Math.min(w, d) / 10);
-    const post = ring(r * 2, r * 2).map((p) => at(w / 2 - r + p.x, d / 2 - r + p.y));
-    return [...lid, ...prism(post, bottom, under, "leg")];
-  }
-  const corners = [[LEG_INSET, LEG_INSET], [w - LEG_INSET - LEG, LEG_INSET], [w - LEG_INSET - LEG, d - LEG_INSET - LEG], [LEG_INSET, d - LEG_INSET - LEG]];
-  const legs = corners.flatMap(([x, y]) => prism([at(x, y), at(x + LEG, y), at(x + LEG, y + LEG), at(x, y + LEG)], bottom, under, "leg"));
-  return [...lid, ...legs];
-}
-function facesOf(node: PlanNode): Face[] {
-  const g = node.geometry;
-  const origin = originOf(node);
-  const at = (x: number, y: number): Point => rotatePoint({ x: origin.x + x, y: origin.y + y }, origin, g.rotation ?? 0);
-  const area = AREAS.has(node.type);
-  // Each kind of floor its own tone (hall, terrace, kitchen), as the POS shows them; busy tables lime.
-  const fill: Fill = area
-    ? node.type === "outdoor" ? "outdoor" : node.type === "staffArea" ? "staff" : "floor"
-    : OCCUPIABLE.has(node.type)
-      ? node.color === "green" ? "green" : node.type === "sofa" || node.type === "booth" ? "seat" : "obj"
-      : node.type === "plant" ? "plant" : node.type === "pillar" ? "wall" : "other";
-  if (area) {
-    const outline = [at(0, 0), at(g.width ?? 0, 0), at(g.width ?? 0, g.depth ?? 0), at(0, g.depth ?? 0)];
-    return [{ points: outline.map((p) => ({ ...p, z: 0 })), fill, shade: 1, area: true }];
-  }
-  if (g.shape === "line") {
-    const height = g.height || DEFAULT_WALL_HEIGHT;
-    const half = (g.thickness || 10) / 2;
-    const points = (g.points ?? []).map(([x, y]) => at(x, y));
-    return points.slice(1).flatMap((q, i) => {
-      const p = points[i];
-      const length = Math.hypot(q.x - p.x, q.y - p.y) || 1;
-      const nx = (-(q.y - p.y) / length) * half;
-      const ny = ((q.x - p.x) / length) * half;
-      return prism([{ x: p.x + nx, y: p.y + ny }, { x: q.x + nx, y: q.y + ny }, { x: q.x - nx, y: q.y - ny }, { x: p.x - nx, y: p.y - ny }], 0, height, "wall");
-    });
-  }
-  const height = g.height || DEFAULT_HEIGHT;
-  const footprint = g.shape === "ellipse" ? ring(g.width ?? 0, g.depth ?? 0).map((p) => at(p.x, p.y)) : [at(0, 0), at(g.width ?? 0, 0), at(g.width ?? 0, g.depth ?? 0), at(0, g.depth ?? 0)];
-  const faces = furniture(node, footprint, at, 0, height, fill) ?? prism(footprint, 0, height, fill);
-  const middle = footprint.reduce((m, p) => ({ x: m.x + p.x / footprint.length, y: m.y + p.y / footprint.length }), { x: 0, y: 0 });
-  if (node.label) faces[0].label = { at: { ...middle, z: height }, text: node.label };
-  return faces;
-}
 
 /**
- * What gets ordered as one piece, with the footprint it stands on. Dash orders single faces by their
- * average depth, which lets a long wall's middle decide for a table at its near end; here whole
- * objects are ordered by which side of a line between their footprints the camera is on.
- * A wall is one piece per run, so each run is ordered on its own.
- */
-type Group = Point[];
-const groups: Group[] = [];
-const faces: (Face & { group: number })[] = [];
-const octagon = (node: PlanNode) => {
-  const g = node.geometry;
-  const o = originOf(node);
-  return Array.from({ length: 8 }, (_, i) => {
-    const a = (i / 8) * Math.PI * 2;
-    // Circumscribed, so the octagon holds the whole ellipse.
-    const k = 1 / Math.cos(Math.PI / 8);
-    return rotatePoint({ x: o.x + (g.width ?? 0) / 2 + (Math.cos(a) * (g.width ?? 0) * k) / 2, y: o.y + (g.depth ?? 0) / 2 + (Math.sin(a) * (g.depth ?? 0) * k) / 2 }, o, g.rotation ?? 0);
-  });
-};
-/** Inside a wall's thickness: a window, or a door set into a wall rather than across a gap. Never seen in 3D. */
-const inWall = (node: PlanNode) => node.type === "window" || (node.type === "door" && node.parentID !== undefined && (node.geometry.width ?? 0) < (node.geometry.depth ?? 0));
-for (const node of floorPlan) {
-  if (inWall(node)) continue;
-  const own = facesOf(node);
-  const g = node.geometry;
-  if (AREAS.has(node.type)) {
-    for (const f of own) faces.push({ ...f, group: -1 });
-  } else if (g.shape === "line") {
-    // prism() gives five faces a run: its top first, then its four sides.
-    for (let i = 0; i < own.length; i += 5) {
-      // Ordered by the run short of its ends, so two runs meeting at a corner never share ground.
-      const [a, b, c2, d] = own[i].points;
-      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-      const t = Math.min(len / 2 - 1, (g.thickness ?? 10) / 2 + 1) / len;
-      const cut = (p: Point, q: Point, k: number) => ({ x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k });
-      groups.push([cut(a, b, t), cut(b, a, t), cut(c2, d, t), cut(d, c2, t)]);
-      for (const f of own.slice(i, i + 5)) faces.push({ ...f, group: groups.length - 1 });
-    }
-  } else {
-    const o = originOf(node);
-    groups.push(
-      g.shape === "ellipse"
-        ? octagon(node)
-        : [{ x: 0, y: 0 }, { x: g.width ?? 0, y: 0 }, { x: g.width ?? 0, y: g.depth ?? 0 }, { x: 0, y: g.depth ?? 0 }].map((p) => rotatePoint({ x: o.x + p.x, y: o.y + p.y }, o, g.rotation ?? 0)),
-    );
-    for (const f of own) faces.push({ ...f, group: groups.length - 1 });
-  }
-}
-const xs = faces.flatMap((f) => f.points.map((p) => p.x));
-const ys = faces.flatMap((f) => f.points.map((p) => p.y));
-const extent = { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
-
-// Compact for the page: [fill, shade×100, area, smooth, flat xyz…, label?, group]
-const r = (v: number) => Math.round(v * 10) / 10;
-const data = {
-  extent,
-  faces: faces.map((f) => [f.fill, Math.round(f.shade * 100), f.area ? 1 : 0, f.smooth ? 1 : 0, f.points.flatMap((p) => [r(p.x), r(p.y), r(p.z)]), f.label ? [r(f.label.at.x), r(f.label.at.y), r(f.label.at.z), f.label.text] : 0, f.group]),
-  groups: groups.map((g) => g.flatMap((p) => [r(p.x), r(p.y)])),
-};
-
-/**
- * The POS colour schemes (Settings › Appearance › Rang sxemasi), with their real values from
- * kdsx-react's index.css, light and dark. Six re-tint everything (slate left out on purpose); volt, sunglow, hotline and cobalt
- * only change the accent. A visitor picks one with the dots above the plan.
+ * The POS floor plan's colours (kdsx-pos-v2 floor-map.tsx), from kdsx-react's default green scheme,
+ * light and dark; the plan follows the page's theme.
  */
 type Tokens = { s200: string; s300: string; s400: string; s500: string; s600: string; border: string; primary: string; secondary: string; accent: string; emphasis: string };
 const DEFAULT_LIGHT: Tokens = { s200: "96.49% 0.015 119.1", s300: "94.79% 0.013 115.84", s400: "92.97% 0.013 115.84", s500: "91.35% 0.015 119.12", s600: "88.71% 0.014 115.86", border: "56.54% 0.038 131.64", primary: "22.26% 0.027 133.88", secondary: "39.23% 0.036 133.1", accent: "85.7% 0.17 134.56", emphasis: "28.69% 0.084 135.05" };
 const DEFAULT_DARK: Tokens = { ...DEFAULT_LIGHT, s200: "20.86% 0.009 137.84", s300: "23.89% 0.009 137.83", s400: "25.15% 0.009 137.82", s500: "27.1% 0.011 139.43", s600: "30.87% 0.008 137.81", border: "37.54% 0.023 135.14", primary: "91.24% 0.03 125.98", secondary: "82.4% 0.04 129.72" };
-const tinted = (hue: number, light: Partial<Tokens>, dark: Partial<Tokens>) => ({ light, dark: { ...dark, accent: light.accent, emphasis: light.emphasis }, hue });
-const SCHEMES: Record<string, { light: Partial<Tokens>; dark: Partial<Tokens> }> = {
-  default: { light: {}, dark: {} },
-  blue: tinted(252, { s200: "96.49% 0.008 252", s300: "94.79% 0.011 252", s400: "92.97% 0.013 252", s500: "91.35% 0.015 252", s600: "88.71% 0.018 252", border: "56.54% 0.04 253", primary: "22.26% 0.045 258", secondary: "39.23% 0.05 255", accent: "80.9% 0.105 251.8", emphasis: "28.2% 0.091 267.9" }, { s200: "20.86% 0.013 252", s300: "23.89% 0.015 252", s400: "25.15% 0.016 252", s500: "27.1% 0.018 252", s600: "30.87% 0.02 252", border: "37.54% 0.035 254", primary: "91.24% 0.02 252", secondary: "82.4% 0.035 253" }),
-  indigo: tinted(276, { s200: "96.49% 0.009 276", s300: "94.79% 0.012 276", s400: "92.97% 0.014 276", s500: "91.35% 0.016 276", s600: "88.71% 0.019 276", border: "56.54% 0.045 276", primary: "22.26% 0.05 279", secondary: "39.23% 0.055 278", accent: "78.5% 0.115 274.7", emphasis: "25.7% 0.09 281.3" }, { s200: "20.86% 0.014 277", s300: "23.89% 0.016 277", s400: "25.15% 0.017 277", s500: "27.1% 0.019 277", s600: "30.87% 0.021 277", border: "37.54% 0.04 278", primary: "91.24% 0.022 276", secondary: "82.4% 0.038 277" }),
-  coral: tinted(55, { s200: "96.49% 0.014 55", s300: "94.79% 0.016 55", s400: "92.97% 0.018 55", s500: "91.35% 0.02 55", s600: "88.71% 0.022 55", border: "56.54% 0.055 45", primary: "22.26% 0.045 40", secondary: "39.23% 0.05 42", accent: "82% 0.15 45", emphasis: "26.5% 0.055 40" }, { s200: "20.86% 0.013 55", s300: "23.89% 0.014 55", s400: "25.15% 0.015 55", s500: "27.1% 0.016 55", s600: "30.87% 0.018 55", border: "37.54% 0.045 47", primary: "91.24% 0.025 55", secondary: "82.4% 0.035 53" }),
-  rose: tinted(10, { s200: "96.49% 0.013 10", s300: "94.79% 0.015 10", s400: "92.97% 0.017 10", s500: "91.35% 0.019 10", s600: "88.71% 0.021 10", border: "56.54% 0.06 10", primary: "22.26% 0.045 5", secondary: "39.23% 0.05 5", accent: "82% 0.145 8", emphasis: "26.5% 0.075 355" }, { s200: "20.86% 0.012 10", s300: "23.89% 0.014 10", s400: "25.15% 0.015 10", s500: "27.1% 0.016 10", s600: "30.87% 0.018 10", border: "37.54% 0.05 12", primary: "91.24% 0.024 10", secondary: "82.4% 0.034 8" }),
-  violet: tinted(305, { s200: "96.49% 0.013 305", s300: "94.79% 0.016 305", s400: "92.97% 0.018 305", s500: "91.35% 0.02 305", s600: "88.71% 0.022 305", border: "56.54% 0.06 305", primary: "22.26% 0.05 305", secondary: "39.23% 0.055 303", accent: "78.5% 0.135 300", emphasis: "26.5% 0.09 305" }, { s200: "20.86% 0.014 305", s300: "23.89% 0.016 305", s400: "25.15% 0.017 305", s500: "27.1% 0.019 305", s600: "30.87% 0.021 305", border: "37.54% 0.045 305", primary: "91.24% 0.024 300", secondary: "82.4% 0.04 302" }),
-  teal: tinted(180, { s200: "96.49% 0.014 180", s300: "94.79% 0.015 180", s400: "92.97% 0.017 180", s500: "91.35% 0.019 180", s600: "88.71% 0.02 180", border: "56.54% 0.055 185", primary: "22.26% 0.04 190", secondary: "39.23% 0.045 190", accent: "84% 0.125 185", emphasis: "25.5% 0.055 195" }, { s200: "20.86% 0.012 180", s300: "23.89% 0.013 180", s400: "25.15% 0.014 180", s500: "27.1% 0.016 180", s600: "30.87% 0.017 180", border: "37.54% 0.042 185", primary: "91.24% 0.026 180", secondary: "82.4% 0.036 182" }),
-  volt: { light: { accent: "88% 0.21 130" }, dark: { accent: "88% 0.21 130" } },
-  sunglow: { light: { accent: "82% 0.16 90" }, dark: { accent: "82% 0.16 90" } },
-  hotline: { light: { accent: "74% 0.2 330" }, dark: { accent: "74% 0.2 330" } },
-  cobalt: { light: { accent: "76% 0.136 240" }, dark: { accent: "76% 0.136 240" } },
-};
-/** The line under the dots, per language; {name} is the scheme picked, in the page's language. */
-const LIVE: Record<string, string> = {
-  uz: "{name} — kassangiz ham xuddi shunday boʻladi.",
-  en: "{name}. Your till will look just like this.",
-  ru: "{name} — ваша касса будет выглядеть именно так.",
-  ko: "{name} — 우리 계산대도 바로 이렇게 바뀝니다.",
-  tr: "{name} — kasanız da tam böyle görünecek.",
-};
-const SCHEME_NAMES: Record<string, string> = { default: "Standart", blue: "Koʻk", indigo: "Indigo", coral: "Marjon", rose: "Pushti", violet: "Binafsha", teal: "Teal", volt: "Volt", sunglow: "Sunglou", hotline: "Hotlayn", cobalt: "Kobalt" };
-
-/** The plan's colours from one scheme's tokens, as the POS floor plan uses them (floor-map.tsx). */
+/** The plan's colours from the scheme's tokens, as the POS floor plan uses them (floor-map.tsx). */
 function planVars(t: Tokens, dark: boolean) {
   const c = (v: string, a?: number) => `oklch(${v}${a !== undefined ? ` / ${a}` : ""})`;
   return [
@@ -234,55 +38,41 @@ function planVars(t: Tokens, dark: boolean) {
     `--p-border-2:${c(t.border, dark ? 0.6 : 0.35)}`,
     `--p-text:${c(t.secondary)}`,
     `--p-text-on-green:${c(t.emphasis)}`,
-    `--p-dot:${c(t.accent)}`,
   ].join(";");
 }
-const schemeCss = Object.entries(SCHEMES)
-  .map(([name, sc]) => {
-    const sel = name === "default" ? `.plan3d-wrap:not([data-scheme]), .plan3d-wrap[data-scheme="default"]` : `.plan3d-wrap[data-scheme="${name}"]`;
-    const light = planVars({ ...DEFAULT_LIGHT, ...sc.light } as Tokens, false);
-    const dark = planVars({ ...DEFAULT_DARK, ...sc.dark } as Tokens, true);
-    const darkSel = (root: string) => sel.split(", ").map((x) => `${root} ${x}`).join(", ");
-    return `${sel}{${light}}\n${darkSel(':root[data-theme="dark"]')}{${dark}}\n@media (prefers-color-scheme: dark){${darkSel(':root:not([data-theme="light"])')}{${dark}}}`;
-  })
-  .join("\n");
-const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_NAMES[name], color: `oklch(${({ ...DEFAULT_LIGHT, ...sc.light } as Tokens).accent})` }));
+const planCss = [
+  `.plan3d-wrap{${planVars(DEFAULT_LIGHT, false)}}`,
+  `:root[data-theme="dark"] .plan3d-wrap{${planVars(DEFAULT_DARK, true)}}`,
+  `@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .plan3d-wrap{${planVars(DEFAULT_DARK, true)}}}`,
+].join("\n");
 ---
 
-<style is:global set:html={schemeCss}></style>
+<style is:global set:html={planCss}></style>
 
 <div class="plan3d-wrap" data-plan3d-wrap>
-  {/* The POS colour schemes: the plan re-tints as the POS would in that scheme, and the line under
-      the dots names the one picked. */}
-  <div>
-      <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Rang sxemasi" data-i18n-attr="aria-label:plan3d.schemes">
-        {dots.map((d, i) => (
-          <button
-            type="button"
-            role="radio"
-            aria-checked={i === 0 ? "true" : "false"}
-            aria-label={d.label}
-            title={d.label}
-            data-i18n-attr={`aria-label:plan3d.scheme.${d.name},title:plan3d.scheme.${d.name}`}
-            data-scheme-dot={d.name}
-            class="plan3d-dot"
-            style={`--dot:${d.color}`}
-          ></button>
-        ))}
-      </div>
-      {/* Rewritten by the script on every pick and language change, from the templates below. */}
-      <p class="mt-3 min-h-[1.5em] font-geist text-[14px] text-muted" aria-live="polite" data-scheme-live data-templates={JSON.stringify(LIVE)}>
-        {LIVE.uz.replace("{name}", SCHEME_NAMES.default)}
-      </p>
-  </div>
-  <div class="plan3d mt-6" data-plan3d role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria">
-    <svg class="absolute inset-0 h-full w-full" aria-hidden="true"></svg>
-    <script is:inline type="application/json" set:html={JSON.stringify(data)} />
+  <div class="plan3d" data-plan3d>
+    <svg class="absolute inset-0 h-full w-full" role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria"></svg>
+    {/* Mouse: the guide, on the plan where people look, until they take hold of it once. Clicks go through it. */}
+    <div class="plan3d-guide" data-plan3d-guide aria-hidden="true">
+      <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+      <svg class="plan3d-hand h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8" /><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" /><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" /><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
+      <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+      <span class="ml-1" data-i18n="plan3d.hint">Aylantirish uchun suring</span>
+    </div>
+    {/* Touch: one finger has to scroll the page, so the plan is taken hold of with a tap and let go with Done. */}
+    <button type="button" class="plan3d-start" data-plan3d-start>
+      <svg class="plan3d-tap h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8" /><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" /><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" /><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
+      <span data-i18n="plan3d.tap">Bosing va aylantiring</span>
+    </button>
+    <button type="button" class="plan3d-done" data-plan3d-done>
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+      <span data-i18n="plan3d.done">Tayyor</span>
+    </button>
   </div>
 </div>
 
 <style>
-  /* Colours come from the POS scheme picked above (generated from SCHEMES into the global style). */
+  /* Colours: the POS palette, generated into the global style above (planCss). */
   .plan3d {
     position: relative;
     width: 100%;
@@ -295,29 +85,98 @@ const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_
     touch-action: pan-y;
   }
   .plan3d:active { cursor: grabbing; }
-  @media (min-width: 640px) { .plan3d { aspect-ratio: 16 / 10; } }
-  @media (min-width: 1024px) { .plan3d { aspect-ratio: auto; height: 680px; } }
 
-  .plan3d-dot {
-    width: 28px;
-    height: 28px;
+  .plan3d-guide {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 18px 10px 12px;
     border-radius: 9999px;
-    background: var(--dot);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 12%, transparent);
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    cursor: pointer;
-    transition: outline-color 150ms ease-out, transform 150ms ease-out;
+    background: var(--color-ink);
+    color: var(--color-page);
+    font-family: var(--font-geist, inherit);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px color-mix(in oklab, var(--color-ink) 22%, transparent);
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
   }
-  .plan3d-dot:hover { transform: scale(1.08); }
-  .plan3d-dot[aria-checked="true"] { outline-color: var(--color-ink); }
-  .plan3d-dot:focus-visible { outline-color: var(--color-accent); outline-width: 3px; }
-  @media (prefers-reduced-motion: reduce) { .plan3d-dot { transition: none; } .plan3d-dot:hover { transform: none; } }
+  .plan3d-guide[data-gone] { opacity: 0; transform: translate(-50%, 8px); }
+  .plan3d-hand { animation: plan3d-swipe 1.6s ease-in-out infinite alternate; }
+  @keyframes plan3d-swipe { from { transform: translateX(-5px) rotate(-8deg); } to { transform: translateX(5px) rotate(8deg); } }
+  @media (min-width: 1024px) { .plan3d-guide { bottom: 28px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .plan3d-hand { animation: none; }
+    .plan3d-guide { transition: none; }
+  }
+  /* Touch: tap to take hold. The tap button sits in the middle until then; holding, the plan gets an
+   * accent outline and a Done button, and keeps every touch to itself. */
+  .plan3d-start,
+  .plan3d-done {
+    position: absolute;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    font-family: var(--font-geist, inherit);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .plan3d-start {
+    left: 50%;
+    top: 50%;
+    padding: 14px 22px 14px 16px;
+    background: var(--color-ink);
+    color: var(--color-page);
+    font-size: 16px;
+    box-shadow: 0 10px 30px color-mix(in oklab, var(--color-ink) 28%, transparent);
+    transform: translate(-50%, -50%);
+    animation: plan3d-pulse 2.2s ease-out infinite;
+  }
+  .plan3d-tap { animation: plan3d-tap 2.2s ease-in-out infinite; }
+  @keyframes plan3d-pulse {
+    0% { box-shadow: 0 10px 30px color-mix(in oklab, var(--color-ink) 28%, transparent), 0 0 0 0 color-mix(in oklab, var(--color-accent) 70%, transparent); }
+    70%, 100% { box-shadow: 0 10px 30px color-mix(in oklab, var(--color-ink) 28%, transparent), 0 0 0 16px transparent; }
+  }
+  @keyframes plan3d-tap { 0%, 60%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(2px) scale(0.9); } }
+  .plan3d-done {
+    right: 12px;
+    top: 12px;
+    padding: 10px 16px 10px 12px;
+    background: var(--color-accent);
+    color: var(--color-accent-emphasis);
+    font-size: 15px;
+  }
+  .plan3d-start:focus-visible,
+  .plan3d-done:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .plan3d[data-active] {
+    touch-action: none;
+    border-radius: 24px;
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  }
+  @media (hover: none) {
+    .plan3d-guide { display: none; }
+    .plan3d:not([data-active]) .plan3d-start { display: flex; }
+    .plan3d[data-active] .plan3d-done { display: flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan3d-start,
+    .plan3d-tap { animation: none; }
+  }
+  @media (min-width: 640px) { .plan3d { aspect-ratio: 16 / 10; } }
+  @media (min-width: 1024px) { .plan3d { aspect-ratio: auto; height: 640px; } }
 </style>
 
 <script>
+  import { buildPlan } from "../lib/plan3d";
+
   type Camera = { yaw: number; pitch: number; zoom: number; pan: { x: number; y: number } };
-  type Raw = [string, number, 0 | 1, 0 | 1, number[], 0 | [number, number, number, string], number];
 
   const START: Camera = { yaw: 30, pitch: 45, zoom: 1.3, pan: { x: 0, y: 30 } };
   const MIN_PITCH = 15;
@@ -331,58 +190,23 @@ const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_
     return shade >= 100 ? `var(--p-${fill})` : `color-mix(in oklab, var(--p-${fill}) ${shade}%, var(--p-shade))`;
   }
 
-  const SCHEME_KEY = "octopos.plan3d.scheme";
-  for (const wrap of document.querySelectorAll<HTMLElement>("[data-plan3d-wrap]")) {
-    const dots = [...wrap.querySelectorAll<HTMLButtonElement>("[data-scheme-dot]")];
-    // The line under the dots: the scheme's name as its dot is labelled (already in the page's language).
-    const live = wrap.querySelector<HTMLElement>("[data-scheme-live]");
-    const templates = JSON.parse(live?.dataset.templates ?? "{}") as Record<string, string>;
-    const say = () => {
-      if (!live) return;
-      const current = dots.find((d) => d.getAttribute("aria-checked") === "true") ?? dots[0];
-      const template = templates[document.documentElement.lang] ?? templates.uz;
-      if (template) live.textContent = template.replace("{name}", current.getAttribute("aria-label") ?? "");
-    };
-    document.addEventListener("langchange", () => say());
-    const pick = (name: string, save: boolean) => {
-      if (!dots.some((d) => d.dataset.schemeDot === name)) return;
-      wrap.dataset.scheme = name;
-      for (const d of dots) d.setAttribute("aria-checked", String(d.dataset.schemeDot === name));
-      if (save) try { localStorage.setItem(SCHEME_KEY, name); } catch {}
-      say();
-    };
-
-    try { const saved = localStorage.getItem(SCHEME_KEY); if (saved) pick(saved, false); } catch {}
-    say();
-    dots.forEach((d, i) => {
-      d.addEventListener("click", () => pick(d.dataset.schemeDot!, true));
-      // Arrow keys move along the dots, as a radio group does.
-      d.addEventListener("keydown", (e) => {
-        const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-        if (!step) return;
-        e.preventDefault();
-        const next = dots[(i + step + dots.length) % dots.length];
-        next.focus();
-        pick(next.dataset.schemeDot!, true);
-      });
-    });
-  }
-
   for (const host of document.querySelectorAll<HTMLElement>("[data-plan3d]")) {
     const svg = host.querySelector("svg")!;
-    const data = JSON.parse(host.querySelector("script")!.textContent!) as { extent: { x: number; y: number; width: number; height: number }; faces: Raw[]; groups: number[][] };
+    const data = buildPlan();
     const { extent } = data;
     const centre = { x: extent.x + extent.width / 2, y: extent.y + extent.height / 2 };
     const radius = Math.hypot(extent.width, extent.height) / 2 || 500;
-    const faces = data.faces.map(([fill, shade, area, smooth, flat, label, group]) => {
-      const points = [];
-      for (let i = 0; i < flat.length; i += 3) points.push({ x: flat[i], y: flat[i + 1], z: flat[i + 2] });
-      return { fill, color: shadeOf(fill, shade), area: area === 1, smooth: smooth === 1, points, label: label || undefined, group };
-    });
+    const faces = data.faces.map((f) => ({
+      fill: f.fill,
+      color: shadeOf(f.fill, Math.round(f.shade * 100)),
+      area: f.area,
+      smooth: !!f.smooth,
+      points: f.points,
+      label: f.label ? ([f.label.at.x, f.label.at.y, f.label.at.z, f.label.text] as const) : undefined,
+      group: f.group,
+    }));
     // Each object's footprint and the directions across its edges, to find a line between two of them.
-    const footprints = data.groups.map((flat) => {
-      const pts = [];
-      for (let i = 0; i < flat.length; i += 2) pts.push({ x: flat[i], y: flat[i + 1] });
+    const footprints = data.groups.map((pts) => {
       const axes = pts.map((p, i) => {
         const q = pts[(i + 1) % pts.length];
         const l = Math.hypot(q.x - p.x, q.y - p.y) || 1;
@@ -420,6 +244,8 @@ const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_
     let size = { width: host.clientWidth, height: host.clientHeight };
     let camera: Camera = { ...START, pan: { ...START.pan } };
     let dirty = true;
+    /** Degrees added to the turn while the plan rocks to show it moves; never kept in the camera. */
+    let nudge = 0;
 
     function draw() {
       dirty = false;
@@ -429,7 +255,7 @@ const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_
       const fit = size.width < 640 ? 0.98 : 1;
       const lean = 1 - 0.35 * Math.max(0, (camera.pitch - 45) / (MAX_PITCH - 45));
       const scale = ((Math.min(size.width, size.height) / 2 - margin) / radius) * camera.zoom * fit * lean * (size.width < 640 ? 1 / START.zoom : 1);
-      const yaw = (camera.yaw * Math.PI) / 180;
+      const yaw = ((camera.yaw + nudge) * Math.PI) / 180;
       const pitch = (camera.pitch * Math.PI) / 180;
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       const project = (p: { x: number; y: number; z: number }) => {
@@ -529,27 +355,60 @@ const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_
       svg.innerHTML = out;
     }
 
+    // ---- the guide: gone once someone has taken hold of it, here or on an earlier visit
+    const TRIED_KEY = "octopos.plan3d.tried";
+    const guide = host.querySelector<HTMLElement>("[data-plan3d-guide]");
+    let tried = false;
+    try { tried = localStorage.getItem(TRIED_KEY) === "1"; } catch {}
+    if (tried) guide?.remove();
+    const tookHold = () => {
+      if (tried) return;
+      tried = true;
+      guide?.setAttribute("data-gone", "");
+      setTimeout(() => guide?.remove(), 400);
+      try { localStorage.setItem(TRIED_KEY, "1"); } catch {}
+    };
+
     // ---- turning by itself, while on screen
     const still = matchMedia("(prefers-reduced-motion: reduce)");
+    // A rock to each side the first time it comes into view, so it reads as something that moves.
+    let nudgeFrom = 0;
+    const NUDGE_MS = 1600;
     let visible = false;
     let heldUntil = 0;
     let last = 0;
     function frame(now: number) {
       const dt = last ? Math.min(now - last, 64) : 0;
       last = now;
-      if (!still.matches && !drag && !pinch && now > heldUntil) {
+      if (!still.matches && !drag && !pinch && !active && now > heldUntil) {
         camera.yaw -= (SPIN * dt) / 1000;
+        dirty = true;
+      }
+      if (nudgeFrom && now >= nudgeFrom) {
+        const t = (now - nudgeFrom) / NUDGE_MS;
+        nudge = t >= 1 ? 0 : 22 * Math.sin(t * Math.PI * 2) * (1 - t);
+        if (t >= 1) nudgeFrom = 0;
         dirty = true;
       }
       if (dirty) draw();
       if (visible) requestAnimationFrame(frame);
       else last = 0;
     }
-    new IntersectionObserver(([entry]) => {
-      const was = visible;
-      visible = entry.isIntersecting;
-      if (visible && !was) requestAnimationFrame(frame);
-    }).observe(host);
+    let nudged = false;
+    new IntersectionObserver(
+      ([entry]) => {
+        const was = visible;
+        visible = entry.isIntersecting;
+        // Scrolled away while holding it: let go, so coming back the page scrolls over it again.
+        if (!visible && active) setActive(false);
+        if (visible && !nudged && !tried && !still.matches && entry.intersectionRatio >= 0.5) {
+          nudged = true;
+          nudgeFrom = performance.now() + 300;
+        }
+        if (visible && !was) requestAnimationFrame(frame);
+      },
+      { threshold: [0, 0.5] },
+    ).observe(host);
     new ResizeObserver(([entry]) => {
       size = { width: entry.contentRect.width, height: entry.contentRect.height };
       dirty = true;
@@ -562,7 +421,46 @@ const dots = Object.entries(SCHEMES).map(([name, sc]) => ({ name, label: SCHEME_
     let pinch: { distance: number; mid: { x: number; y: number }; camera: Camera } | undefined;
     const hold = () => (heldUntil = performance.now() + RESUME_AFTER);
 
+    // ---- touch: a finger has to scroll the page, so the plan only takes touches once it is held
+    const touchOnly = matchMedia("(hover: none)");
+    const startBtn = host.querySelector<HTMLButtonElement>("[data-plan3d-start]");
+    const doneBtn = host.querySelector<HTMLButtonElement>("[data-plan3d-done]");
+    let active = false;
+    let tap: { x: number; y: number } | undefined;
+    function setActive(on: boolean) {
+      active = on;
+      host.toggleAttribute("data-active", on);
+      pointers.clear();
+      drag = undefined;
+      pinch = undefined;
+      hold();
+      if (on) {
+        tookHold();
+        nudgeFrom = 0;
+        nudge = 0;
+        doneBtn?.focus({ preventScroll: true });
+      } else if (document.activeElement === doneBtn) startBtn?.focus({ preventScroll: true });
+    }
+    for (const btn of [startBtn, doneBtn]) btn?.addEventListener("pointerdown", (e) => e.stopPropagation());
+    startBtn?.addEventListener("click", () => setActive(true));
+    doneBtn?.addEventListener("click", () => setActive(false));
+    // A tap anywhere on the plan takes hold of it too; a swipe is the page scrolling, and is left alone.
+    host.addEventListener("pointerup", (e) => {
+      if (!tap || active) return;
+      const moved = Math.hypot(e.clientX - tap.x, e.clientY - tap.y);
+      tap = undefined;
+      if (moved < 10) setActive(true);
+    });
+    host.addEventListener("pointercancel", () => (tap = undefined));
+
     host.addEventListener("pointerdown", (e) => {
+      if (touchOnly.matches && e.pointerType !== "mouse" && !active) {
+        tap = { x: e.clientX, y: e.clientY };
+        return;
+      }
+      tookHold();
+      nudgeFrom = 0;
+      nudge = 0;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       host.setPointerCapture?.(e.pointerId);
       hold();

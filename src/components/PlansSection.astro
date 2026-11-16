@@ -118,7 +118,7 @@ if (plans) {
 </section>
 
 <script>
-  import { STRINGS, getLang, type Lang } from "../data/i18n";
+  import { getLang, loadStrings, type Dict, type Lang } from "../data/i18n-core";
   import {
     apiLangFor,
     esc,
@@ -141,6 +141,7 @@ if (plans) {
   const staticHtml = grid?.innerHTML.trim() ?? "";
   const hasStatic = staticHtml.length > 0;
 
+  let STRINGS: Record<string, Dict> = {};
   const L = (k: string, lang: string): string =>
     lang === "uz"
       ? (UZ_PLAN_STRINGS[k] ?? "")
@@ -176,6 +177,7 @@ if (plans) {
 
   async function load(): Promise<void> {
     const lang = getLang();
+    STRINGS = await loadStrings(lang);
     const apiLang = apiLangFor(lang);
     if (fetchedFor !== apiLang) {
       if (!hasStatic) loading?.classList.remove("hidden");
