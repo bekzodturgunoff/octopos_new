@@ -149,10 +149,12 @@ export function renderPlanCard(plan: any, _lang: string, cycle: Cycle, L: Label,
   const plus = prev
     ? `<p class="font-geist text-[13px] font-semibold text-muted" data-i18n="plans.plus" data-name="${esc(prev.name)}">${esc(L("plans.plus").replace("{name}", prev.name))}</p>`
     : "";
-  // Honest gates: what the next tier unlocks.
+  // Honest gates: what the next tier unlocks. The Free card's "Fiskal chek — Starter tarifidan" is
+  // off while the fiscal-receipt row is hidden (SHOW_FISCAL in pages/index.astro); set this to true with it.
+  const SHOW_FISCAL_GATE = false;
   const gate =
     amount === 0
-      ? "plans.fiscalFrom"
+      ? SHOW_FISCAL_GATE ? "plans.fiscalFrom" : ""
       : plan.slug === "starter" || plan.position === 2
         ? "plans.stockFrom"
         : "";
@@ -160,12 +162,16 @@ export function renderPlanCard(plan: any, _lang: string, cycle: Cycle, L: Label,
     ? `<p class="mt-4 flex items-start gap-2.5 font-geist text-[14px] leading-[1.45] text-muted">${LOCK}${t(gate)}</p>`
     : "";
 
-  return `<div class="relative flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[24px] p-6 lg:w-auto lg:max-w-none lg:p-7 ${popular ? "plan-popular on-forest card" : "bg-card"}">
+  // Yearly prices ("$1,609.20") are too wide for a 4-up desktop card at 52px: there the price
+  // follows the card's width (same size on every card, since the cards are equal), capped at 52px.
+  const priceSize = cycle === "yearly" ? "text-[min(52px,18cqi)]" : "text-[52px]";
+
+  return `<div class="@container relative flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[24px] p-6 lg:w-auto lg:max-w-none lg:p-8 ${popular ? "plan-popular on-forest card" : "bg-card"}">
         ${popular ? t("plans.popular", "span", "absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 font-geist text-[12px] font-semibold text-accent-emphasis") : ""}
         <p class="font-geist text-[18px] font-semibold">${esc(plan.name)}</p>
         <p class="mt-1.5 font-geist text-[14px] leading-[1.5] text-muted lg:min-h-[63px]">${esc(plan.description ?? "")}</p>
-        <div class="mt-5 flex items-baseline gap-1.5">
-          <span class="display text-[52px] leading-none">${esc(display)}</span>
+        <div class="mt-5 flex flex-wrap items-baseline gap-x-1.5">
+          <span class="display ${priceSize} leading-none">${esc(display)}</span>
           ${t(suffixKey, "span", "font-geist text-[14px] text-muted")}
         </div>
         ${note}

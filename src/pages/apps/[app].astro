@@ -137,7 +137,7 @@ function frameLabel(url: string): string {
         const portrait = !!dm && dm.h > dm.w;
         return (
           <div
-            class:list={["group relative mt-10 cursor-zoom-in overflow-hidden rounded-[20px] bg-card lg:mt-14", portrait && "mx-auto max-w-[360px]"]}
+            class:list={["group relative mt-10 cursor-zoom-in overflow-hidden rounded-[24px] bg-card lg:mt-14", portrait && "mx-auto max-w-[360px]"]}
             data-lightbox
           >
             <img
@@ -425,14 +425,48 @@ function frameLabel(url: string): string {
         apply();
       }
 
+      // Full-size files, decoded off-screen before they are shown. Swapping the visible <img>
+      // straight to a file that is not loaded yet blanks it and paints it in piece by piece:
+      // that was the flicker on next / previous.
+      var decoded = {};
+      var renderToken = 0;
+      function decodeFull(url) {
+        if (!decoded[url]) {
+          var pre = new Image();
+          pre.src = url;
+          decoded[url] = (pre.decode ? pre.decode() : new Promise(function (res, rej) {
+            pre.onload = res; pre.onerror = rej;
+          })).then(function () { return url; });
+          decoded[url].catch(function () { delete decoded[url]; });
+        }
+        return decoded[url];
+      }
+      function preloadAround() {
+        [idx + 1, idx - 1].forEach(function (i) {
+          var n = els[(i + els.length) % els.length];
+          if (n) decodeFull(n.getAttribute('src') || '').catch(function () {});
+        });
+      }
+
       function render() {
         var el = els[idx];
         if (!el) return;
-        view.setAttribute('src', el.getAttribute('src') || '');
+        var token = ++renderToken;
+        var full = el.getAttribute('src') || '';
         view.setAttribute('alt', el.getAttribute('alt') || '');
         if (capEl) capEl.textContent = el.getAttribute('alt') || '';
         if (countEl) countEl.textContent = pad(idx + 1, els.length);
         reset();
+        // Keep the current picture until the next one is decoded, then swap in one frame —
+        // unless another slide was asked for meanwhile. (Showing the smaller thumbnail file in
+        // between made the picture jump in size.) Neighbours are decoded ahead, so this is
+        // usually immediate.
+        decodeFull(full).then(function () {
+          if (token === renderToken) view.src = full;
+        }, function () {
+          if (token === renderToken) view.src = full;
+        });
+        preloadAround();
       }
 
       function show(i) {

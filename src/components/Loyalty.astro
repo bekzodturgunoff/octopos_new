@@ -1,0 +1,53 @@
+---
+/**
+ * Loyalty programs, as merged on kdsx-api / kdsx-dash-v2 / kdsx-pos-v2 staging (2026-11-19 onwards):
+ * presets Stamp card / Cashback / Points / Prepaid package, tiers, joining and birthday rewards,
+ * the customer's card (QR) sent by the Telegram bot and scanned at the till, rewards at checkout,
+ * earning and spending in the online store, and the loyalty report.
+ * Preset names are the apps' own (kdsx-dash-v2 public/locales customers.loyaltyPresets).
+ *
+ * Text only for now: the staging demo tenant's plan has no Loyalty feature, so there is no real
+ * program to screenshot yet. Add a Dash shot (public/app_images/dash) once there is one.
+ */
+const check = '<path d="M20 6 9 17l-5-5"/>';
+
+const presets = [
+  { k: "stamps", t: "Shtamp kartasi" },
+  { k: "cashback", t: "Keshbek" },
+  { k: "points", t: "Ballar" },
+  { k: "package", t: "Oldindan to'langan paket" },
+];
+
+const points = [
+  { k: "p1", t: "Mijoz kartasi Telegramda keladi, kassada QR skanerlanadi" },
+  { k: "p2", t: "Sovg‘ani kassada ham, onlayn do‘konda ham oladi" },
+  { k: "p3", t: "Darajalar, qo‘shilganda va tug‘ilgan kunda sovg‘a" },
+  { k: "p4", t: "Hisobot: dastur nima berdi, nima qaytardi va qancha qarzdor" },
+];
+---
+
+<section class="section bg-card" id="loyalty">
+  <div class="wrap grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      {/* Same "new" badge as the hero and the AI section; chips and ticks as in the plan cards and fiscal points. */}
+      <p class="inline-flex rounded-full bg-accent px-2.5 py-1 font-geist text-[12px] leading-none font-semibold text-accent-emphasis" data-i18n="loy.eyebrow">Yangi</p>
+      <h2 class="display display-2 mt-4" data-i18n="loy.heading">Mijozlar qaytib kelsin</h2>
+      <p class="mt-5 max-w-[560px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]" data-i18n="loy.body">
+        Sodiqlik dasturini bir necha daqiqada yarating: tayyor turni tanlang, ball qanday yig‘ilishi va nimaga sarflanishini belgilang.
+      </p>
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {presets.map((p) => (
+          <li class="rounded-full border border-ink/20 px-3 py-1.5 font-geist text-[14px] leading-none text-muted" data-i18n={`loy.${p.k}`}>{p.t}</li>
+        ))}
+      </ul>
+    </div>
+    <ul class="flex flex-col gap-4 lg:pt-12">
+      {points.map((p) => (
+        <li class="flex gap-3">
+          <svg class="mt-[3px] h-5 w-5 shrink-0 text-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={check} />
+          <span class="font-geist text-[16px] leading-[1.5] lg:text-[17px]" data-i18n={`loy.${p.k}`}>{p.t}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,799 @@
+---
+/**
+ * "Octopos AI": the AI tools in Dash, rebuilt in HTML like Features.astro, with what they really
+ * produced on staging.dash.octopos.uz (demo tenant, 2026-11-22) — not invented answers:
+ *
+ *   ask       Yordamchi: "which dishes sell below cost…" → its answer and table (Coffee - Americano)
+ *   recipe    Suratdan texnologik kartalar: the Lavash card read from a photo, yields worked out
+ *   invoice   Suratdan yuk xati: the photographed invoice and the draft Dash made from it
+ *   studio    Fotostudiya: /mock/ai-lavash.webp is the photo it generated from the name alone
+ *   translate Katalog tarjimasi: rows from the real translation of the demo catalog
+ *   guide     Yordamchi: "where do I enter a supplier invoice?" → answer with links to screens
+ *
+ * Layout and colours follow the apps (the same tokens as Features.astro); wording comes from
+ * kdsx-dash-v2 public/locales. Dish names are catalogue data and are not translated.
+ * All of it sits behind the plan's "AI tools" feature; Photo studio is an add-on.
+ */
+import { imgDims, imgSrcset } from "../data/apps";
+
+const shot = (name: string) => {
+  const src = `/app_images/dash/${name}.webp`;
+  return { src, srcset: imgSrcset(src) ?? undefined, ...(imgDims(src) ?? { w: 2880, h: 1800 }) };
+};
+const photo = shot("dash-ai-invoice-photo");
+
+// The draft Dash made from that photo (flows/import-invoice, staging, 2026-11-22), field for field.
+const invLines = [
+  { n: "Mol go'shti (lahm)", sub: "Mol go'shti (lahm)", isNew: true, q: "25", paid: "2450000" },
+  { n: "Pamidor", sub: "Pamidor", isNew: false, q: "12", paid: "168000", last: "20 / g", drop: "30.0%" },
+  { n: "Piyoz", sub: "Piyoz", isNew: true, q: "15", paid: "67500" },
+  { n: "Kartoshka", sub: "Kartoshka", isNew: true, q: "20", paid: "100000" },
+  { n: 'Pishloq "Gollandskiy"', sub: "Pishloq Gollandskiy", isNew: true, q: "5", paid: "425000" },
+];
+
+const recipe = [
+  { n: "Lavash noni", q: "1", u: "d", y: "100", isNew: true },
+  { n: "Mol go'shti", q: "0.15", u: "kg", y: "83.33", isNew: true },
+  { n: "Pamidor", q: "0.04", u: "kg", y: "88.89", isNew: false },
+  { n: "Piyoz", q: "0.02", u: "kg", y: "80", isNew: true },
+];
+
+const translations = [
+  { uz: "Pista lattesi", ru: "Фисташковый латте" },
+  { uz: "Sezar salati", ru: "Салат «Цезарь»" },
+  { uz: "Erkaklar injiqligi", ru: "Мужской каприз" },
+];
+
+const I = {
+  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  up: '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  arrowDown: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  updown: '<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+};
+---
+
+<section class="section scroll-mt-16" id="ai">
+  <div class="wrap">
+    <div class="max-w-[820px]">
+      <p class="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 font-geist text-[12px] leading-none font-semibold text-accent-emphasis"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={I.sparkles} aria-hidden="true" /><span data-i18n="ai.eyebrow">Yangi: Octopos AI</span></p>
+      <h2 class="display display-2 mt-4" data-i18n="ai.heading">Biznesingiz haqida o‘z so‘zlaringiz bilan so‘rang</h2>
+      <p class="mt-5 max-w-[640px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]" data-i18n="ai.body">
+        AI hisobotlaringizni o‘qiydi, qog‘ozdagi yuk xati va texnologik kartalarni tizimga kiritadi, menyuni tarjima qiladi. Har doim qoralama tayyorlaydi — saqlashdan oldin siz tekshirasiz.
+      </p>
+    </div>
+
+    <ul class="ai-grid mt-10 lg:mt-14">
+      {/* ---------- 1. ask: a real question and the answer it got ---------- */}
+      <li class="card ai-tile">
+        <div class="ai-cap">
+          <h3 data-i18n="ai.askT">Biznes haqida so‘rang</h3>
+          <p data-i18n="ai.askD">Savdo, mahsulotlar, to‘lovlar, xarajatlar, xodimlar va ombor haqida o‘z so‘zlaringiz bilan so‘rang. Javob hisobotlaringizdan — raqamlar va jadvallar bilan.</p>
+        </div>
+        <div class="ai-crop app" aria-hidden="true">
+          <p class="q" data-i18n="ai.askQ">Qaysi taomlarim tannarxidan arzon sotilyapti?</p>
+          <p class="mt-3 text-[12.5px] leading-[1.5]"><span data-i18n="ai.askA1">Tannarxdan arzon sotilayotgan yagona taom —</span> <b>Coffee - Americano</b><span data-i18n="ai.askA2">: narxi 20 000 so‘m, hisoblangan tannarxi 100 020 so‘m. Ko‘pincha sabab retseptdagi miqdor yoki kofe ingredientining so‘nggi xarid narxidagi xatolikdir.</span></p>
+          <p class="mt-3 text-[12px] font-semibold" data-i18n="ai.askTable">Tannarxdan arzon sotilayotgan mahsulot</p>
+          <div class="tbl mt-1.5">
+            <div class="th"><span data-i18n="ai.colItem">Mahsulot</span><span data-i18n="ai.colPrice">Narx</span><span data-i18n="ai.colCost">Tannarx</span><span data-i18n="ai.colMargin">Marja</span></div>
+            <div class="tr"><span class="truncate">Coffee - Americano</span><span>20 000</span><span>100 020</span><span class="neg">-400.1%</span></div>
+          </div>
+          <p class="link mt-3"><span data-i18n="ai.askLink">Retseptlar — Amerikano tannarxini tekshirish</span><svg viewBox="0 0 24 24" set:html={I.arrow} /></p>
+          <span class="field composer mt-3"><span class="min-w-0 flex-1 truncate" data-i18n="ai.askFollowUp">Aniqlashtiruvchi savol bering…</span><b class="sendb"><svg viewBox="0 0 24 24" set:html={I.up} /></b></span>
+        </div>
+      </li>
+
+      {/* ---------- 2. recipe card read from a photo ---------- */}
+      <li class="card ai-tile">
+        <div class="ai-cap">
+          <h3 data-i18n="ai.bomT">Texnologik kartalar — suratdan</h3>
+          <p data-i18n="ai.bomD">Kalkulyatsiya yoki texnologik kartani suratga oling: retsept taomingizga bog‘lanadi, brutto va nettodan chiqim o‘zi hisoblanadi.</p>
+        </div>
+        <div class="ai-crop app" aria-hidden="true">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[15px] font-semibold">Lavash</p>
+              <p class="m2 text-[11px]"><span data-i18n="ai.bomSells">Siz sotadigan narsa</span> · <span data-i18n="ai.bomLines">6 qator</span></p>
+            </div>
+            {/* Dash shows the match as the draft's Pozitsiya select and the hint under it — no tag. */}
+            <div class="w-[56%] max-w-[190px] shrink-0 sm:w-[46%]">
+              <p class="text-[10.5px] font-medium" data-i18n="ai.bomItem">Pozitsiya</p>
+              <span class="field sel mt-1"><span class="min-w-0 flex-1 truncate on">Lavash - Lavash</span><svg viewBox="0 0 24 24" set:html={I.updown} /></span>
+              <p class="m2 mt-1 text-[10.5px] leading-[1.35]" data-i18n="ai.bomMatched">Sotuvdagi Lavash variantiga mos.</p>
+            </div>
+          </div>
+          <div class="rcp mt-3">
+            <div class="rh"><span data-i18n="ai.colIngredients">Ingredientlar</span><span data-i18n="ai.colQty">Miqdor</span><span data-i18n="ai.colYield">Chiqim %</span></div>
+            {recipe.map((r) => (
+              <div class="rr">
+                <span class="min-w-0">
+                  <span class="block truncate text-[12.5px] font-medium">{r.n}</span>
+                  <span class="m2 block truncate text-[10.5px]">{r.isNew ? <span data-i18n="ai.bomNew">Yangi ingredient</span> : <span data-i18n="ai.bomStock">Omborda bor</span>}</span>
+                </span>
+                <span class="inp">{r.q}<em>{r.u}</em></span>
+                <span class="inp">{r.y}</span>
+              </div>
+            ))}
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <span class="m2 whitespace-nowrap text-[11.5px]" data-i18n="ai.bomSave">2 ta saqlanadi</span>
+            <span class="btn-app" data-i18n="ai.bomSaveBtn">Texnologik kartalarni saqlash</span>
+          </div>
+        </div>
+      </li>
+
+      {/* ---------- 3. paper → Dash: the photographed invoice and the draft, rebuilt in HTML ---------- */}
+      <li class="card ai-tile ai-paper">
+        <div class="ai-cap">
+          <h3 data-i18n="ai.invoiceT">Yuk xati — suratdan</h3>
+          <p data-i18n="ai.invoiceD">Yetkazib beruvchining yuk xatini suratga oling. Qatorlar omboringiz bilan solishtiriladi, xarid yozilishidan oldin hammasini tekshirasiz.</p>
+        </div>
+        <div class="ai-flow">
+          <figure>
+            <div class="ai-photo">
+              <img src={photo.src} srcset={photo.srcset} sizes="(min-width: 1024px) 440px, 100vw" width={photo.w} height={photo.h} alt="Yetkazib beruvchining qog‘oz yuk xati surati" loading="lazy" decoding="async" />
+            </div>
+            <figcaption data-i18n="ai.photoCap">Telefonda olingan surat</figcaption>
+          </figure>
+          <span class="ai-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={I.arrow} /></span>
+          <figure>
+            {/* The draft, rebuilt from the live screen (light/dark like the other tiles). */}
+            <div class="app inv" aria-hidden="true">
+              <div class="inv-2">
+                <div>
+                  <p class="lbl" data-i18n="ai.invSeller">Sotuvchi (majburiy emas)</p>
+                  <span class="field sel mt-1"><span class="min-w-0 flex-1 truncate on">Qassob</span><svg viewBox="0 0 24 24" set:html={I.updown} /></span>
+                </div>
+                <div>
+                  <p class="lbl" data-i18n="ai.invNumber">Yuk xati raqami</p>
+                  <span class="field sel mt-1"><span class="on">1187</span></span>
+                </div>
+              </div>
+              <p class="m2 mt-1.5 text-[10.5px]" data-i18n="ai.invNewSupplier">Qassob MChJ yangi yetkazib beruvchi sifatida qo'shiladi.</p>
+              <div class="inv-2 mt-2">
+                <div>
+                  <p class="lbl" data-i18n="ai.invSupplier">Yetkazib beruvchi</p>
+                  <span class="field sel mt-1"><span class="min-w-0 truncate on">Qassob MChJ</span></span>
+                </div>
+                <div>
+                  <p class="lbl" data-i18n="ai.invTax">STIR</p>
+                  <span class="field sel mt-1"><span class="on">305118442</span></span>
+                </div>
+              </div>
+              <div class="inv-wh mt-2.5">
+                <span><span class="block text-[11.5px]" data-i18n="ai.invWarehouse">Ombor</span><span class="m2 block text-[10.5px]">Main</span></span>
+                <svg viewBox="0 0 24 24" set:html={I.down} />
+              </div>
+
+              <div class="inv-row inv-h mt-3">
+                <span data-i18n="ai.invName">Nomi</span><span data-i18n="ai.invBought">Olindi</span><span data-i18n="ai.invPaid">To'landi</span><span class="inv-last" data-i18n="ai.invLast">Oxirgi narx</span><span class="inv-act"></span>
+              </div>
+              {invLines.map((l) => (
+                <div class="inv-row inv-r">
+                  <span class="min-w-0">
+                    <span class="block truncate text-[12px] font-medium">{l.n}</span>
+                    <span class="m2 block truncate text-[10px]">{l.isNew ? <><span data-i18n="ai.bomNew">Yangi ingredient</span>: {l.sub}</> : l.sub}</span>
+                  </span>
+                  <span class="inp">{l.q}<em>kg</em></span>
+                  <span class="inp">{l.paid}<em>UZS</em></span>
+                  <span class="inv-last">{l.last ? <span class="flex items-center gap-1 whitespace-nowrap"><span class="text-[11.5px]">{l.last}</span><span class="delta"><svg viewBox="0 0 24 24" set:html={I.arrowDown} />{l.drop}</span></span> : <span class="m2">—</span>}</span>
+                  <span class="inv-act"><svg viewBox="0 0 24 24" set:html={I.trash} /><svg viewBox="0 0 24 24" set:html={I.down} /></span>
+                </div>
+              ))}
+              <span class="btn-n mt-2.5"><svg viewBox="0 0 24 24" set:html={I.plus} /><span data-i18n="ai.invAddLine">Qator qo'shish</span></span>
+
+              <p class="lbl mt-3" data-i18n="ai.invPaidWith">To'lov</p>
+              <div class="inv-3 mt-1">
+                <span class="rc on"><i></i><span data-i18n="ai.invCash">Naqd</span></span>
+                <span class="rc"><i></i><span data-i18n="ai.invBank">Bank</span></span>
+                <span class="rc"><i></i><span data-i18n="ai.invCredit">Qarzga</span></span>
+              </div>
+
+              <div class="inv-foot mt-3">
+                <span class="flex items-baseline gap-2"><span class="m2 text-[11px]" data-i18n="ai.invCount">5 ta pozitsiya</span><b class="text-[15px] font-semibold tabular-nums">3,210,500.00</b></span>
+                <span class="btn-app" data-i18n="ai.invApply">Xaridni rasmiylashtirish</span>
+              </div>
+            </div>
+            <figcaption data-i18n="ai.draftCap">AI tayyorlagan qoralama: 5 qator, jami summa mos</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      {/* ---------- 4. photo studio: the picture it made from the name alone ---------- */}
+      <li class="card ai-tile">
+        <div class="ai-cap">
+          <h3 data-i18n="ai.studioT">Foto-studiya</h3>
+          <p data-i18n="ai.studioD">Mahsulot suratini tozalang, fonini almashtiring yoki nomidan yangisini yarating — barchasi yagona uslubda.</p>
+        </div>
+        <div class="ai-crop app" aria-hidden="true">
+          <p class="text-[11.5px] font-medium" data-i18n="ai.studioWhat">Bu nima?</p>
+          <span class="field mt-1"><span class="min-w-0 flex-1 truncate on">Mol go'shtli lavash, kartoshka fri bilan</span></span>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="chip" data-i18n="ai.bgAuto">Avto</span>
+            <span class="chip"><i class="sw" style="background:#ffffff"></i><span data-i18n="ai.bgWhite">Oq</span></span>
+            <span class="chip on"><i class="sw" style="background:#a0703f"></i><span data-i18n="ai.bgWood">Yog'och</span></span>
+            <span class="chip"><i class="sw" style="background:#eef0f2"></i><span data-i18n="ai.bgMarble">Marmar</span></span>
+          </div>
+          <img class="gen mt-2.5" src="/mock/ai-lavash.webp" alt="" width="995" height="995" loading="lazy" decoding="async" />
+          <span class="btn-app mt-2.5 w-full" data-i18n="ai.studioUse">Shu suratni ishlatish</span>
+        </div>
+      </li>
+
+      {/* ---------- 5. catalog translation ---------- */}
+      <li class="card ai-tile">
+        <div class="ai-cap">
+          <h3 data-i18n="ai.translateT">Menyuni tarjima qilish</h3>
+          <p data-i18n="ai.translateD">Nomlar, tavsiflar, kategoriyalar va opsiyalar yetishmayotgan tillarga tarjima qilinadi. Yozishdan oldin tekshirasiz.</p>
+        </div>
+        <div class="ai-crop app" aria-hidden="true">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="chip on" data-i18n="ai.trAll">Barcha matnlar</span>
+            <span class="chip" data-i18n="ai.trItems">Mahsulotlar</span>
+            <span class="chip" data-i18n="ai.trVariants">Variantlar</span>
+          </div>
+          <ul class="mt-2.5 flex flex-col gap-2.5">
+            {translations.map((t) => (
+              <li>
+                <p class="m2 text-[10.5px]" data-i18n="ai.trName">Variantlar · Nomi</p>
+                <div class="mt-1 grid grid-cols-2 gap-1.5">
+                  <span class="inp-l"><small>O'zbek</small>{t.uz}</span>
+                  <span class="inp-l"><small>Русский</small>{t.ru}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+
+      {/* ---------- 6. "where do I…": the answer links to the screens ---------- */}
+      <li class="card ai-tile">
+        <div class="ai-cap">
+          <h3 data-i18n="ai.guideT">Qayerda va qanday — so‘rang</h3>
+          <p data-i18n="ai.guideD">Biror ishni qanday qilishni so‘rang: Yordamchi tushuntiradi va kerakli ekranga havola beradi.</p>
+        </div>
+        <div class="ai-crop app" aria-hidden="true">
+          <p class="q" data-i18n="ai.guideQ">Yetkazib beruvchining yuk xatini qayerda kiritaman?</p>
+          <p class="mt-3 text-[12.5px] leading-[1.5]" data-i18n="ai.guideA">Buning uchun maxsus oqim bor: yetkazib beruvchi, faktura raqami, sanasi va mahsulotlar miqdori hamda narxlari bilan yoziladi. Qog‘oz faktura bo‘lsa, uni suratga olib yuklash ham mumkin — tizim qatorlarni o‘zi o‘qiydi.</p>
+          <p class="link mt-3"><span data-i18n="ai.guideLink1">Yetkazib beruvchi fakturasini kiritish</span><svg viewBox="0 0 24 24" set:html={I.arrow} /></p>
+          <p class="link mt-2"><span data-i18n="ai.guideLink2">Yetkazib beruvchi hisob-fakturalari</span><svg viewBox="0 0 24 24" set:html={I.arrow} /></p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="mt-8 max-w-[860px] font-geist text-[15px] leading-[1.6] text-muted lg:text-[16px]">
+      <b class="font-semibold text-ink" data-i18n="ai.alsoT">Shuningdek:</b>
+      <span data-i18n="ai.also">har tongda kechagi kun bo‘yicha xulosa Dash va Telegramda, Telegram bot orqali savollar va zal rejasini suratlardan chizish.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .ai-arrow svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Same grid rhythm as Features.astro: 1 column, then 2, then 6 tracks. */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  @media (min-width: 768px) {
+    .ai-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ai-grid > :nth-child(3),
+    .ai-grid > :nth-child(6) {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 1024px) {
+    .ai-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .ai-grid > :nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+    .ai-grid > :nth-child(3) {
+      grid-column: span 6;
+    }
+    .ai-grid > :nth-child(n + 4) {
+      grid-column: span 2;
+    }
+  }
+  .ai-tile {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ai-cap {
+    padding: 24px 24px 20px;
+  }
+  .ai-cap h3 {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .ai-cap p {
+    margin-top: 6px;
+    max-width: 56ch;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .ai-crop {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    margin: 0 24px 24px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+  @media (min-width: 1024px) {
+    .ai-cap {
+      padding: 32px 32px 24px;
+    }
+    .ai-crop {
+      margin: 0 32px 32px;
+    }
+  }
+
+  /* paper → draft */
+  .ai-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px 24px;
+  }
+  @media (min-width: 1024px) {
+    .ai-flow {
+      grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr);
+      gap: 20px;
+      padding: 0 32px 32px;
+    }
+  }
+  .ai-flow figcaption {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+  .ai-photo {
+    overflow: hidden;
+    border-radius: 14px;
+  }
+  .ai-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ai-arrow {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-accent-emphasis);
+    transform: rotate(90deg);
+  }
+  @media (min-width: 1024px) {
+    .ai-arrow {
+      transform: none;
+    }
+  }
+
+  /* App tokens, light then dark — the same values as Features.astro (read from the live apps). */
+  .app {
+    --s100: oklch(98.09% 0.013 115.83);
+    --s200: oklch(96.49% 0.015 119.1);
+    --s300: oklch(94.79% 0.013 115.84);
+    --s500: oklch(91.35% 0.015 119.12);
+    --on: oklch(22.26% 0.027 133.88);
+    --on2: oklch(39.23% 0.036 133.1);
+    --border: oklch(56.54% 0.038 131.64);
+    --accent: oklch(85.7% 0.17 134.56);
+    --forest: oklch(28.69% 0.0839 135.05);
+    --red: oklch(50.6% 0.193 27.7);
+    /* Dash's finish (data-finish="raised-sheen", @yeahuz/kdsx-react), measured on staging, light theme. */
+    --chip-on-ink: var(--accent);
+    --btn-ink: oklch(28.69% 0.0839 135.05);
+    --btn-edge: oklch(45.79% 0.1097 134.9);
+    --btn-amb: oklch(45.79% 0.1097 134.9 / 0.6);
+    --nbtn: oklch(28.69% 0.0839 135.05 / 0.075);
+    --nbtn-edge: oklch(22.91% 0.0328 134.58 / 0.445);
+    --lip: var(--border);
+    --well: rgb(0 0 0 / 0.14);
+    --press: rgb(0 0 0 / 0.12);
+    background: var(--s100);
+    color: var(--on);
+    font-family: var(--font-sans);
+    line-height: 1.4;
+    text-align: left;
+  }
+  :global(:root:not([data-theme="dark"])) .app {
+    --s100: oklch(19.09% 0.009 137.85);
+    --s200: oklch(20.86% 0.009 137.84);
+    --s300: oklch(23.89% 0.009 137.83);
+    --s500: oklch(27.1% 0.011 139.43);
+    --on: oklch(91.24% 0.03 125.98);
+    --on2: oklch(82.4% 0.04 129.72);
+    --border: oklch(37.54% 0.023 135.14);
+    --forest: var(--accent);
+    --red: oklch(83.83% 0.089 26.76);
+    /* …and the dark theme. */
+    --chip-on-ink: oklch(28.69% 0.0839 135.05);
+    --btn-edge: oklch(42.85% 0.085 134.56);
+    --btn-amb: rgb(0 0 0 / 0.54);
+    --nbtn: var(--s300);
+    --nbtn-edge: oklch(10.75% 0.004 137.83);
+    --lip: oklch(16.89% 0.0104 135.14);
+    --well: rgb(0 0 0 / 0.35);
+    --press: rgb(0 0 0 / 0.3);
+  }
+  .app svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .m2 {
+    color: var(--on2);
+  }
+  .on {
+    color: var(--on);
+  }
+  /* The asker's bubble, as Yordamchi draws it: surface grey, right-aligned. */
+  .q {
+    margin-left: auto;
+    width: fit-content;
+    max-width: 86%;
+    border-radius: 14px;
+    background: var(--s300);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .tbl {
+    overflow: hidden;
+    border: 1px solid var(--s500);
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tbl > div {
+    display: grid;
+    /* Figures keep their width on one line; only the dish name gives way. */
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    gap: 10px;
+    padding: 6px 10px;
+  }
+  .tbl > div > span:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .th {
+    background: var(--s300);
+    font-weight: 500;
+  }
+  .neg {
+    color: var(--red);
+    font-weight: 600;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--s300);
+    box-shadow: inset 0 4px 8px -5px var(--well);
+    padding: 6px 6px 6px 12px;
+    color: var(--on2);
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .sendb {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    /* The composer is empty, so Dash shows its send key neutral (it turns green once you type). */
+    background: var(--nbtn);
+    color: var(--on);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 1.5px 0 var(--nbtn-edge);
+  }
+  /* A select: the Input's well, a little tighter, with the up-down chevrons. */
+  .field.sel {
+    min-height: 0;
+    padding: 4px 6px 4px 8px;
+    font-size: 11.5px;
+  }
+  .field.sel svg {
+    width: 12px;
+    height: 12px;
+    color: var(--on2);
+  }
+  /* ---------- invoice draft (flows/import-invoice) ---------- */
+  .inv {
+    container-type: inline-size;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .lbl {
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .inv-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 8px;
+  }
+  .inv .inp {
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .inv-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  /* Ombor: the collapsible panel, closed. */
+  .inv-wh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 8px;
+    background: var(--s300);
+    padding: 7px 10px;
+  }
+  .inv-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px 108px 92px 40px;
+    align-items: center;
+    gap: 8px;
+  }
+  .inv-h {
+    color: var(--on2);
+    font-size: 10.5px;
+  }
+  .inv-r {
+    border-top: 1px solid var(--s500);
+    padding-block: 6px;
+  }
+  .inv-h + .inv-r {
+    border-top: 0;
+  }
+  .inv-act {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    color: var(--on2);
+  }
+  /* Narrow tile: drop "Oxirgi narx" and the row icons, as a phone-width Dash does. */
+  @container (max-width: 520px) {
+    .inv-row {
+      grid-template-columns: minmax(0, 1fr) 54px 98px;
+      gap: 6px;
+    }
+    .inv .inp {
+      padding-inline: 6px;
+      font-size: 11px;
+    }
+    .inv-last,
+    .inv-act {
+      display: none;
+    }
+  }
+  .delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+    padding: 1px 6px;
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .delta svg {
+    width: 10px;
+    height: 10px;
+  }
+  /* Radio card (kdsx-react RadioCard): a lip like the chip; the chosen one pressed in. */
+  .rc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--s300);
+    padding: 6px 8px;
+    font-size: 11.5px;
+    box-shadow: 0 1.5px 0 var(--lip);
+  }
+  .rc i {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border: 1px solid var(--on2);
+    border-radius: 999px;
+  }
+  .rc.on {
+    box-shadow: inset 0 2px 4px var(--press);
+    transform: translateY(1.5px);
+  }
+  .rc.on i {
+    border-color: var(--on);
+    background: radial-gradient(circle, var(--on) 0 3px, transparent 3.5px);
+  }
+  /* Neutral raised button ("Qator qo'shish"). */
+  .btn-n {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    background: var(--nbtn);
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 2px 0 var(--nbtn-edge);
+  }
+  .btn-n svg {
+    width: 12px;
+    height: 12px;
+  }
+  .inv-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--s500);
+    padding-top: 10px;
+  }
+  /* The Ask composer is a textarea: rounder than a one-line field. */
+  .field.composer {
+    border-radius: 12px;
+  }
+  .rcp {
+    display: flex;
+    flex-direction: column;
+  }
+  .rh,
+  .rr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 84px 60px;
+    align-items: center;
+    gap: 8px;
+  }
+  .rh {
+    color: var(--on2);
+    font-size: 10.5px;
+    padding-bottom: 4px;
+  }
+  .rr {
+    border-top: 1px solid var(--s500);
+    padding: 7px 0;
+  }
+  .inp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--s300);
+    box-shadow: inset 0 4px 8px -5px var(--well);
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .inp em {
+    color: var(--on2);
+    font-style: normal;
+  }
+  .inp-l {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--s300);
+    box-shadow: inset 0 4px 8px -5px var(--well);
+    padding: 4px 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inp-l small {
+    color: var(--on2);
+    font-size: 9.5px;
+  }
+  /* Chip: a border, a 2px lip under it; the checked one is pressed into its lip. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--forest);
+    box-shadow: 0 1.5px 0 var(--lip);
+  }
+  .chip.on {
+    border-color: var(--btn-ink);
+    background: var(--forest);
+    color: var(--chip-on-ink);
+    box-shadow: inset 0 2px 4px var(--press);
+    transform: translateY(1.5px);
+  }
+  /* Photo studio's backdrop swatch, as the chip draws it. */
+  .sw {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .btn-app {
+    display: inline-flex;
+    justify-content: center;
+    border-radius: 999px;
+    /* Raised with sheen: lit rim, a bottom edge in the ink over the face, a gloss wash, a soft shadow. */
+    background:
+      linear-gradient(to bottom, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 40%, rgb(0 0 0 / 0.06)),
+      var(--accent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      0 3px 0 var(--btn-edge),
+      0 5px 8px -3px var(--btn-amb);
+    margin-bottom: 3px;
+    padding: 6px 14px;
+    color: var(--btn-ink);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .gen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+</style>

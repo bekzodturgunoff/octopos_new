@@ -4,7 +4,7 @@
  * page's hero and the Dash solution pages.
  *
  * Layout, sizes and colours are the live app's (kdsx-dash-v2 home route,
- * 1440×900, light theme): sidebar with the eight sections and the apps list,
+ * 1440×900, light theme): sidebar with its ten sections (Mijozlar and the new Yordamchi included) and the apps list,
  * the period chips, the profit-and-loss KPI cards and "Pul qayerga ketadi".
  * Labels are the Dash's own translations (public/locales, keys noted in
  * i18n.ts under dash.*). Figures are demo data that add up, the same ones the
@@ -21,7 +21,9 @@ const nav = [
   { k: "dash.home", t: "Asosiy", i: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
   { k: "dash.catalog", t: "Katalog", i: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>' },
   { k: "dash.orders", t: "Buyurtmalar", i: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+  { k: "dash.customers", t: "Mijozlar", i: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
   { k: "dash.store", t: "Onlayn do'kon", dot: true, i: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>' },
+  { k: "dash.assistant", t: "Yordamchi", dot: true, i: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>' },
   { k: "dash.inventory", t: "Inventarizatsiya", i: '<path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/>' },
   { k: "dash.finance", t: "Moliya", i: '<circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/>' },
   { k: "dash.admin", t: "Boshqaruv", i: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>' },
@@ -316,16 +318,21 @@ const up = '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>';
     align-items: center;
     height: 2.25em;
     padding: 0 0.95em;
-    border: max(0.09em, 1px) solid color-mix(in oklab, var(--on) 55%, transparent);
+    border: max(0.09em, 1px) solid var(--grey);
     border-radius: 999px;
     color: var(--forest);
     font-size: 0.875em;
     font-weight: 600;
+    /* Dash's Chip under its raised-sheen finish: a 2px lip in the border colour… */
+    box-shadow: 0 0.143em 0 var(--grey);
   }
   .dh-chip.is-on {
-    border-color: transparent;
+    border-color: var(--forest);
     background: var(--forest);
     color: var(--accent);
+    /* …and the checked chip pressed down onto it. */
+    box-shadow: inset 0 0.143em 0.286em rgb(0 0 0 / 0.12);
+    transform: translateY(0.143em);
   }
   .dh-head {
     display: flex;

@@ -34,15 +34,19 @@ const types = [
   { v: "market", k: "lead.typeMarket", uz: "Market / do'kon" },
   { v: "other", k: "lead.typeOther", uz: "Boshqa" },
 ];
-const inputCls =
-  "w-full rounded-xl border border-hairline bg-page px-4 py-3 font-geist text-[16px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/25";
+/* Fields, labels, buttons and the warning match the site's other forms (the commission calculator
+ * and WizardForm): ink/20 border, dark border + solid 3px accent ring on focus, the .btn sizes. */
+const fieldCls =
+  "h-12 w-full rounded-[12px] border border-ink/20 bg-page px-4 font-geist text-[16px] text-ink transition-[border-color,box-shadow] duration-200 ease-out";
+const inputCls = `${fieldCls} outline-none placeholder:text-muted/60 focus:border-ink focus:ring-[3px] focus:ring-accent`;
+const labelCls = "block font-geist text-[14px] font-semibold text-ink";
 ---
 
-<div class="lead-card rounded-[20px] bg-page p-6 text-left text-ink sm:p-8" data-lead>
+<div class="lead-card rounded-[24px] bg-page p-6 text-left text-ink sm:p-8" data-lead>
   <form class="flex flex-col gap-5" novalidate data-lead-form>
     <div class="grid gap-5 sm:grid-cols-2">
       <div>
-        <label for="lead-name" class="block font-geist text-[14px] font-medium" data-i18n="lead.name">Ismingiz</label>
+        <label for="lead-name" class={labelCls} data-i18n="lead.name">Ismingiz</label>
         <input
           id="lead-name"
           name="name"
@@ -56,8 +60,8 @@ const inputCls =
         />
       </div>
       <div>
-        <label for="lead-phone" class="block font-geist text-[14px] font-medium" data-i18n="lead.phone">Telefon raqam</label>
-        <div class:list={["mt-2 flex items-center gap-2", inputCls, "focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/25"]}>
+        <label for="lead-phone" class={labelCls} data-i18n="lead.phone">Telefon raqam</label>
+        <div class:list={["mt-2 flex items-center gap-2", fieldCls, "focus-within:border-ink focus-within:ring-[3px] focus-within:ring-accent"]}>
           <span class="shrink-0 text-muted">+998</span>
           <input
             id="lead-phone"
@@ -66,7 +70,7 @@ const inputCls =
             inputmode="numeric"
             autocomplete="tel-national"
             required
-            class="w-full min-w-0 bg-transparent outline-none placeholder:text-muted/70"
+            class="w-full min-w-0 bg-transparent outline-none placeholder:text-muted/60"
             placeholder="90 123 45 67"
           />
         </div>
@@ -74,7 +78,7 @@ const inputCls =
     </div>
 
     <fieldset>
-      <legend class="font-geist text-[14px] font-medium">
+      <legend class="font-geist text-[14px] font-semibold text-ink">
         <span data-i18n="lead.type">Biznesingiz</span>
         <span class="font-normal text-muted" data-i18n="lead.optional">(ixtiyoriy)</span>
       </legend>
@@ -84,7 +88,7 @@ const inputCls =
             <label class="cursor-pointer">
               <input type="radio" name="businessType" value={t.v} class="peer sr-only" />
               <span
-                class="inline-flex h-10 items-center rounded-full border border-hairline px-4 font-geist text-[14px] transition-colors duration-200 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-on-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink/40"
+                class="inline-flex h-11 items-center rounded-full border border-ink/20 px-4 font-geist text-[14px] transition-colors duration-200 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-on-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink/40"
                 data-i18n={t.k}
               >
                 {t.uz}
@@ -96,7 +100,7 @@ const inputCls =
     </fieldset>
 
     <div>
-      <label for="lead-city" class="block font-geist text-[14px] font-medium">
+      <label for="lead-city" class={labelCls}>
         <span data-i18n="lead.city">Shahar</span>
         <span class="font-normal text-muted" data-i18n="lead.optional">(ixtiyoriy)</span>
       </label>
@@ -117,13 +121,13 @@ const inputCls =
       <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
     </div>
 
-    <p class="hidden rounded-xl bg-[oklch(63%_0.2_25/0.12)] px-4 py-3 font-geist text-[14px] text-ink" role="alert" data-lead-invalid>
+    <p class="wizard-error hidden rounded-[12px] px-4 py-3 font-geist text-[14px]" role="alert" data-lead-invalid>
       <span data-i18n="lead.invalid">Ism va to'liq telefon raqamini kiriting.</span>
     </p>
 
     <button
       type="submit"
-      class="btn-solid h-[52px] w-full px-7 font-geist text-[15px] font-semibold"
+      class="btn-solid btn w-full"
       data-lead-submit
     >
       <span data-i18n="lead.submit" data-lead-label>Menga qo'ng'iroq qiling</span>
@@ -150,8 +154,8 @@ const inputCls =
       Iltimos, bizga qo'ng'iroq qiling yoki pochtaga yozing, darhol javob beramiz.
     </p>
     <div class="mt-5 flex flex-wrap gap-3">
-      <a href={`tel:${PHONE_TEL}`} class="btn-solid h-[48px] px-6 font-geist text-[15px] font-semibold">{PHONE_DISPLAY}</a>
-      <a href="mailto:support@octopos.uz" class="btn-outline h-[48px] px-6 font-geist text-[15px] font-semibold">support@octopos.uz</a>
+      <a href={`tel:${PHONE_TEL}`} class="btn-solid btn">{PHONE_DISPLAY}</a>
+      <a href="mailto:support@octopos.uz" class="btn-outline btn">support@octopos.uz</a>
     </div>
   </div>
 </div>
