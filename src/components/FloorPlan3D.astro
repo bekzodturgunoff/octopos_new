@@ -30,9 +30,20 @@ function planVars(t: Tokens, dark: boolean) {
     `--p-obj:${c(t.s500)}`,
     `--p-other:${c(t.s600)}`,
     `--p-leg:${c(t.s600)}`,
-    `--p-wall:${c(t.secondary)}`,
+    // Walls as Dash staging draws them: light sides under a dark top; glass seen through, in Dash's blue.
+    `--p-wall:${c(t.s400)}`,
+    `--p-wall-top:${c(t.primary)}`,
+    `--p-glass:oklch(70% 0.11 240 / ${dark ? 0.22 : 0.2})`,
+    `--p-glass-top:oklch(70% 0.11 240 / 0.5)`,
+    `--p-back:${c(t.s600)}`,
+    `--p-chair:${c(t.s500)}`,
+    `--p-chair-back:${c(t.s600)}`,
+    `--p-tread:${c(t.s300)}`,
+    `--p-rug:color-mix(in oklab, ${c(t.s400)} 70%, ${c(t.s200)})`,
+    `--p-pot:${c(t.s500)}`,
     `--p-plant:${c(t.accent)}`,
     `--p-green:${c(t.accent)}`,
+    `--p-green-back:color-mix(in oklab, ${c(t.accent)} 78%, ${c(t.emphasis)})`,
     `--p-shade:${dark ? "oklch(10% 0.01 137)" : c(t.primary)}`,
     `--p-border:${c(t.secondary, 0.4)}`,
     `--p-border-2:${c(t.border, dark ? 0.6 : 0.35)}`,
@@ -202,7 +213,8 @@ const planCss = [
       area: f.area,
       smooth: !!f.smooth,
       points: f.points,
-      label: f.label ? ([f.label.at.x, f.label.at.y, f.label.at.z, f.label.text] as const) : undefined,
+      label: f.label ? ([f.label.at.x, f.label.at.y, f.label.at.z, f.label.text, f.label.kind] as const) : undefined,
+      corners: f.label?.corners,
       group: f.group,
     }));
     // Each object's footprint and the directions across its edges, to find a line between two of them.
@@ -338,19 +350,33 @@ const planCss = [
         const stroke = face.smooth ? face.color : face.area ? "var(--p-border)" : "var(--p-border-2)";
         return `<polygon points="${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="${face.color}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>`;
       };
+      // A name as Dash writes it: a place bold, what stands there lighter, an area's name larger.
+      const text = (face: Drawn["face"]) => {
+        const [x, y, z, label, kind] = face.label!;
+        // Drawn small (a phone), what stands there goes unnamed: tables and areas keep theirs.
+        if (kind === "fixture" && scale * 40 < 10) return "";
+        const at = project({ x, y, z });
+        const colour = face.fill === "green" || face.fill === "green-back" ? "var(--p-text-on-green)" : "var(--p-text)";
+        const size = kind === "area" ? fontSize * 1.15 : kind === "fixture" ? fontSize * 0.92 : fontSize;
+        const weight = kind === "fixture" ? 500 : 600;
+        const opacity = kind === "fixture" ? ' opacity="0.75"' : "";
+        return `<text x="${at.x.toFixed(1)}" y="${at.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${colour}" font-size="${size.toFixed(1)}" font-weight="${weight}"${opacity}>${label}</text>`;
+      };
       let out = floors.map(polygon).join("");
+      for (const d of floors) if (d.face.label && !d.face.corners) out += text(d.face);
       for (const id of order) {
         const piece = pieces.get(id)!;
         piece.faces.sort((a, b) => a.depth - b.depth);
         for (const d of piece.faces) out += polygon(d);
         // Its label with it, so a wall in front covers it as it covers the table.
-        for (const { face } of piece.faces) {
-          if (!face.label) continue;
-          const [x, y, z, text] = face.label;
-          const at = project({ x, y, z });
-          const colour = face.fill === "green" ? "var(--p-text-on-green)" : "var(--p-text)";
-          out += `<text x="${at.x.toFixed(1)}" y="${at.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${colour}" font-size="${fontSize.toFixed(1)}" font-weight="600">${text}</text>`;
-        }
+        for (const { face } of piece.faces) if (face.label) out += text(face);
+      }
+      // Each area's name last, at its corner nearest the camera, so no wall stands over it.
+      for (const { face } of floors) {
+        if (!face.corners) continue;
+        const near = face.corners.reduce((best, c) => (project(c).depth > project(best).depth ? c : best));
+        const [, , , label, kind] = face.label!;
+        out += text({ ...face, label: [near.x, near.y, near.z, label, kind] });
       }
       svg.innerHTML = out;
     }

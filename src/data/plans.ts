@@ -24,8 +24,8 @@ export const UZ_PLAN_STRINGS: Record<string, string> = uzTypeAll({
   "plans.getStarted": "Tarifni tanlash",
   "plans.popular": "Eng ko'p tanlangan",
   "plans.noCard": "Bank kartasi talab qilinmaydi",
-  "plans.perMonth": "/oy",
-  "plans.perYear": "/yil",
+  "plans.perMonth": "oy",
+  "plans.perYear": "yil",
   "plans.locations": "{n} ta filial",
   "plans.aiPhotos": "Oyiga {n} ta AI-surati",
   "plans.orders": "Oyiga {n} ta buyurtma",
@@ -172,7 +172,7 @@ export function renderPlanCard(plan: any, _lang: string, cycle: Cycle, L: Label,
         <p class="mt-1.5 font-geist text-[14px] leading-[1.5] text-muted lg:min-h-[63px]">${esc(plan.description ?? "")}</p>
         <div class="mt-5 flex flex-wrap items-baseline gap-x-1.5">
           <span class="display ${priceSize} leading-none">${esc(display)}</span>
-          ${t(suffixKey, "span", "font-geist text-[14px] text-muted")}
+          <span class="font-geist text-[14px] text-muted">/${t(suffixKey)}</span>
         </div>
         ${note}
         ${chips ? `<div class="mt-4 flex flex-wrap gap-1.5">${chips}</div>` : ""}

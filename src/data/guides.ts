@@ -1,6 +1,6 @@
 /**
  * Guides for restaurant and shop owners (uz/ru/en). Every rule stated here is
- * taken from the source listed with it (checked 12 November 2026); where a
+ * taken from the source listed with it (checked 12 November 2026; the integration guide 23 November 2026); where a
  * figure comes from a news report rather than the official text, the guide
  * says so. Re-check the sources before changing a guide.
  *
@@ -1052,6 +1052,267 @@ export const GUIDES: Guide[] = [
             h: "With Octopos",
             p: [
               "Octopos deducts every dish sold from stock by its recipe, and write-offs are recorded with a reason in the stock movements. Batches and expiry dates are tracked; after a stock count, the variance report shows which ingredient came up short and by how much; and you get a Telegram alert when something is running low. Stock is available from the Growth plan.",
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    key: "integration-2026",
+    slugs: { uz: "kassa-va-integratsiya-talablari-2026", ru: "trebovaniya-k-kassam-i-integratsii-2026", en: "cash-register-integration-rules-2026" },
+    app: "pos-market",
+    checked: "2026-11-23",
+    sources: [
+      { label: "Lex.uz: PF-246, 10.12.2025 (naqdsiz to'lovlar va yagona QR-kod)", url: "https://lex.uz/ru/docs/7897677", date: "2026-09-01" },
+      { label: "Lex.uz: PF-175, 27.08.2026 (naqd chegarasi 400 BHM)", url: "https://lex.uz/ru/docs/8442719", date: "2026-08-27" },
+      { label: "Lex.uz: VMQ-943, 23.11.2019 (onlayn NKM va virtual kassa)", url: "https://lex.uz/docs/-4603329", date: "2026-01-23" },
+      { label: "Nrm.uz: Положение (VMQ-943), VMQ-23 va VMQ-393 o'zgarishlari bilan", url: "https://nrm.uz/contentf?doc=608532_1_obshchie_polojeniya&products=3_prakticheskaya_buhgalteriya", date: "2026-10-22" },
+      { label: "Soliq qo'mitasi (gov.uz): «Программы автоматизации учета в общепите должны быть интегрированы с налоговыми органами»", url: "https://gov.uz/ru/soliq/news/view/14525", date: "2024-06-21" },
+      { label: "Soliq qo'mitasi (gov.uz): fiskal modul uchun to'lov", url: "https://gov.uz/oz/soliq/news/view/159148", date: "2026-04-28" },
+      { label: "Buxgalter.uz: «Как работать с онлайн-ККТ по новым требованиям с 1 апреля 2026 года»", url: "https://buxgalter.uz/publish/doc/text214409_kak_rabotat_s_onlayn-kkt_po_novym_trebovaniyam_s_1_aprelya_2026_goda", date: "2026-04-03" },
+      { label: "Soliq qo'mitasi: virtual kassalar reyestri", url: "https://soliq.uz/page/virtual-kassa-reestri", date: "2026-11-23" },
+    ],
+    content: {
+      uz: {
+        title: "Kassa va dasturlar integratsiyasi: 2026-yilgi yangi talablar",
+        desc: "Naqd pulsiz to'lanadigan tovarlar, yagona QR-kod, Asl belgisi kodlari chekda, reyestrdagi kassa va soliq tizimi bilan integratsiya: 2026-yilda nima o'zgardi va kassa provayderingizdan nimani so'rash kerak.",
+        h1: "Kassa va integratsiya: 2026-yilgi yangi talablar",
+        lead: "2026-yilda kassa va savdo dasturlariga bir nechta yangi talab qo'shildi: ayrim tovarlar uchun naqd pul taqiqlandi, yagona QR-kod majburiy bo'ldi, markirovka kodlari chekka tushadigan bo'ldi. Quyida sanalar, rasmiy manbalar va provayderingizdan nimani so'rash kerakligi.",
+        sections: [
+          {
+            h: "Sanalar qisqacha",
+            p: ["Har bir sana rasmiy matndan olingan; manbalar sahifa oxirida."],
+            list: [
+              "1-yanvar 2026 — Markaziy bank yagona QR-kodni joriy etadi (PF-246);",
+              "1-aprel 2026 — alkogol, tamaki, yoqilg'i va boshqa ayrim tovar va xizmatlar uchun faqat karta yoki elektron to'lov (PF-246);",
+              "1-iyul 2026 — yagona QR-kod orqali to'lov qabul qilish savdo va xizmat ko'rsatadigan barcha yuridik shaxslar uchun majburiy (PF-246); markirovkalangan mahsulot sotilganda Asl belgisi kodlari chekka avtomatik tushadi (VMQ-23);",
+              "28-avgust 2026 — naqd to'lov chegarasi 25 mln so'mdan BHMning 400 baravariga o'zgardi (PF-175);",
+              "22-oktabr 2026 — onlayn NKM va virtual kassa nizomiga VMQ-393 o'zgarishlari kuchga kirdi.",
+            ],
+          },
+          {
+            h: "Faqat reyestrdagi kassa va integratsiyalangan dastur",
+            p: [
+              "VMQ-943 nizomiga ko'ra, faqat Davlat reyestriga kiritilgan onlayn NKM va fiskal modulli virtual kassalardan foydalanish mumkin; ular ishlatishdan oldin soliq organida ro'yxatdan o'tkaziladi. Onlayn NKM fiskal hujjatlarni fiskal ma'lumotlar operatoriga real vaqtda yuboradi.",
+              "Soliq qo'mitasi 2024-yil 21-iyunda chakana savdo va umumiy ovqatlanishda ishlatiladigan hisob dasturlari soliq organlarining axborot tizimlari bilan integratsiya qilinishi va Davlat reyestriga kiritilishi shartligini e'lon qilgan. Nizomning 22-oktabr 2026-yildan amal qiladigan tahririda umumiy ovqatlanishda soliq tizimlari bilan integratsiya qilinmagan buyurtma hisobi dasturlaridan foydalanish taqiqlangan.",
+              "Virtual kassalar ro'yxatini Soliq qo'mitasi saytidagi reyestrda tekshirish mumkin.",
+            ],
+          },
+          {
+            h: "Naqd pulsiz to'lanadigan tovar va xizmatlar",
+            p: ["PF-246 ga ko'ra, 1-aprel 2026-yildan quyidagilar uchun to'lov faqat bank kartasi yoki elektron to'lov tizimi orqali qabul qilinadi:"],
+            list: [
+              "davlat organlari xizmatlari;",
+              "elektr energiyasi, tabiiy gaz va ichimlik suvi (bank kassalari orqali to'lovdan tashqari);",
+              "alkogol va tamaki mahsulotlari;",
+              "AYoQShlarda yoqilg'i va elektromobillarni quvvatlash;",
+              "qiymati BHMning 400 baravaridan oshadigan tovar va xizmatlar (qishloq xo'jaligi mahsulotlaridan tashqari) — BHM 412 000 so'm bo'lsa, bu 164,8 mln so'm;",
+              "ko'chmas mulk va 10 yoshgacha bo'lgan avtomobillar.",
+            ],
+          },
+          {
+            h: "Kassa bu cheklovni qanday bajaradi",
+            p: [
+              "Buxgalter.uz 2026-yil 3-apreldagi maqolasida yozishicha, Soliq qo'mitasi tasnif.soliq.uz katalogidagi 28 800 ta MXIK uchun naqd pul qabul qilishni tizimda cheklagan (shundan 22 500 tasi alkogol va tamaki). Ro'yxat 15-aprelda o'zgartirilgan, shuning uchun amaldagisini tasnif.soliq.uz da tekshiring.",
+              "Shu maqoladagi ekspert fikriga ko'ra, kassa cheklovi faqat yordam: cheklangan tovarga naqd pul olmaslik majburiyati sotuvchida qoladi. Chekda bitta tovar naqdga cheklangan bo'lsa, butun chek naqdsiz to'lanadi yoki tovarlar ikki chekka ajratiladi.",
+            ],
+          },
+          {
+            h: "Yagona QR-kod",
+            p: [
+              "PF-246 ga ko'ra, 1-iyul 2026-yildan yagona QR-kod orqali to'lov qabul qilish savdo va xizmat ko'rsatish sohasidagi barcha yuridik shaxslar uchun majburiy, undan foydalanmaslik savdo qoidalarini buzish hisoblanadi. QR-kodni bankingiz beradi.",
+            ],
+          },
+          {
+            h: "Asl belgisi: markirovka kodlari chekda",
+            p: [
+              "VMQ-23 (23-yanvar 2026) bilan nizomga o'zgartirish kiritildi: Asl belgisi tizimidagi raqamli markirovka kodlari chekda majburiy aks ettiriladi. 1-iyul 2026-yildan markirovkalangan mahsulot sotilganda kodlar onlayn NKM chekiga avtomatik tushadi. Kassada har bir donaning kodini skanerlash kerak.",
+            ],
+          },
+          {
+            h: "Fiskal modul uchun to'lov",
+            p: [
+              "Soliq qo'mitasi 2026-yil 28-aprelda tushuntirishicha, fiskal modul uchun yillik to'lov (BHMning 1 baravari, 412 000 so'm) faqat onlayn NKT ishlatadigan tadbirkorlardan olinadi. Onlayn NKT ishlatmasangiz, bu to'lov shart emas.",
+            ],
+          },
+          {
+            h: "Kassa provayderingizdan nimani so'rash kerak",
+            p: ["Dasturingiz virtual kassa yoki boshqa provayder orqali ishlasa, quyidagilarni yozma tasdiqlating:"],
+            list: [
+              "kassa yoki virtual kassa Davlat reyestrida bormi;",
+              "naqd pul MXIK bo'yicha cheklanadimi va ro'yxat yangilanib turadimi;",
+              "yagona QR-kod orqali to'lov qabul qilinadimi va chek beriladimi;",
+              "Asl belgisi kodlari har bir dona uchun chekka tushadimi;",
+              "22-oktabr 2026-yildagi VMQ-393 o'zgarishlaridan keyin dastur yangilanganmi.",
+            ],
+          },
+          {
+            h: "Octopos bilan",
+            p: [
+              "Octopos MarketPOS va RestaurantPOS savdo yopilganda chekni virtual kassa orqali avtomatik chiqaradi. Markirovkalangan mahsulotning har bir dona kodi chek qatoriga tushadi, qaytarish alohida chek bilan rasmiylashtiriladi. Naqd cheklovi va yagona QR-kod sizning kassangizda qanday sozlanganini ulanishdan oldin biz bilan aniqlang.",
+            ],
+          },
+        ],
+      },
+      ru: {
+        title: "Кассы и интеграция программ: новые требования 2026 года",
+        desc: "Товары только за безнал, единый QR-код, коды «Asl belgisi» в чеке, касса из Госреестра и интеграция с налоговыми системами: что изменилось в 2026 году и что спросить у поставщика кассы.",
+        h1: "Кассы и интеграция: новые требования 2026 года",
+        lead: "В 2026 году к кассам и учётным программам добавилось несколько требований: наличные за часть товаров запрещены, единый QR-код стал обязательным, коды маркировки попадают в чек. Ниже — даты, официальные источники и что уточнить у поставщика.",
+        sections: [
+          {
+            h: "Даты коротко",
+            p: ["Каждая дата взята из официального текста; источники — внизу страницы."],
+            list: [
+              "1 января 2026 — Центральный банк внедряет единый QR-код (УП-246);",
+              "1 апреля 2026 — алкоголь, табак, топливо и ряд других товаров и услуг только по карте или через электронные платежи (УП-246);",
+              "1 июля 2026 — приём платежей через единый QR-код обязателен для всех юрлиц в торговле и услугах (УП-246); при продаже маркированных товаров коды «Asl belgisi» автоматически отражаются в чеке (ПКМ-23);",
+              "28 августа 2026 — порог наличных расчётов изменён с 25 млн сумов на 400 БРВ (УП-175);",
+              "22 октября 2026 — вступили в силу изменения ПКМ-393 в Положение об онлайн-ККМ и виртуальной кассе.",
+            ],
+          },
+          {
+            h: "Только касса из реестра и интегрированная программа",
+            p: [
+              "По Положению ПКМ-943 применять можно только онлайн-ККМ и виртуальные кассы с фискальным модулем, внесённые в Государственный реестр; до начала работы их регистрируют в налоговых органах. Онлайн-ККМ передаёт фискальные документы оператору фискальных данных в режиме реального времени.",
+              "Налоговый комитет 21 июня 2024 года сообщил, что учётные программы в рознице и общепите должны быть интегрированы с информационными системами налоговых органов и внесены в Госреестр. В редакции Положения, действующей с 22 октября 2026 года, в общепите запрещены программы учёта заказов, не интегрированные с системами налоговых органов.",
+              "Список виртуальных касс можно проверить в реестре на сайте Налогового комитета.",
+            ],
+          },
+          {
+            h: "Что оплачивается только безналично",
+            p: ["По УП-246 с 1 апреля 2026 года оплата принимается только банковской картой или через электронные платёжные системы за:"],
+            list: [
+              "услуги государственных органов;",
+              "электроэнергию, природный газ и питьевую воду (кроме оплаты через банковские кассы);",
+              "алкогольную и табачную продукцию;",
+              "топливо на АЗС и зарядку электромобилей;",
+              "товары и услуги стоимостью выше 400 БРВ (кроме сельхозпродукции) — при БРВ 412 000 сумов это 164,8 млн сумов;",
+              "недвижимость и автомобили не старше 10 лет.",
+            ],
+          },
+          {
+            h: "Как касса выполняет ограничение",
+            p: [
+              "Buxgalter.uz 3 апреля 2026 года писал, что Налоговый комитет ограничил в системе приём наличных для 28 800 ИКПУ из каталога tasnif.soliq.uz (из них 22 500 — алкоголь и табак). 15 апреля список изменили, поэтому сверяйтесь с действующим на tasnif.soliq.uz.",
+              "По мнению эксперта в той же статье, ограничение в кассе — только подсказка: обязанность не принимать наличные за такие товары лежит на продавце. Если в чеке есть товар с ограничением, весь чек оплачивается безналично или товары разносятся на два чека.",
+            ],
+          },
+          {
+            h: "Единый QR-код",
+            p: [
+              "По УП-246 с 1 июля 2026 года приём платежей через единый QR-код обязателен для всех юрлиц в торговле и услугах, а его неиспользование — нарушение правил торговли. QR-код выдаёт ваш банк.",
+            ],
+          },
+          {
+            h: "Asl belgisi: коды маркировки в чеке",
+            p: [
+              "ПКМ-23 от 23 января 2026 года внёс в Положение обязательное отражение в чеке кодов цифровой маркировки из НИС «Asl belgisi». С 1 июля 2026 года при продаже маркированных товаров коды автоматически попадают в чек онлайн-ККМ. На кассе нужно сканировать код каждой единицы.",
+            ],
+          },
+          {
+            h: "Плата за фискальный модуль",
+            p: [
+              "Налоговый комитет 28 апреля 2026 года разъяснил: ежегодную плату за фискальный модуль (1 БРВ, 412 000 сумов) платят только предприниматели, которые используют онлайн-ККТ. Если вы онлайн-ККТ не используете, платить не нужно.",
+            ],
+          },
+          {
+            h: "Что спросить у поставщика кассы",
+            p: ["Если ваша программа работает через виртуальную кассу или другого поставщика, попросите письменно подтвердить:"],
+            list: [
+              "касса или виртуальная касса есть в Госреестре;",
+              "наличные ограничиваются по ИКПУ, и список обновляется;",
+              "принимается оплата через единый QR-код и на неё выдаётся чек;",
+              "коды «Asl belgisi» попадают в чек по каждой единице;",
+              "программа обновлена после изменений ПКМ-393 от 22 октября 2026 года.",
+            ],
+          },
+          {
+            h: "С Octopos",
+            p: [
+              "Octopos MarketPOS и RestaurantPOS при закрытии продажи автоматически выдают чек через виртуальную кассу. Код маркировки каждой единицы попадает в строку чека, возврат оформляется отдельным чеком. Как в вашей кассе настроены ограничение наличных и единый QR-код, уточните у нас до подключения.",
+            ],
+          },
+        ],
+      },
+      en: {
+        title: "Cash registers and software integration in Uzbekistan: new rules for 2026",
+        desc: "Goods sold only cashless, the single QR code, Asl belgisi codes on the receipt, registered cash registers and integration with tax systems: what changed in 2026 and what to ask your cash-register provider.",
+        h1: "Cash registers and integration: new rules for 2026",
+        lead: "In 2026 several requirements were added for cash registers and sales software in Uzbekistan: cash is banned for some goods, the single QR code became mandatory, and marking codes now go on the receipt. Here are the dates, the official sources and what to check with your provider.",
+        sections: [
+          {
+            h: "The dates in short",
+            p: ["Each date comes from the official text; the sources are listed at the end."],
+            list: [
+              "1 January 2026: the Central Bank introduces the single QR code (Decree UP-246);",
+              "1 April 2026: alcohol, tobacco, fuel and some other goods and services are card or electronic payment only (UP-246);",
+              "1 July 2026: accepting payment by the single QR code is mandatory for every legal entity in trade and services (UP-246); when marked goods are sold, Asl belgisi codes go on the receipt automatically (Resolution 23);",
+              "28 August 2026: the cash threshold changed from 25 million soums to 400 times the base calculation value (Decree UP-175);",
+              "22 October 2026: Resolution 393's changes to the regulation on online cash registers and virtual cash registers took effect.",
+            ],
+          },
+          {
+            h: "Registered cash registers and integrated software only",
+            p: [
+              "Under the regulation approved by Resolution 943, only online cash registers and virtual cash registers with a fiscal module that are in the State Register may be used, and they are registered with the tax authority before use. An online cash register sends fiscal documents to the fiscal data operator in real time.",
+              "On 21 June 2024 the Tax Committee said accounting software used in retail and catering must be integrated with the tax authorities' systems and be in the State Register. In the regulation's wording in force from 22 October 2026, catering businesses may not use order-accounting software that is not integrated with the tax authorities' systems.",
+              "You can check a virtual cash register in the registry on the Tax Committee's website.",
+            ],
+          },
+          {
+            h: "What can be paid only without cash",
+            p: ["Under UP-246, from 1 April 2026 payment is accepted only by bank card or electronic payment system for:"],
+            list: [
+              "services of state bodies;",
+              "electricity, natural gas and drinking water (except payments at bank cash desks);",
+              "alcohol and tobacco;",
+              "fuel at filling stations and electric-vehicle charging;",
+              "goods and services costing more than 400 times the base calculation value (agricultural products excepted), which is 164.8 million soums at a base value of 412,000 soums;",
+              "real estate and vehicles up to 10 years old.",
+            ],
+          },
+          {
+            h: "How the cash register enforces it",
+            p: [
+              "Buxgalter.uz reported on 3 April 2026 that the Tax Committee had blocked cash in its system for 28,800 product (IKPU) codes from the tasnif.soliq.uz catalogue, 22,500 of them alcohol and tobacco. The list changed on 15 April, so check the current one on tasnif.soliq.uz.",
+              "An expert quoted in the same article says the block is only an aid: the duty to refuse cash for these goods stays with the seller. If one item on a receipt is cash-blocked, the whole receipt is paid without cash, or the items are split across two receipts.",
+            ],
+          },
+          {
+            h: "The single QR code",
+            p: [
+              "Under UP-246, from 1 July 2026 accepting payment by the single QR code is mandatory for every legal entity in trade and services, and not using it is a breach of the trading rules. Your bank issues the QR code.",
+            ],
+          },
+          {
+            h: "Asl belgisi: marking codes on the receipt",
+            p: [
+              "Resolution 23 of 23 January 2026 added to the regulation that digital marking codes from the Asl belgisi system must appear on the receipt. From 1 July 2026, when marked goods are sold, the codes go onto the online cash register's receipt automatically. Each unit's code has to be scanned at the till.",
+            ],
+          },
+          {
+            h: "The fiscal module fee",
+            p: [
+              "The Tax Committee explained on 28 April 2026 that the yearly fiscal module fee (one base calculation value, 412,000 soums) is charged only to businesses that use online cash registers. If you do not use one, you do not pay it.",
+            ],
+          },
+          {
+            h: "What to ask your cash-register provider",
+            p: ["If your software works through a virtual cash register or another provider, get written confirmation that:"],
+            list: [
+              "the cash register or virtual cash register is in the State Register;",
+              "cash is blocked by product code and the list is kept up to date;",
+              "single-QR payments are accepted and a receipt is issued for them;",
+              "Asl belgisi codes go on the receipt for every unit;",
+              "the software was updated after Resolution 393's changes of 22 October 2026.",
+            ],
+          },
+          {
+            h: "With Octopos",
+            p: [
+              "Octopos MarketPOS and RestaurantPOS issue the receipt through a virtual cash register automatically when a sale closes. Each unit's marking code goes on its receipt line, and a refund gets its own receipt. Before you connect, check with us how the cash restriction and the single QR code are set up for your register.",
             ],
           },
         ],

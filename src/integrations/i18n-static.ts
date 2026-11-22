@@ -106,6 +106,11 @@ function prefixLinks(html: string, locale: Lang): string {
         const l = (GUIDE_LANGS as readonly string[]).includes(locale) ? (locale as (typeof GUIDE_LANGS)[number]) : "en";
         return `${pre}${guideHubPath(l)}${post}`;
       }
+      const guide = GUIDES.find((g) => url === guidePath(g, "uz"));
+      if (guide) {
+        const l = (GUIDE_LANGS as readonly string[]).includes(locale) ? (locale as (typeof GUIDE_LANGS)[number]) : "en";
+        return `${pre}${guidePath(guide, l)}${post}`;
+      }
       if (LOCALE_SEG.test(url) || ASSET.test(url)) return `${pre}${url}${post}`;
       if (HAS_EXT.test(url.split(/[?#]/)[0])) return `${pre}${url}${post}`;
       return `${pre}/${locale}${url}${post}`;
@@ -458,6 +463,37 @@ export default function i18nStatic(): AstroIntegration {
         }
 
         await writeSitemap(root, bases.sort());
+
+        // Old-site URLs with no page of their own any more (Search Console, Nov 2026): a small page
+        // that forwards to the new one (meta refresh 0, which Google treats as a permanent redirect),
+        // since the host serves files and has no redirect rules. Written after the sitemap, so none
+        // is listed, and never over a real page.
+        const moved: [string, string][] = [
+          ["/features/", "/#features"],
+          ["/uz/features/", "/#features"],
+          ...PREFIXED_LOCALES.map((l): [string, string] => [`/${l}/features/`, `/${l}/#features`]),
+          ["/solutions/", "/en/solutions/"],
+          ...(await readdir(join(root, "en", "solutions"), { withFileTypes: true }).catch(() => []))
+            .filter((d) => d.isDirectory())
+            .map((d): [string, string] => [`/solutions/${d.name}/`, `/en/solutions/${d.name}/`]),
+          ["/uz/yechimlar/qr-menu/", "/yechimlar/qr-menyu/"],
+          ["/yechimlar/qr-menu/", "/yechimlar/qr-menyu/"],
+        ];
+        for (const [from, to] of moved) {
+          const file = join(root, from, "index.html");
+          if (existsSync(file)) continue;
+          const href = new URL(to, "https://octopos.uz");
+          const canonical = `${href.origin}${href.pathname}`;
+          await mkdir(join(root, from), { recursive: true });
+          await writeFile(
+            file,
+            `<!doctype html><html><head><meta charset="utf-8"><title>Octopos</title>` +
+              `<meta name="robots" content="noindex"><link rel="canonical" href="${canonical}">` +
+              `<meta http-equiv="refresh" content="0;url=${to}"></head>` +
+              `<body><a href="${to}">${canonical}</a></body></html>\n`,
+          );
+        }
+        logger.info(`moved: ${moved.length} old URLs forward to their new pages`);
 
         // The same 301s for Cloudflare Pages (it reads dist/_redirects, not
         // vercel.json), so old URLs keep working on either host.

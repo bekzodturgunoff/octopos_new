@@ -15,6 +15,7 @@ import Footer from "../components/Footer.astro";
 import { testimonials, type Testimonial } from "../data/testimonials";
 import { has } from "../data/i18n";
 import { buildPlans } from "../data/plans";
+import { GUIDES, guidePath } from "../data/guides";
 import { faqLd } from "../data/faqs";
 import PlansSection from "../components/PlansSection.astro";
 import FaqSection from "../components/FaqSection.astro";
@@ -89,9 +90,13 @@ const photoTiers = [
  * Set to true to bring it back; nothing else needs to change. */
 const SHOW_FISCAL = false;
 
+/* The loyalty section ("Mijozlar qaytib kelsin") is hidden until loyalty is fully built.
+ * Set to true to bring it back. */
+const SHOW_LOYALTY = false;
+
 const fiscalPoints = [
   { n: 1, t: "Qaytarish ham fiskal chek bilan", d: "Har bir qaytarish alohida fiskal chek bilan rasmiylashtiriladi." },
-  { n: 2, t: "MXIK va qadoq kodlari", d: "Har bir mahsulotga yoki butun biznesga bir marta belgilanadi." },
+  { n: 2, t: "MXIK va Asl belgisi kodlari", d: "MXIK bir marta belgilanadi; markirovkalangan mahsulotning har bir dona kodi chekka tushadi." },
   { n: 3, t: "Chekda soliq QR-kodi", d: "Mijoz QR orqali chekni soliq tizimida tekshira oladi." },
   { n: 4, t: "Fiskal kun o'zi yopiladi", d: "Smena yoki ish kuni yopilganda fiskal kun ham yopiladi." },
   { n: 5, t: "Chek yo'qolmaydi", d: "Fiskal modul javob bermasa, chek avtomatik qayta yuboriladi." },
@@ -117,7 +122,7 @@ const problems = ([
     pain: "Soliq tekshiruvidan xavotirdamisiz?",
     title: "Har bir savdoga fiskal chek, avtomatik",
     body:
-      "Octopos fiskal modul bilan ishlaydi: har bir savdo soliq tizimiga avtomatik yuboriladi, kassir qo'shimcha hech narsa qilmaydi. Mijozlarimiz allaqachon shu tarzda ishlayapti.",
+      "Octopos chekni virtual kassa orqali chiqaradi: har bir savdo soliq tizimiga avtomatik yuboriladi, kassir qo'shimcha hech narsa qilmaydi. 2026-yilgi yangi talablar — naqdsiz tovarlar, yagona QR-kod va markirovka — qo'llanmamizda.",
   },
   {
     n: 1,
@@ -317,6 +322,7 @@ const payLogos = [
                   <p class="mt-5 max-w-[560px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]" data-i18n={`prob.${pr.n}d`}>
                     {pr.body}
                   </p>
+                  <a href={guidePath(GUIDES.find((g) => g.key === "integration-2026")!, "uz")} class="mt-4 inline-flex items-center gap-1.5 font-geist text-[16px] font-semibold text-link underline-offset-4 hover:underline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent" data-i18n="prob.7link">2026-yilgi talablar haqida o'qing →</a>
                 <ul class="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                   {fiscalPoints.map((f) => (
                     <li class="flex gap-3">
@@ -454,7 +460,7 @@ const payLogos = [
     <AiTools />
 
     {/* ---------------- loyalty programs (Loyalty.astro) ---------------- */}
-    <Loyalty />
+    {SHOW_LOYALTY && <Loyalty />}
 
     {/* ---------------- commission calculator (centrepiece) ---------------- */}
     <section class="section" data-calc data-addon="store">
