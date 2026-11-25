@@ -125,8 +125,9 @@ function metaFor(pathname: string): { title: string; desc: string; titleSuffix?:
   if (p === "/404") return { title: "nf.title", desc: "nf.body" };
   if (p === "/pricing") return { title: "meta.pricing.title", desc: "meta.pricing.desc" };
   if (p === "/faq") return { title: "meta.faq.title", desc: "meta.faq.desc" };
-  if (p === "/privacy" || p === "/terms") {
-    const page = p.slice(1);
+  const legalPage = ({ "/privacy": "privacy", "/terms": "terms", "/oferta": "oferta", "/tolov-va-qaytarish": "payments" } as Record<string, string>)[p];
+  if (legalPage) {
+    const page = legalPage;
     return { title: `legal.${page}.title`, desc: `legal.${page}.intro`, titleSuffix: true };
   }
   // App pages: the search title (meta.app.*) and the app's translated summary.

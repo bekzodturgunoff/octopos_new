@@ -8,14 +8,18 @@ import Layout from "../layouts/Layout.astro";
 import TopNav from "./TopNav.astro";
 import Footer from "./Footer.astro";
 import { LEGAL, LEGAL_SECTIONS } from "../data/legal";
+import { MISSING_COMPANY } from "../data/legal-payments";
 
 interface Props {
-  page: "privacy" | "terms";
+  page: "privacy" | "terms" | "oferta" | "payments";
 }
 const { page } = Astro.props;
 const k = (s: string) => `legal.${page}.${s}`;
 const uz = (s: string) => LEGAL[k(s)]?.uz ?? "";
 const n = LEGAL_SECTIONS[page];
+// The offer and payment pages carry the company's details: say at build time which are still blank.
+if ((page === "oferta" || page === "payments") && MISSING_COMPANY.length)
+  console.warn(`[legal] ${page}: company details still empty in src/data/legal-payments.ts: ${MISSING_COMPANY.join(", ")}`);
 ---
 
 <Layout title={`${uz("title")} — Octopos`} description={uz("intro").slice(0, 155)}>
@@ -30,7 +34,7 @@ const n = LEGAL_SECTIONS[page];
           Array.from({ length: n }, (_, i) => i + 1).map((i) => (
             <section>
               <h2 class="font-geist text-[20px] leading-[1.3] font-semibold" data-i18n={k(`s${i}t`)}>{uz(`s${i}t`)}</h2>
-              <p class="mt-2 font-geist text-[16px] leading-[1.7] text-ink/85" data-i18n={k(`s${i}b`)}>{uz(`s${i}b`)}</p>
+              <p class="mt-2 font-geist text-[16px] leading-[1.7] whitespace-pre-line text-ink/85" data-i18n={k(`s${i}b`)}>{uz(`s${i}b`)}</p>
             </section>
           ))
         }
