@@ -8,6 +8,8 @@ import Layout from "../layouts/Layout.astro";
 import TopNav from "./TopNav.astro";
 import Footer from "./Footer.astro";
 import { STRINGS } from "../data/i18n";
+import { buildPlans } from "../data/plans";
+import { OCTOPOS_PRICE_CELL, octoposPriceText } from "../data/guides-compare";
 import { GUIDES, GUIDE_LANGS, GUIDE_UI, guidePath, guideHubPath, type Guide, type GuideLang } from "../data/guides";
 
 interface Props {
@@ -16,6 +18,10 @@ interface Props {
 }
 const { guide, lang } = Astro.props;
 const c = guide.content[lang];
+// Comparison tables show Octopos's live prices (same API and build-time fetch as the pricing page).
+const needsPrice = c.sections.some((s) => s.table?.some((r) => r.includes(OCTOPOS_PRICE_CELL)));
+const priceText = needsPrice ? octoposPriceText(await buildPlans(), lang) : "";
+const cellText = (cell: string) => (cell === OCTOPOS_PRICE_CELL ? priceText : cell);
 const ui = GUIDE_UI[lang];
 const SITE = "https://octopos.uz";
 const url = SITE + guidePath(guide, lang);
@@ -90,6 +96,26 @@ const jsonLd = [
                 ))}
               </ul>
             )}
+            {s.table && (
+              <div class="mt-6 overflow-x-auto rounded-2xl border border-hairline">
+                <table class="w-full min-w-[560px] border-collapse text-left font-geist text-[15px] leading-[1.5]">
+                  <thead>
+                    <tr class="bg-ink/[0.04]">
+                      {s.table[0].map((cell) => <th scope="col" class="px-4 py-3 align-bottom font-semibold">{cell}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.slice(1).map((row) => (
+                      <tr class="border-t border-hairline">
+                        {row.map((cell, i) =>
+                          i === 0 ? <th scope="row" class="px-4 py-3 align-top font-semibold">{cell}</th> : <td class="px-4 py-3 align-top text-ink/90">{cellText(cell)}</td>,
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         ))
       }
@@ -106,7 +132,7 @@ const jsonLd = [
               </li>
             ))}
           </ul>
-          <p class="mt-5 font-geist text-[14px] leading-[1.55] text-muted">{ui.note}</p>
+          <p class="mt-5 font-geist text-[14px] leading-[1.55] text-muted">{guide.note?.[lang] ?? ui.note}</p>
         </aside>
       )}
 

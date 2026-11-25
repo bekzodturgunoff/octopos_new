@@ -7,6 +7,8 @@
  * URLs: uz /qollanmalar/<slug>/, ru /ru/gidy/<slug>/, en /en/guides/<slug>/.
  * Korean and Turkish have no guides; their pages link the English hub.
  */
+import { COMPARISONS } from "./guides-compare";
+
 export const GUIDE_LANGS = ["uz", "ru", "en"] as const;
 export type GuideLang = (typeof GUIDE_LANGS)[number];
 
@@ -20,6 +22,8 @@ export interface GuideSection {
   h: string;
   p: string[];
   list?: string[];
+  /** A comparison table: first row is the header, first cell of each row its label. */
+  table?: string[][];
 }
 export interface GuideContent {
   title: string;
@@ -35,6 +39,8 @@ export interface Guide {
   app: string;
   checked: string;
   sources: { label: string; url: string; date: string }[];
+  /** Shown under the sources instead of the legal note (comparisons are not legal guides). */
+  note?: Record<GuideLang, string>;
   content: Record<GuideLang, GuideContent>;
 }
 
@@ -1319,4 +1325,5 @@ export const GUIDES: Guide[] = [
       },
     },
   },
+  ...COMPARISONS,
 ];
