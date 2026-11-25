@@ -2473,12 +2473,6 @@ export const STRINGS: Record<string, Dict> = {
   },
 
   /* ---------- Octopos AI (AiTools.astro). Mock content is what the AI really produced on staging. ---------- */
-  "ai.eyebrow": {
-    en: "New: Octopos AI",
-    ru: "Новое: Octopos AI",
-    ko: "신규: Octopos AI",
-    tr: "Yeni: Octopos AI",
-  },
   "ai.heading": {
     en: "Ask about your business in your own words",
     ru: "Спрашивайте о своём бизнесе своими словами",
