@@ -91,7 +91,7 @@ const SECURITY: { t: T; b: T } = {
     uz: [
       "• Karta ma'lumotlari faqat bank yoki to'lov tizimining himoyalangan to'lov sahifasida kiritiladi. Octopos karta raqami, amal qilish muddati va SMS-kodlarni ko'rmaydi va saqlamaydi.",
       "• Har bir to'lov karta egasi tomonidan karta emitenti yuborgan bir martalik SMS-kod (yoki 3-D Secure) bilan tasdiqlanadi.",
-      "• To'lovlar Uzum Bankning firibgarlikka qarshi monitoring tizimi orqali tekshiriladi; internet-ekvayring shartnomasida belgilangan limit va cheklovlar (bitta to'lov summasi, to'lovlar soni va boshqalar) qo'llaniladi. Shubhali to'lovni bank rad etishi yoki to'xtatib turishi mumkin.",
+      "• To'lovlar Uzum Bank, Payme va Click'ning firibgarlikka qarshi monitoring tizimlari orqali tekshiriladi; internet-ekvayring va to'lov xizmatlari shartnomalarida belgilangan limit va cheklovlar (bitta to'lov summasi, to'lovlar soni va boshqalar) qo'llaniladi. Shubhali to'lovni bank rad etishi yoki to'xtatib turishi mumkin.",
       "• Octopos shubhali to'lovni (masalan, bir xil kartadan qisqa vaqtda ko'p urinish, hisob egasiga tegishli bo'lmagan karta) bajarmaslik, xizmatni vaqtincha to'xtatish va to'lovchidan shaxsini tasdiqlashni so'rash huquqiga ega.",
       "• Pul faqat to'lov qilingan kartaga qaytariladi — boshqa karta, naqd pul yoki uchinchi shaxs hisobiga qaytarilmaydi.",
       "• Octopos xodimlari hech qachon telefon, Telegram yoki email orqali karta raqami, CVV yoki SMS-kodni so'ramaydi. Bunday so'rov kelsa, javob bermang va bizga xabar bering.",
@@ -100,7 +100,7 @@ const SECURITY: { t: T; b: T } = {
     ru: [
       "• Данные карты вводятся только на защищённой платёжной странице банка или платёжной системы. Octopos не видит и не хранит номер карты, срок действия и SMS-коды.",
       "• Каждый платёж подтверждается держателем карты одноразовым SMS-кодом от банка-эмитента (или 3-D Secure).",
-      "• Платежи проверяются системой антифрод-мониторинга Uzum Bank; действуют лимиты и ограничения, установленные договором интернет-эквайринга (сумма одного платежа, количество платежей и др.). Подозрительный платёж банк может отклонить или приостановить.",
+      "• Платежи проверяются системами антифрод-мониторинга Uzum Bank, Payme и Click; действуют лимиты и ограничения, установленные договорами интернет-эквайринга и платёжных услуг (сумма одного платежа, количество платежей и др.). Подозрительный платёж банк может отклонить или приостановить.",
       "• Octopos вправе не проводить подозрительный платёж (например, много попыток с одной карты за короткое время, карта, не принадлежащая владельцу аккаунта), временно приостановить услугу и попросить плательщика подтвердить личность.",
       "• Деньги возвращаются только на карту, с которой была оплата, — не на другую карту, не наличными и не на счёт третьего лица.",
       "• Сотрудники Octopos никогда не спрашивают номер карты, CVV или SMS-код по телефону, в Telegram или по email. Если вас об этом просят — не отвечайте и сообщите нам.",
@@ -109,7 +109,7 @@ const SECURITY: { t: T; b: T } = {
     en: [
       "• Card details are entered only on the secure payment page of the bank or payment system. Octopos never sees or stores the card number, expiry date or SMS codes.",
       "• Every payment is confirmed by the cardholder with a one-time SMS code from the card issuer (or 3-D Secure).",
-      "• Payments are checked by Uzum Bank's anti-fraud monitoring, and the limits and restrictions set by the internet acquiring agreement apply (amount per payment, number of payments and others). The bank may decline or hold a suspicious payment.",
+      "• Payments are checked by the anti-fraud monitoring of Uzum Bank, Payme and Click, and the limits and restrictions set by the internet acquiring and payment service agreements apply (amount per payment, number of payments and others). The bank may decline or hold a suspicious payment.",
       "• Octopos may refuse a suspicious payment (for example, many attempts from one card in a short time, or a card that does not belong to the account holder), suspend the service temporarily, and ask the payer to confirm their identity.",
       "• Money is refunded only to the card that paid — never to another card, in cash or to a third party's account.",
       "• Octopos staff never ask for a card number, CVV or SMS code by phone, Telegram or email. If anyone asks, don't answer and tell us.",
@@ -147,19 +147,19 @@ const REFUND_HOW: T = {
 
 const METHODS: T = {
   uz: [
-    "• Uzum Bank (Uzum Pay) orqali — Uzcard va Humo kartalari;",
+    "• Uzum Bank (Uzum Pay), Payme va Click orqali — Uzcard va Humo kartalari;",
     "• Dodo Payments orqali — xalqaro Visa va Mastercard kartalari.",
-    "To'lov Dash'dagi «Tarif» bo'limidan amalga oshiriladi: tarif va davrni (oylik yoki yillik) tanlaysiz, bank to'lov sahifasiga o'tasiz, karta ma'lumotlarini kiritib, SMS-kod bilan tasdiqlaysiz. To'lovdan keyin elektron chek beriladi.",
+    "To'lov Dash'dagi «Tarif» bo'limidan amalga oshiriladi: tarif va davrni (oylik yoki yillik) tanlaysiz, to'lov usulini (Uzum, Payme, Click yoki xalqaro karta) tanlab, uning to'lov sahifasiga o'tasiz, karta ma'lumotlarini kiritib, SMS-kod bilan tasdiqlaysiz. To'lovdan keyin elektron chek beriladi.",
   ].join("\n"),
   ru: [
-    "• через Uzum Bank (Uzum Pay) — карты Uzcard и Humo;",
+    "• через Uzum Bank (Uzum Pay), Payme и Click — карты Uzcard и Humo;",
     "• через Dodo Payments — международные карты Visa и Mastercard.",
-    "Оплата проводится в разделе «Тариф» в Dash: выбираете тариф и период (месяц или год), переходите на платёжную страницу банка, вводите данные карты и подтверждаете SMS-кодом. После оплаты выдаётся электронный чек.",
+    "Оплата проводится в разделе «Тариф» в Dash: выбираете тариф и период (месяц или год), способ оплаты (Uzum, Payme, Click или международная карта) и переходите на его платёжную страницу, вводите данные карты и подтверждаете SMS-кодом. После оплаты выдаётся электронный чек.",
   ].join("\n"),
   en: [
-    "• through Uzum Bank (Uzum Pay) — Uzcard and Humo cards;",
+    "• through Uzum Bank (Uzum Pay), Payme and Click — Uzcard and Humo cards;",
     "• through Dodo Payments — international Visa and Mastercard cards.",
-    "You pay in the «Plan» section of Dash: choose the plan and period (monthly or yearly), go to the bank's payment page, enter your card details and confirm with an SMS code. You get an electronic receipt after paying.",
+    "You pay in the «Plan» section of Dash: choose the plan and period (monthly or yearly) and the way to pay (Uzum, Payme, Click or an international card), go to its payment page, enter your card details and confirm with an SMS code. You get an electronic receipt after paying.",
   ].join("\n"),
 };
 
@@ -170,9 +170,9 @@ const PRICE: T = {
 };
 
 const ACCESS: T = {
-  uz: "Xizmat to'lov bank tomonidan tasdiqlangan zahoti ochiladi — odatda bir necha soniyada. Obuna har oy yoki har yil avtomatik yangilanadi. Obunani Dash'da istalgan vaqtda bekor qilishingiz mumkin: keyingi davr uchun pul yechilmaydi, xizmat to'langan davr oxirigacha ishlaydi.",
-  ru: "Услуга открывается сразу после подтверждения платежа банком — обычно за несколько секунд. Подписка продлевается автоматически каждый месяц или год. Отменить её можно в Dash в любой момент: за следующий период деньги не списываются, услуга работает до конца оплаченного периода.",
-  en: "The service opens as soon as the bank confirms the payment — usually within seconds. The subscription renews automatically every month or year. You can cancel any time in Dash: nothing is charged for the next period and the service works until the paid period ends.",
+  uz: "Xizmat to'lov bank yoki to'lov tizimi tomonidan tasdiqlangan zahoti ochiladi — odatda bir necha soniyada. Obuna har oy yoki har yil avtomatik yangilanadi. Obunani Dash'da istalgan vaqtda bekor qilishingiz mumkin: keyingi davr uchun pul yechilmaydi, xizmat to'langan davr oxirigacha ishlaydi.",
+  ru: "Услуга открывается сразу после подтверждения платежа банком или платёжной системой — обычно за несколько секунд. Подписка продлевается автоматически каждый месяц или год. Отменить её можно в Dash в любой момент: за следующий период деньги не списываются, услуга работает до конца оплаченного периода.",
+  en: "The service opens as soon as the bank or payment system confirms the payment — usually within seconds. The subscription renews automatically every month or year. You can cancel any time in Dash: nothing is charged for the next period and the service works until the paid period ends.",
 };
 
 type Entry = Partial<Record<"uz" | "ru" | "en" | "ko" | "tr", string>>;
