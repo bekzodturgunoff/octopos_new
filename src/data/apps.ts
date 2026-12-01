@@ -258,6 +258,8 @@ export const apps: App[] = [
     name: "Order",
     tur: "QR Menyu",
     desc: "Ilova o'rnatmasdan, stol ustidagi QR-kod orqali taomlarni fotosuratlari bilan ko'rish, savatga qo'shish va darhol to'lash.",
+    // Gallery: the storefront's table page (staging, "Cafe Family", table 5), as a guest sees it after scanning.
+    order: ["menu", "variants", "product", "table"],
     features: [
       "QR-kod — ilovasiz, to'g'ridan-to'g'ri brauzerda",
       "Ofitsiantni chaqirish, hisob so'rash va fikr bildirish",
@@ -265,6 +267,12 @@ export const apps: App[] = [
       "Ishonch rejimi: xodim buyurtmani tasdiqlaydi",
       "Xuddi shu stolga qo'shimcha taom buyurtma qilish",
     ],
+    frames: {
+      "guest-menu": "Stol menyusi: QR-kodni skanerlagandan keyin",
+      "guest-variants": "Taom variantini tanlash va savatga qo'shish",
+      "guest-product": "Taom sahifasi: rasm, variantlar va narx",
+      "guest-table": "Stol paneli: xodimni chaqirish, hisob so'rash, fikr qoldirish",
+    },
   },
   {
     slug: "website",

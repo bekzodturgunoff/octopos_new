@@ -29,7 +29,7 @@ const ld = (node: Record<string, unknown>) =>
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,7 +44,8 @@ const ld = (node: Record<string, unknown>) =>
           try {
             stored = localStorage.getItem("theme");
           } catch (_) {}
-          var explicit = stored === "dark" || stored === "light";
+          // Light by default; dark only when the visitor chose it (theme toggle).
+          // The OS setting is not followed.
           var sync = function (resolved) {
             document.documentElement.setAttribute("data-theme", resolved);
             document.documentElement.style.colorScheme = resolved;
@@ -59,15 +60,7 @@ const ld = (node: Record<string, unknown>) =>
             var cs = document.querySelector('meta[name="color-scheme"]');
             if (cs) cs.setAttribute("content", resolved);
           };
-          var mq = window.matchMedia("(prefers-color-scheme: dark)");
-          if (explicit) {
-            sync(stored);
-          } else {
-            sync(mq.matches ? "dark" : "light");
-            mq.addEventListener("change", function (e) {
-              sync(e.matches ? "dark" : "light");
-            });
-          }
+          sync(stored === "dark" ? "dark" : "light");
         } catch (e) {}
       })();
     </script>

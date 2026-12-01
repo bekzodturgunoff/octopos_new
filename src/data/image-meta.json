@@ -1338,5 +1338,45 @@
     "w": 1280
    }
   ]
+ },
+ "/app_images/guest/guest-menu.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-menu.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-variants.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-variants.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-table.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-table.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-product.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-product.w800.webp",
+    "w": 800
+   }
+  ]
  }
 }

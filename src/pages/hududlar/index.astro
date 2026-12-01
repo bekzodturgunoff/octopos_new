@@ -1,0 +1,112 @@
+---
+/**
+ * /hududlar/ — index of the local pages. Uzbek only (see CITY_ONLY in
+ * src/integrations/i18n-static.ts). Every region hub and topic page is
+ * reachable from here, so nothing depends on the sitemap alone.
+ */
+import Layout from "../../layouts/Layout.astro";
+import TopNav from "../../components/TopNav.astro";
+import Footer from "../../components/Footer.astro";
+import { REGIONS, TOPICS, REGION_HUB, regionPath } from "../../data/regions";
+
+const SITE = "https://octopos.uz";
+const url = `${SITE}${REGION_HUB}`;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Hududlar", item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#list`,
+    itemListElement: REGIONS.map((r, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `Kassa tizimi — ${r.name}`,
+      url: `${SITE}${regionPath(r)}`,
+    })),
+  },
+];
+---
+
+<Layout
+  title="Hududlar bo'yicha kassa tizimi — Octopos"
+  description="Octopos O'zbekistonning barcha hududlarida: Toshkent, Samarqand, Namangan, Andijon, Buxoro, Farg'ona va boshqa viloyatlarda kassa tizimini joyida o'rnatamiz."
+  jsonLd={jsonLd}
+  alternates={[
+    { lang: "uz", href: url },
+    { lang: "x-default", href: url },
+  ]}
+>
+  <TopNav />
+  <main data-lang-home>
+    <section class="on-forest band mt-2">
+      <div class="wrap pt-8 pb-10 lg:pt-12 lg:pb-14">
+        <nav aria-label="Breadcrumb" class="font-geist text-[14px] leading-5 font-medium text-muted">
+          <a href="/" class="rounded transition-colors duration-200 ease-out hover:text-ink">Bosh sahifa</a>
+          <span class="mx-2" aria-hidden="true">/</span>
+          <span aria-current="page">Hududlar</span>
+        </nav>
+        <div class="mt-8 max-w-[900px] lg:mt-10">
+          <h1 class="display display-1">Hududlar bo'yicha kassa tizimi</h1>
+          <p class="mt-5 max-w-[720px] font-geist text-[17px] leading-[1.6] text-ink/90 lg:text-[20px]">
+            O'zbekistonning {REGIONS.length} hududida ishlaymiz: kassani joyida sozlaymiz, menyu yoki
+            mahsulotlar ro'yxatini kiritamiz va jamoani o'qitamiz. Hududingizni tanlang — u yerda
+            nimalarni avtomatlashtirishimizni ko'rasiz.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" data-plan-trigger="starter" class="btn-solid btn">Bepul sinab ko'ring</button>
+          <a href="tel:+998941500330" class="btn-outline btn">+998 94 150 03 30</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            REGIONS.map((r) => (
+              <li class="flex">
+                <a
+                  href={regionPath(r)}
+                  class="card group flex w-full flex-col p-6 transition-colors duration-200 ease-out hover:bg-[color-mix(in_oklab,var(--color-card)_88%,white)] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent lg:p-8"
+                >
+                  <h2 class="font-geist text-[20px] leading-[1.3] font-semibold">{r.name}</h2>
+                  <p class="mt-2 font-geist text-[14px] leading-[1.5] text-muted">
+                    {r.districts.slice(0, 4).join(", ")} va boshqalar
+                  </p>
+                  <span class="mt-5 inline-flex items-center gap-1.5 font-geist text-[14px] font-semibold text-link">
+                    {TOPICS.length} yechim
+                    <svg class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="on-forest band-top">
+      <div class="wrap py-16 lg:py-24">
+        <h2 class="display display-2 max-w-[760px]">Hududingiz ro'yxatda yo'qmi?</h2>
+        <p class="mt-5 max-w-[520px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]">
+          Yozing — qaysi tumanda ekanini aniqlaymiz va o'rnatishni kelishamiz.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="tel:+998941500330" class="btn-solid btn">+998 94 150 03 30</a>
+          <a href="mailto:support@octopos.uz" class="btn-outline btn">support@octopos.uz</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

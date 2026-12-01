@@ -1,5 +1,12 @@
 # Website leads → Helm: backend task
 
+> **Status (2026-12-01): not used for now.** The form posts to `https://leads.itsbek.me/api/lead`,
+> a Cloudflare Worker in `workers/lead/` that sends the lead to the Octopos Telegram group through
+> @octopos_bug_report_bot ("🙋 Olaman" button handled in `kdsx-bug-bot`) and emails a copy to
+> support@octopos.uz. This document is
+> the later plan for storing leads in kdsx-api and Helm tasks; switching to it means changing
+> `LEADS_URL` in `src/components/LeadForm.astro` back to `https://api.octopos.uz/leads.create`.
+
 The landing page (octopos.uz) has a **"call me back" form**. When an owner fills it in, the lead must reach the Octopos team in Telegram as a **Helm team alert with the "🙋 Take it" button**. Whoever presses it gets a **call task in Helm** with the person's name and phone.
 
 The website side is **done and live-ready**. It sends to an endpoint that **does not exist yet**: `POST https://api.octopos.uz/leads.create` currently returns `404`, so the site shows a "call us / Telegram" fallback instead. Nothing needs to change on the website when you finish this; it starts working as soon as the endpoint returns `200`.

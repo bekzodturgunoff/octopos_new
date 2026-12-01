@@ -1,8 +1,11 @@
 /**
- * Solution pages (14 topics × uz/ru/en/ko). The text is the previous
- * octopos.uz's, carried over word for word so the indexed pages keep their
- * content and URLs; layout and styling are the current site's
- * (SolutionPage.astro). Generated once from the old landingpage repo.
+ * Solution pages (17 topics × uz/ru/en/ko). The first 14 carry the previous
+ * octopos.uz's text word for word, so the indexed pages keep their content and
+ * URLs (generated once from the old landingpage repo). The last three
+ * (store-pos, cash-register-software, restaurant-software) were added for
+ * searches the old site had no page for: "do'kon uchun dastur", "kassa
+ * dasturi", "программа для магазина", "кассовая программа", "программа для
+ * ресторана". Layout and styling are the current site's (SolutionPage.astro).
  *
  * URLs: uz /yechimlar/<slug>/ (the old /uz/ prefix 301s here), ru
  * /ru/resheniya/<slug>/, en and ko /<lang>/solutions/<slug>/ — exactly the
@@ -4236,6 +4239,1018 @@ export const SOLUTIONS: Solution[] = [
      }
     ],
     "ctaH": "레스토랑을 통제하세요"
+   }
+  }
+ },
+ {
+  "key": "store-pos",
+  "app": "pos-market",
+  "slugs": {
+   "uz": "dokon-uchun-dastur",
+   "ru": "programma-dlya-magazina",
+   "en": "retail-pos",
+   "ko": "retail-pos"
+  },
+  "content": {
+   "uz": {
+    "title": "Do'kon va market uchun dastur — kassa, qoldiq va fiskal chek",
+    "desc": "Do'kon, magazin va market uchun dastur: shtrix-kod va tarozi bilan savdo, tovar qoldig'i, qaytarish, smena hisoboti va fiskal chek. Joyida o'rnatamiz.",
+    "name": "Do'kon uchun dastur",
+    "h1": "Do'kon va market uchun dastur",
+    "lead": "MarketPOS do'konni avtomatlashtiradi: shtrix-kod va tarozi bilan tez savdo, tovar qoldig'i o'zi hisoblanadi, har savdoga fiskal chek chiqadi. Mahsulotlar ro'yxatini Excel'dan yuklaymiz.",
+    "probH": "Do'konda nima qiyin?",
+    "prob": [
+     {
+      "t": "Qoldiq noma'lum",
+      "d": "Qaysi tovar tugaganini sotuvchi xaridor so'raganda biladi. Inventarizatsiya kunlab cho'ziladi."
+     },
+     {
+      "t": "Kassada navbat",
+      "d": "Narxni qidirish va qo'lda yozish vaqt oladi, xatolar esa pulga tushadi."
+     },
+     {
+      "t": "Smena oxirida farq",
+      "d": "Kassadagi naqd pul hisob bilan mos kelmaydi va sababini topish qiyin."
+     }
+    ],
+    "featH": "MarketPOS nima qiladi?",
+    "featP": "Kassa, qoldiq va hisobot — bitta dasturda, do'kon va market uchun.",
+    "feat": [
+     {
+      "t": "Shtrix-kod va tarozi",
+      "d": "Skaner va tarozi ulanadi: tovar bir bosishda chekka tushadi, narx o'zi chiqadi."
+     },
+     {
+      "t": "Tovar qoldig'i",
+      "d": "Har savdo qoldiqdan ayiriladi; tugagan tovar sotuvdan to'xtatiladi."
+     },
+     {
+      "t": "Qaytarish va almashtirish",
+      "d": "Qaytarish, almashtirish va do'kon krediti — har biri o'z cheki bilan."
+     },
+     {
+      "t": "Smena hisoboti",
+      "d": "Smena ochiladi va yopiladi; naqd, karta va qaytarishlar bitta hisobotda."
+     },
+     {
+      "t": "Ulgurji narxlar",
+      "d": "Mijoz guruhlari uchun alohida narx, masalan ulgurji xaridorlarga."
+     },
+     {
+      "t": "Xaridor ekrani",
+      "d": "Ikkinchi ekranda xaridor tovarlar va summani ko'rib turadi."
+     }
+    ],
+    "stepsH": "Uch qadamda boshlang",
+    "steps": [
+     {
+      "t": "Tovarlarni yuklang",
+      "d": "Excel'dan yoki shtrix-kod bilan — o'zimiz yordam beramiz."
+     },
+     {
+      "t": "Uskunani ulang",
+      "d": "Skaner, tarozi, chek printeri va karta terminali."
+     },
+     {
+      "t": "Savdoni boshlang",
+      "d": "Kassirlarni joyida o'qitamiz, keyin Telegramda yordam beramiz."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Market va do'kon uchun dastur nima qiladi?",
+      "a": "Savdo, chek, tovar qoldig'i, qaytarish va kunlik hisobotni bitta joyda yuritadi."
+     },
+     {
+      "q": "Fiskal chek chiqaradimi?",
+      "a": "Ha, har savdo virtual kassa orqali soliq tizimiga yuboriladi, qaytarish ham chek bilan."
+     },
+     {
+      "q": "Internet uzilsa ishlaydimi?",
+      "a": "Ha, savdo davom etadi; aloqa qaytgach ma'lumot o'zi sinxronlanadi."
+     },
+     {
+      "q": "Qaysi uskunalar kerak?",
+      "a": "Kompyuter yoki planshet, shtrix-kod skaneri, chek printeri; kerak bo'lsa tarozi va pul qutisi."
+     }
+    ],
+    "ctaH": "Do'koningizni avtomatlashtiring"
+   },
+   "ru": {
+    "title": "Программа для магазина — касса, учёт товара и фискальный чек",
+    "desc": "Программа для магазина и маркета в Узбекистане: продажа по штрихкоду и весам, учёт остатков, возвраты, отчёт по смене и фискальный чек. Установка на месте.",
+    "name": "Программа для магазина",
+    "h1": "Программа для магазина и маркета",
+    "lead": "MarketPOS автоматизирует магазин: быстрая продажа по штрихкоду и весам, остатки считаются сами, на каждую продажу — фискальный чек. Список товаров загрузим из Excel.",
+    "probH": "Что мешает магазину?",
+    "prob": [
+     {
+      "t": "Остатки неизвестны",
+      "d": "Что закончилось, продавец узнаёт, когда спрашивает покупатель. Инвентаризация тянется днями."
+     },
+     {
+      "t": "Очереди на кассе",
+      "d": "Поиск цены и ручной ввод отнимают время, а ошибки стоят денег."
+     },
+     {
+      "t": "Расхождения в конце смены",
+      "d": "Наличные в кассе не сходятся с учётом, и причину трудно найти."
+     }
+    ],
+    "featH": "Что делает MarketPOS?",
+    "featP": "Касса, учёт товара и отчёты — в одной программе для магазина и маркета.",
+    "feat": [
+     {
+      "t": "Штрихкод и весы",
+      "d": "Подключаются сканер и весы: товар попадает в чек одним касанием, цена подставляется сама."
+     },
+     {
+      "t": "Учёт остатков",
+      "d": "Каждая продажа списывает остаток; закончившийся товар снимается с продажи."
+     },
+     {
+      "t": "Возврат и обмен",
+      "d": "Возврат, обмен и кредит магазина — каждый со своим чеком."
+     },
+     {
+      "t": "Отчёт по смене",
+      "d": "Смена открывается и закрывается; наличные, карты и возвраты — в одном отчёте."
+     },
+     {
+      "t": "Оптовые цены",
+      "d": "Отдельные цены для групп клиентов, например для оптовых покупателей."
+     },
+     {
+      "t": "Экран покупателя",
+      "d": "На втором экране покупатель видит товары и сумму."
+     }
+    ],
+    "stepsH": "Начните в три шага",
+    "steps": [
+     {
+      "t": "Загрузите товары",
+      "d": "Из Excel или по штрихкоду — поможем сами."
+     },
+     {
+      "t": "Подключите оборудование",
+      "d": "Сканер, весы, чековый принтер и терминал."
+     },
+     {
+      "t": "Начните продавать",
+      "d": "Обучим кассиров на месте, дальше — поддержка в Telegram."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Что умеет программа для магазина?",
+      "a": "Ведёт продажи, чеки, остатки товара, возвраты и дневной отчёт в одном месте."
+     },
+     {
+      "q": "Печатает фискальный чек?",
+      "a": "Да, каждая продажа уходит в налоговую через виртуальную кассу, возврат — тоже с чеком."
+     },
+     {
+      "q": "Работает без интернета?",
+      "a": "Да, продажи продолжаются; когда связь вернётся, данные синхронизируются сами."
+     },
+     {
+      "q": "Какое нужно оборудование?",
+      "a": "Компьютер или планшет, сканер штрихкодов, чековый принтер; при необходимости весы и денежный ящик."
+     }
+    ],
+    "ctaH": "Автоматизируйте свой магазин"
+   },
+   "en": {
+    "title": "Retail POS for shops and markets — checkout, stock and fiscal receipts",
+    "desc": "Retail POS for shops and grocery markets in Uzbekistan: barcode and scale checkout, stock levels, returns, shift reports and fiscal receipts. Set up on site.",
+    "name": "Retail POS",
+    "h1": "Retail POS for shops and markets",
+    "lead": "MarketPOS runs your shop: fast checkout with a barcode scanner and scale, stock that counts itself, and a fiscal receipt for every sale. We import your product list from Excel.",
+    "probH": "What slows a shop down?",
+    "prob": [
+     {
+      "t": "Unknown stock",
+      "d": "Staff find out an item is gone when a customer asks. Stocktakes drag on for days."
+     },
+     {
+      "t": "Queues at the till",
+      "d": "Looking up prices and typing them in takes time, and mistakes cost money."
+     },
+     {
+      "t": "End-of-shift gaps",
+      "d": "Cash in the drawer doesn't match the records, and the reason is hard to find."
+     }
+    ],
+    "featH": "What MarketPOS does",
+    "featP": "Checkout, stock and reports in one app built for shops and markets.",
+    "feat": [
+     {
+      "t": "Barcode and scale",
+      "d": "Connect a scanner and a scale: items go on the receipt in one tap, with the price filled in."
+     },
+     {
+      "t": "Stock levels",
+      "d": "Every sale takes stock down; items that run out are paused for sale."
+     },
+     {
+      "t": "Returns and exchanges",
+      "d": "Returns, exchanges and store credit, each with its own receipt."
+     },
+     {
+      "t": "Shift reports",
+      "d": "Open and close shifts; cash, card and returns in a single report."
+     },
+     {
+      "t": "Wholesale prices",
+      "d": "Separate prices for customer groups, such as wholesale buyers."
+     },
+     {
+      "t": "Customer display",
+      "d": "A second screen shows the customer their items and total."
+     }
+    ],
+    "stepsH": "Start in three steps",
+    "steps": [
+     {
+      "t": "Import products",
+      "d": "From Excel or by barcode, and we help."
+     },
+     {
+      "t": "Connect hardware",
+      "d": "Scanner, scale, receipt printer and card terminal."
+     },
+     {
+      "t": "Start selling",
+      "d": "We train cashiers on site, then support you on Telegram."
+     }
+    ],
+    "faq": [
+     {
+      "q": "What does a retail POS do?",
+      "a": "It handles sales, receipts, stock, returns and the daily report in one place."
+     },
+     {
+      "q": "Does it print fiscal receipts?",
+      "a": "Yes. Every sale goes to the tax system through a virtual cash register, and returns get a receipt too."
+     },
+     {
+      "q": "Does it work offline?",
+      "a": "Yes. Sales continue, and data syncs on its own when the connection is back."
+     },
+     {
+      "q": "What hardware do I need?",
+      "a": "A computer or tablet, a barcode scanner and a receipt printer; a scale and cash drawer if you need them."
+     }
+    ],
+    "ctaH": "Automate your shop"
+   },
+   "ko": {
+    "title": "매장·마트용 POS — 계산, 재고, 영수증",
+    "desc": "우즈베키스탄 매장과 마트를 위한 POS: 바코드·저울 계산, 재고 관리, 반품, 교대 보고서, 세무 영수증. 현장 설치.",
+    "name": "매장용 POS",
+    "h1": "매장과 마트를 위한 POS",
+    "lead": "MarketPOS는 매장 운영을 자동화합니다. 바코드 스캐너와 저울로 빠르게 계산하고, 재고는 자동으로 집계되며, 모든 판매에 세무 영수증이 발행됩니다. 상품 목록은 Excel에서 가져옵니다.",
+    "probH": "매장에서 어려운 점",
+    "prob": [
+     {
+      "t": "재고를 모름",
+      "d": "손님이 물어볼 때야 품절을 알게 됩니다. 재고 조사는 며칠씩 걸립니다."
+     },
+     {
+      "t": "계산대 대기 줄",
+      "d": "가격을 찾아 직접 입력하면 시간이 걸리고, 실수는 손실이 됩니다."
+     },
+     {
+      "t": "교대 마감 차이",
+      "d": "금고의 현금이 기록과 맞지 않고 원인을 찾기 어렵습니다."
+     }
+    ],
+    "featH": "MarketPOS가 하는 일",
+    "featP": "계산, 재고, 보고서를 매장과 마트용 하나의 앱에서.",
+    "feat": [
+     {
+      "t": "바코드와 저울",
+      "d": "스캐너와 저울을 연결하면 한 번에 상품이 영수증에 담기고 가격이 자동 입력됩니다."
+     },
+     {
+      "t": "재고 관리",
+      "d": "판매할 때마다 재고가 차감되고, 품절 상품은 판매가 중지됩니다."
+     },
+     {
+      "t": "반품과 교환",
+      "d": "반품, 교환, 매장 적립금 — 각각 별도 영수증으로."
+     },
+     {
+      "t": "교대 보고서",
+      "d": "교대를 열고 닫으며 현금, 카드, 반품을 한 보고서로 확인합니다."
+     },
+     {
+      "t": "도매 가격",
+      "d": "도매 고객 등 고객 그룹별로 다른 가격을 설정합니다."
+     },
+     {
+      "t": "고객용 화면",
+      "d": "두 번째 화면에서 고객이 상품과 합계를 확인합니다."
+     }
+    ],
+    "stepsH": "세 단계로 시작",
+    "steps": [
+     {
+      "t": "상품 가져오기",
+      "d": "Excel 또는 바코드로 — 저희가 도와드립니다."
+     },
+     {
+      "t": "장비 연결",
+      "d": "스캐너, 저울, 영수증 프린터, 카드 단말기."
+     },
+     {
+      "t": "판매 시작",
+      "d": "현장에서 계산원을 교육하고 이후 Telegram으로 지원합니다."
+     }
+    ],
+    "faq": [
+     {
+      "q": "매장용 POS는 무엇을 하나요?",
+      "a": "판매, 영수증, 재고, 반품, 일일 보고서를 한곳에서 관리합니다."
+     },
+     {
+      "q": "세무 영수증이 발행되나요?",
+      "a": "네. 모든 판매는 가상 금전등록기를 통해 세무 시스템으로 전송되며, 반품도 영수증이 발행됩니다."
+     },
+     {
+      "q": "인터넷 없이도 작동하나요?",
+      "a": "네. 판매는 계속되고, 연결이 복구되면 데이터가 자동으로 동기화됩니다."
+     },
+     {
+      "q": "어떤 장비가 필요한가요?",
+      "a": "컴퓨터나 태블릿, 바코드 스캐너, 영수증 프린터. 필요하면 저울과 금고."
+     }
+    ],
+    "ctaH": "매장을 자동화하세요"
+   }
+  }
+ },
+ {
+  "key": "cash-register-software",
+  "app": "pos-market",
+  "slugs": {
+   "uz": "kassa-dasturi",
+   "ru": "kassovaya-programma",
+   "en": "cash-register-software",
+   "ko": "cash-register-software"
+  },
+  "content": {
+   "uz": {
+    "title": "Kassa dasturi — savdo, fiskal chek va smena hisoboti",
+    "desc": "Kassa dasturi do'kon, kafe va restoran uchun: tez savdo, fiskal chek, naqd, karta, Click va Payme to'lovlari, qaytarish va smena hisoboti. Internetsiz ham ishlaydi.",
+    "name": "Kassa dasturi",
+    "h1": "Kassa dasturi: savdo, chek va hisobot bitta joyda",
+    "lead": "Octopos kassa dasturi oddiy kompyuter yoki planshetni onlayn kassaga aylantiradi: savdo, fiskal chek, to'lovlar va smena hisoboti. Kassa apparati alohida kerak emas.",
+    "probH": "Eski kassa bilan nima qiyin?",
+    "prob": [
+     {
+      "t": "Faqat chek chiqaradi",
+      "d": "Kassa apparati qoldiq ham, hisobot ham bermaydi — hammasi alohida daftar yoki Excel'da."
+     },
+     {
+      "t": "Qo'lda hisob",
+      "d": "Kun oxirida savdoni sanash va naqd pulni solishtirish soatlab vaqt oladi."
+     },
+     {
+      "t": "Nazorat yo'q",
+      "d": "Egasi kassada nima bo'layotganini faqat joyida turib ko'ra oladi."
+     }
+    ],
+    "featH": "Kassa dasturi nima qiladi?",
+    "featP": "Savdo, chek va hisobot — telefondan ko'rinadigan bitta tizimda.",
+    "feat": [
+     {
+      "t": "Fiskal chek",
+      "d": "Har savdo virtual kassa orqali soliq tizimiga ketadi; chekda soliq QR-kodi bo'ladi."
+     },
+     {
+      "t": "Barcha to'lovlar",
+      "d": "Naqd, karta, Click va Payme; hisobni bo'lib to'lash ham mumkin."
+     },
+     {
+      "t": "Smena va naqd pul",
+      "d": "Smena ochiladi va yopiladi; kassaga kiritilgan va olingan pul hisobotda ko'rinadi."
+     },
+     {
+      "t": "Internetsiz ishlaydi",
+      "d": "Aloqa uzilsa ham savdo to'xtamaydi, ma'lumot keyin o'zi yuboriladi."
+     }
+    ],
+    "stepsH": "Uch qadamda boshlang",
+    "steps": [
+     {
+      "t": "Menyu yoki tovarlar",
+      "d": "Ro'yxatni Excel'dan yuklaymiz yoki birga kiritamiz."
+     },
+     {
+      "t": "Uskunani ulang",
+      "d": "Chek printeri, skaner va karta terminali."
+     },
+     {
+      "t": "Savdoni boshlang",
+      "d": "Kassirni joyida o'qitamiz."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Kassa dasturi va kassa apparati farqi nima?",
+      "a": "Kassa apparati faqat chek chiqaradi. Kassa dasturi bundan tashqari qoldiq, hisobot va to'lovlarni bitta joyda yuritadi."
+     },
+     {
+      "q": "Fiskal chek qonuniymi?",
+      "a": "Ha, cheklar virtual kassa orqali soliq tizimiga yuboriladi va xaridor ularni QR-kod orqali tekshira oladi."
+     },
+     {
+      "q": "Qaysi qurilmada ishlaydi?",
+      "a": "Windows kompyuter, monoblok, Android planshet va veb-brauzerda."
+     },
+     {
+      "q": "Bepul sinab ko'rsa bo'ladimi?",
+      "a": "Ha, 30 kun bepul sinov mavjud."
+     }
+    ],
+    "ctaH": "Kassa dasturini sinab ko'ring"
+   },
+   "ru": {
+    "title": "Кассовая программа — продажи, фискальный чек и отчёт по смене",
+    "desc": "Кассовая программа для магазина, кафе и ресторана в Узбекистане: продажи, фискальный чек, наличные, карты, Click и Payme, возвраты и отчёт по смене. Работает без интернета.",
+    "name": "Кассовая программа",
+    "h1": "Кассовая программа: продажи, чеки и отчёты в одном месте",
+    "lead": "Кассовая программа Octopos превращает обычный компьютер или планшет в онлайн-кассу: продажи, фискальный чек, оплаты и отчёт по смене. Отдельный кассовый аппарат не нужен.",
+    "probH": "Чем неудобен обычный кассовый аппарат?",
+    "prob": [
+     {
+      "t": "Только печатает чек",
+      "d": "Ни остатков, ни отчётов — всё ведётся отдельно в тетради или Excel."
+     },
+     {
+      "t": "Ручной подсчёт",
+      "d": "Подсчёт выручки и сверка наличных в конце дня занимают часы."
+     },
+     {
+      "t": "Нет контроля",
+      "d": "Владелец видит, что происходит на кассе, только когда стоит рядом."
+     }
+    ],
+    "featH": "Что делает кассовая программа?",
+    "featP": "Продажи, чеки и отчёты — в одной системе, которую видно с телефона.",
+    "feat": [
+     {
+      "t": "Фискальный чек",
+      "d": "Каждая продажа уходит в налоговую через виртуальную кассу; на чеке есть налоговый QR-код."
+     },
+     {
+      "t": "Все способы оплаты",
+      "d": "Наличные, карты, Click и Payme; можно разделить счёт."
+     },
+     {
+      "t": "Смена и наличные",
+      "d": "Смена открывается и закрывается; внесения и изъятия наличных видны в отчёте."
+     },
+     {
+      "t": "Работает без интернета",
+      "d": "Если связь пропала, продажи не останавливаются, данные отправятся позже сами."
+     }
+    ],
+    "stepsH": "Начните в три шага",
+    "steps": [
+     {
+      "t": "Меню или товары",
+      "d": "Загрузим список из Excel или внесём вместе."
+     },
+     {
+      "t": "Подключите оборудование",
+      "d": "Чековый принтер, сканер и терминал."
+     },
+     {
+      "t": "Начните продавать",
+      "d": "Обучим кассира на месте."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Чем кассовая программа отличается от кассового аппарата?",
+      "a": "Аппарат только печатает чек. Программа вдобавок ведёт остатки, отчёты и оплаты в одном месте."
+     },
+     {
+      "q": "Фискальный чек законный?",
+      "a": "Да, чеки уходят в налоговую через виртуальную кассу, покупатель может проверить их по QR-коду."
+     },
+     {
+      "q": "На каких устройствах работает?",
+      "a": "На компьютере с Windows, моноблоке, Android-планшете и в браузере."
+     },
+     {
+      "q": "Можно попробовать бесплатно?",
+      "a": "Да, 30 дней бесплатно."
+     }
+    ],
+    "ctaH": "Попробуйте кассовую программу"
+   },
+   "en": {
+    "title": "Cash register software — sales, fiscal receipts and shift reports",
+    "desc": "Cash register software for shops, cafes and restaurants in Uzbekistan: sales, fiscal receipts, cash, card, Click and Payme, returns and shift reports. Works offline.",
+    "name": "Cash register software",
+    "h1": "Cash register software: sales, receipts and reports in one place",
+    "lead": "Octopos turns an ordinary computer or tablet into an online cash register: sales, fiscal receipts, payments and shift reports. No separate cash register machine needed.",
+    "probH": "What's wrong with a plain cash register?",
+    "prob": [
+     {
+      "t": "It only prints receipts",
+      "d": "No stock and no reports, so everything is kept in a notebook or Excel."
+     },
+     {
+      "t": "Counting by hand",
+      "d": "Totalling sales and checking the cash at the end of the day takes hours."
+     },
+     {
+      "t": "No oversight",
+      "d": "Owners only see what happens at the till when they're standing next to it."
+     }
+    ],
+    "featH": "What the cash register software does",
+    "featP": "Sales, receipts and reports in one system you can check from your phone.",
+    "feat": [
+     {
+      "t": "Fiscal receipts",
+      "d": "Every sale goes to the tax system through a virtual cash register, with a tax QR code on the receipt."
+     },
+     {
+      "t": "Every payment type",
+      "d": "Cash, card, Click and Payme; bills can be split."
+     },
+     {
+      "t": "Shifts and cash",
+      "d": "Open and close shifts; cash paid in and taken out shows in the report."
+     },
+     {
+      "t": "Works offline",
+      "d": "If the connection drops, sales carry on and data is sent later on its own."
+     }
+    ],
+    "stepsH": "Start in three steps",
+    "steps": [
+     {
+      "t": "Menu or products",
+      "d": "We import the list from Excel or enter it with you."
+     },
+     {
+      "t": "Connect hardware",
+      "d": "Receipt printer, scanner and card terminal."
+     },
+     {
+      "t": "Start selling",
+      "d": "We train your cashier on site."
+     }
+    ],
+    "faq": [
+     {
+      "q": "How is it different from a cash register machine?",
+      "a": "A machine only prints receipts. The software also keeps stock, reports and payments in one place."
+     },
+     {
+      "q": "Are the fiscal receipts legal?",
+      "a": "Yes. Receipts go to the tax system through a virtual cash register, and customers can check them by QR code."
+     },
+     {
+      "q": "Which devices does it run on?",
+      "a": "Windows computers, all-in-ones, Android tablets and the web browser."
+     },
+     {
+      "q": "Can I try it for free?",
+      "a": "Yes, 30-day free trial available."
+     }
+    ],
+    "ctaH": "Try the cash register software"
+   },
+   "ko": {
+    "title": "POS 계산 프로그램 — 판매, 세무 영수증, 교대 보고서",
+    "desc": "우즈베키스탄 매장, 카페, 레스토랑을 위한 계산 프로그램: 판매, 세무 영수증, 현금·카드·Click·Payme 결제, 반품, 교대 보고서. 오프라인에서도 작동.",
+    "name": "계산 프로그램",
+    "h1": "계산 프로그램: 판매, 영수증, 보고서를 한곳에서",
+    "lead": "Octopos는 일반 컴퓨터나 태블릿을 온라인 금전등록기로 바꿉니다. 판매, 세무 영수증, 결제, 교대 보고서까지. 별도의 금전등록기는 필요 없습니다.",
+    "probH": "일반 금전등록기의 불편함",
+    "prob": [
+     {
+      "t": "영수증만 출력",
+      "d": "재고도 보고서도 없어 모든 것을 노트나 Excel로 따로 관리합니다."
+     },
+     {
+      "t": "수기 정산",
+      "d": "하루 매출을 세고 현금을 맞추는 데 몇 시간이 걸립니다."
+     },
+     {
+      "t": "관리 불가",
+      "d": "사장님은 계산대 옆에 있어야만 상황을 알 수 있습니다."
+     }
+    ],
+    "featH": "계산 프로그램이 하는 일",
+    "featP": "판매, 영수증, 보고서를 휴대폰으로 확인하는 하나의 시스템.",
+    "feat": [
+     {
+      "t": "세무 영수증",
+      "d": "모든 판매가 가상 금전등록기를 통해 세무 시스템으로 전송되고, 영수증에 세무 QR 코드가 표시됩니다."
+     },
+     {
+      "t": "모든 결제 방식",
+      "d": "현금, 카드, Click, Payme. 분할 결제도 가능합니다."
+     },
+     {
+      "t": "교대와 현금",
+      "d": "교대를 열고 닫으며, 현금 입출금이 보고서에 표시됩니다."
+     },
+     {
+      "t": "오프라인 작동",
+      "d": "연결이 끊겨도 판매는 계속되고, 데이터는 나중에 자동 전송됩니다."
+     }
+    ],
+    "stepsH": "세 단계로 시작",
+    "steps": [
+     {
+      "t": "메뉴 또는 상품",
+      "d": "Excel에서 가져오거나 함께 입력합니다."
+     },
+     {
+      "t": "장비 연결",
+      "d": "영수증 프린터, 스캐너, 카드 단말기."
+     },
+     {
+      "t": "판매 시작",
+      "d": "현장에서 계산원을 교육합니다."
+     }
+    ],
+    "faq": [
+     {
+      "q": "금전등록기와 무엇이 다른가요?",
+      "a": "금전등록기는 영수증만 출력합니다. 프로그램은 재고, 보고서, 결제까지 한곳에서 관리합니다."
+     },
+     {
+      "q": "세무 영수증은 합법인가요?",
+      "a": "네. 영수증은 가상 금전등록기를 통해 세무 시스템으로 전송되며, 고객은 QR 코드로 확인할 수 있습니다."
+     },
+     {
+      "q": "어떤 기기에서 작동하나요?",
+      "a": "Windows 컴퓨터, 일체형 PC, Android 태블릿, 웹 브라우저."
+     },
+     {
+      "q": "무료로 사용해 볼 수 있나요?",
+      "a": "네, 30일 무료 체험이 가능합니다."
+     }
+    ],
+    "ctaH": "계산 프로그램을 사용해 보세요"
+   }
+  }
+ },
+ {
+  "key": "restaurant-software",
+  "app": "pos-restaurant",
+  "slugs": {
+   "uz": "restoran-uchun-dastur",
+   "ru": "programma-dlya-restorana",
+   "en": "restaurant-software",
+   "ko": "restaurant-software"
+  },
+  "content": {
+   "uz": {
+    "title": "Restoran uchun dastur — kassa, oshxona, ombor va hisobot",
+    "desc": "Restoran va kafe uchun dastur: zal rejasi, ofitsiant plansheti, oshxona ekrani, QR menyu, ombor va fiskal chek bitta tizimda. O'rnatish va o'qitish joyida.",
+    "name": "Restoran uchun dastur",
+    "h1": "Restoran uchun dastur: zaldan hisobotgacha bitta tizim",
+    "lead": "Octopos restoranni to'liq avtomatlashtiradi: buyurtma ofitsiant planshetida yoki QR menyuda olinadi, o'zi oshxona ekraniga tushadi, chek yopilishi bilan ombor va hisobot yangilanadi.",
+    "probH": "Restoranda nima ko'p vaqt oladi?",
+    "prob": [
+     {
+      "t": "Qog'oz buyurtmalar",
+      "d": "Ofitsiant yozadi, oshpaz o'qiy olmaydi, taom kechikadi yoki noto'g'ri chiqadi."
+     },
+     {
+      "t": "Har xil dasturlar",
+      "d": "Kassa, ombor va hisobot alohida — raqamlar bir-biriga to'g'ri kelmaydi."
+     },
+     {
+      "t": "Kamomad",
+      "d": "Mahsulot qayerga ketganini kun oxirida bilib bo'lmaydi."
+     }
+    ],
+    "featH": "Bitta tizimda nima bor?",
+    "featP": "Sakkizta ilova bitta buyurtma bilan ishlaydi — hech kim uni qayta yozmaydi.",
+    "feat": [
+     {
+      "t": "Zal rejasi va POS",
+      "d": "Band va bo'sh stollar rangi bilan, buyurtma bir necha bosishda."
+     },
+     {
+      "t": "Oshxona ekrani",
+      "d": "Taomlar stansiyalarga bo'linadi, kutish vaqti ko'rinib turadi."
+     },
+     {
+      "t": "QR menyu",
+      "d": "Mehmon stoldan menyuni ochadi, buyurtma beradi va ofitsiantni chaqiradi."
+     },
+     {
+      "t": "Ombor va kalkulyatsiya",
+      "d": "Taom texnologik karta bo'yicha ombordan chiqadi, tannarx va marja ko'rinadi."
+     },
+     {
+      "t": "Hisobotlar",
+      "d": "Savdo, foyda, xodimlar va to'lovlar — Dash'da, telefondan."
+     },
+     {
+      "t": "Fiskal chek",
+      "d": "Har savdo soliq tizimiga avtomatik yuboriladi."
+     }
+    ],
+    "stepsH": "Uch qadamda boshlang",
+    "steps": [
+     {
+      "t": "Menyu va zal",
+      "d": "Menyuni rasm yoki ro'yxatdan yuklaymiz, zal rejasini chizamiz."
+     },
+     {
+      "t": "Uskunalar",
+      "d": "Planshetlar, printerlar va oshxona ekranini ulaymiz."
+     },
+     {
+      "t": "Jamoani o'qitish",
+      "d": "Ofitsiant, oshpaz va kassirni joyida o'qitamiz."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Restoran uchun dastur nimalardan iborat?",
+      "a": "Kassa (POS), ofitsiant plansheti, oshxona ekrani, QR menyu, ombor va hisobotlar — barchasi bitta tizimda."
+     },
+     {
+      "q": "Kichik kafega ham mos keladimi?",
+      "a": "Ha. Bitta kassali kafe ham, bir nechta filialli restoran ham bitta tizimda ishlaydi."
+     },
+     {
+      "q": "Internet uzilsa nima bo'ladi?",
+      "a": "Kassa, printer va oshxona ekrani mahalliy tarmoqda ishlashda davom etadi."
+     },
+     {
+      "q": "Bepul sinab ko'rsa bo'ladimi?",
+      "a": "Ha, 30 kun bepul sinov mavjud."
+     }
+    ],
+    "ctaH": "Restoraningizni avtomatlashtiring"
+   },
+   "ru": {
+    "title": "Программа для ресторана — касса, кухня, склад и отчёты",
+    "desc": "Программа для ресторана и кафе в Узбекистане: план зала, планшет официанта, кухонный экран, QR-меню, склад и фискальный чек в одной системе. Установка и обучение на месте.",
+    "name": "Программа для ресторана",
+    "h1": "Программа для ресторана: от зала до отчётов в одной системе",
+    "lead": "Octopos полностью автоматизирует ресторан: заказ принимается на планшете официанта или через QR-меню, сам попадает на кухонный экран, а после закрытия чека обновляются склад и отчёты.",
+    "probH": "На что уходит время в ресторане?",
+    "prob": [
+     {
+      "t": "Бумажные заказы",
+      "d": "Официант пишет, повар не может прочитать, блюдо задерживается или выходит не тем."
+     },
+     {
+      "t": "Разные программы",
+      "d": "Касса, склад и отчёты отдельно — цифры не сходятся."
+     },
+     {
+      "t": "Недостача",
+      "d": "К концу дня непонятно, куда ушли продукты."
+     }
+    ],
+    "featH": "Что есть в одной системе?",
+    "featP": "Восемь приложений работают с одним заказом — никто не вводит его заново.",
+    "feat": [
+     {
+      "t": "План зала и POS",
+      "d": "Свободные и занятые столы по цвету, заказ в несколько касаний."
+     },
+     {
+      "t": "Кухонный экран",
+      "d": "Блюда распределяются по цехам, время ожидания видно сразу."
+     },
+     {
+      "t": "QR-меню",
+      "d": "Гость открывает меню со стола, заказывает и вызывает официанта."
+     },
+     {
+      "t": "Склад и калькуляция",
+      "d": "Блюдо списывается со склада по техкарте, видны себестоимость и маржа."
+     },
+     {
+      "t": "Отчёты",
+      "d": "Продажи, прибыль, сотрудники и оплаты — в Dash, с телефона."
+     },
+     {
+      "t": "Фискальный чек",
+      "d": "Каждая продажа автоматически уходит в налоговую."
+     }
+    ],
+    "stepsH": "Начните в три шага",
+    "steps": [
+     {
+      "t": "Меню и зал",
+      "d": "Загрузим меню с фото или списка, нарисуем план зала."
+     },
+     {
+      "t": "Оборудование",
+      "d": "Подключим планшеты, принтеры и кухонный экран."
+     },
+     {
+      "t": "Обучение команды",
+      "d": "Обучим официантов, поваров и кассира на месте."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Из чего состоит программа для ресторана?",
+      "a": "Касса (POS), планшет официанта, кухонный экран, QR-меню, склад и отчёты — всё в одной системе."
+     },
+     {
+      "q": "Подойдёт для небольшого кафе?",
+      "a": "Да. И кафе с одной кассой, и ресторан с несколькими филиалами работают в одной системе."
+     },
+     {
+      "q": "Что будет, если пропадёт интернет?",
+      "a": "Касса, принтер и кухонный экран продолжают работать в локальной сети."
+     },
+     {
+      "q": "Можно попробовать бесплатно?",
+      "a": "Да, 30 дней бесплатно."
+     }
+    ],
+    "ctaH": "Автоматизируйте свой ресторан"
+   },
+   "en": {
+    "title": "Restaurant software — POS, kitchen, inventory and reports",
+    "desc": "Restaurant and cafe software for Uzbekistan: floor plan, waiter tablet, kitchen display, QR menu, inventory and fiscal receipts in one system. Set-up and training on site.",
+    "name": "Restaurant software",
+    "h1": "Restaurant software: from the floor to the reports in one system",
+    "lead": "Octopos automates the whole restaurant: orders are taken on the waiter's tablet or the QR menu, go straight to the kitchen display, and stock and reports update the moment the bill closes.",
+    "probH": "Where does a restaurant lose time?",
+    "prob": [
+     {
+      "t": "Paper tickets",
+      "d": "The waiter writes, the cook can't read it, and the dish comes late or wrong."
+     },
+     {
+      "t": "Separate tools",
+      "d": "Till, stock and reports live apart, so the numbers never match."
+     },
+     {
+      "t": "Shortages",
+      "d": "By the end of the day nobody knows where the ingredients went."
+     }
+    ],
+    "featH": "What's in the one system",
+    "featP": "Eight apps work on the same order, and nobody types it twice.",
+    "feat": [
+     {
+      "t": "Floor plan and POS",
+      "d": "Free and busy tables by colour, orders in a few taps."
+     },
+     {
+      "t": "Kitchen display",
+      "d": "Dishes split by station, with waiting times in plain view."
+     },
+     {
+      "t": "QR menu",
+      "d": "Guests open the menu at the table, order and call the waiter."
+     },
+     {
+      "t": "Inventory and costing",
+      "d": "Each dish comes off stock by its recipe card, with cost and margin shown."
+     },
+     {
+      "t": "Reports",
+      "d": "Sales, profit, staff and payments in Dash, on your phone."
+     },
+     {
+      "t": "Fiscal receipts",
+      "d": "Every sale goes to the tax system automatically."
+     }
+    ],
+    "stepsH": "Start in three steps",
+    "steps": [
+     {
+      "t": "Menu and floor",
+      "d": "We import the menu from a photo or a list and draw your floor plan."
+     },
+     {
+      "t": "Hardware",
+      "d": "We connect tablets, printers and the kitchen display."
+     },
+     {
+      "t": "Train the team",
+      "d": "We train waiters, cooks and the cashier on site."
+     }
+    ],
+    "faq": [
+     {
+      "q": "What does restaurant software include?",
+      "a": "A POS, waiter tablet, kitchen display, QR menu, inventory and reports, all in one system."
+     },
+     {
+      "q": "Does it suit a small cafe?",
+      "a": "Yes. A one-till cafe and a multi-branch restaurant run on the same system."
+     },
+     {
+      "q": "What happens if the internet goes down?",
+      "a": "The till, printer and kitchen display keep working on the local network."
+     },
+     {
+      "q": "Can I try it for free?",
+      "a": "Yes, 30-day free trial available."
+     }
+    ],
+    "ctaH": "Automate your restaurant"
+   },
+   "ko": {
+    "title": "레스토랑 프로그램 — POS, 주방, 재고, 보고서",
+    "desc": "우즈베키스탄 레스토랑과 카페를 위한 프로그램: 홀 배치도, 직원용 태블릿, 주방 화면, QR 메뉴, 재고, 세무 영수증을 하나의 시스템으로. 현장 설치 및 교육.",
+    "name": "레스토랑 프로그램",
+    "h1": "레스토랑 프로그램: 홀부터 보고서까지 하나의 시스템",
+    "lead": "Octopos는 레스토랑 전체를 자동화합니다. 직원 태블릿이나 QR 메뉴로 받은 주문이 바로 주방 화면으로 가고, 계산이 끝나는 순간 재고와 보고서가 업데이트됩니다.",
+    "probH": "레스토랑에서 시간이 새는 곳",
+    "prob": [
+     {
+      "t": "종이 주문서",
+      "d": "직원이 쓰고 셰프는 알아보지 못해 음식이 늦거나 잘못 나옵니다."
+     },
+     {
+      "t": "따로 노는 프로그램",
+      "d": "계산, 재고, 보고서가 분리되어 숫자가 맞지 않습니다."
+     },
+     {
+      "t": "재고 손실",
+      "d": "하루가 끝나도 식자재가 어디로 갔는지 알 수 없습니다."
+     }
+    ],
+    "featH": "하나의 시스템에 담긴 것",
+    "featP": "여덟 개의 앱이 같은 주문으로 일하며, 아무도 다시 입력하지 않습니다.",
+    "feat": [
+     {
+      "t": "홀 배치도와 POS",
+      "d": "빈 테이블과 사용 중인 테이블을 색으로 구분, 몇 번의 터치로 주문."
+     },
+     {
+      "t": "주방 화면",
+      "d": "메뉴가 스테이션별로 나뉘고 대기 시간이 바로 보입니다."
+     },
+     {
+      "t": "QR 메뉴",
+      "d": "손님이 테이블에서 메뉴를 열고 주문하고 직원을 부릅니다."
+     },
+     {
+      "t": "재고와 원가",
+      "d": "레시피 카드대로 재고가 차감되고 원가와 마진이 표시됩니다."
+     },
+     {
+      "t": "보고서",
+      "d": "매출, 이익, 직원, 결제를 Dash에서 휴대폰으로."
+     },
+     {
+      "t": "세무 영수증",
+      "d": "모든 판매가 세무 시스템으로 자동 전송됩니다."
+     }
+    ],
+    "stepsH": "세 단계로 시작",
+    "steps": [
+     {
+      "t": "메뉴와 홀",
+      "d": "사진이나 목록으로 메뉴를 가져오고 홀 배치도를 그립니다."
+     },
+     {
+      "t": "장비",
+      "d": "태블릿, 프린터, 주방 화면을 연결합니다."
+     },
+     {
+      "t": "팀 교육",
+      "d": "직원, 셰프, 계산원을 현장에서 교육합니다."
+     }
+    ],
+    "faq": [
+     {
+      "q": "레스토랑 프로그램에는 무엇이 포함되나요?",
+      "a": "POS, 직원용 태블릿, 주방 화면, QR 메뉴, 재고, 보고서가 하나의 시스템에."
+     },
+     {
+      "q": "작은 카페에도 맞나요?",
+      "a": "네. 계산대 하나인 카페도, 여러 지점의 레스토랑도 같은 시스템에서 운영됩니다."
+     },
+     {
+      "q": "인터넷이 끊기면 어떻게 되나요?",
+      "a": "계산대, 프린터, 주방 화면은 로컬 네트워크에서 계속 작동합니다."
+     },
+     {
+      "q": "무료로 사용해 볼 수 있나요?",
+      "a": "네, 30일 무료 체험이 가능합니다."
+     }
+    ],
+    "ctaH": "레스토랑을 자동화하세요"
    }
   }
  }

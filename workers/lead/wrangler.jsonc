@@ -1,0 +1,36 @@
+// Receives the demo form from octopos.uz (at https://leads.itsbek.me/api/lead), posts it to the Octopos Telegram
+// group through @octopos_bug_report_bot (the bot handles "Take it") and emails
+// a copy to support@octopos.uz.
+//
+// Secret (never in this file):  npx wrangler secret put BOT_TOKEN
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "octopos-lead",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-19",
+  "observability": { "enabled": true },
+  // The Cloudflare account that holds itsbek.me (the octopos.uz zone is in another account).
+  "account_id": "30cea62722f60a7eedd72e6b302fea83",
+
+  // Its own subdomain: Cloudflare creates the DNS record. The form posts here cross-origin (CORS in src/index.js).
+  "routes": [{ "pattern": "leads.itsbek.me", "custom_domain": true }],
+  "workers_dev": false,
+
+  "vars": {
+    // Octopos group (same as kdsx-bug-bot/lib/config.js REPORT_CHAT_ID)
+    "LEAD_CHAT_ID": "-1002448188693",
+    // Forum topic for leads. Empty = the group's General topic.
+    "LEAD_TOPIC_ID": "",
+    "ALLOWED_ORIGINS": "https://octopos.uz,https://www.octopos.uz",
+    // Sender for the email copy (no mailbox needed); itsbek.me must be onboarded to Email Sending.
+    "LEAD_EMAIL_FROM": "leads@itsbek.me"
+  },
+
+  // Every lead is also emailed here. The binding can send only to this address.
+  "send_email": [{ "name": "LEAD_EMAIL", "destination_address": "support@octopos.uz" }],
+
+  // Per-IP limit: 3 forms a minute is plenty for a person.
+  "ratelimits": [
+    { "name": "LEAD_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+  ]
+}

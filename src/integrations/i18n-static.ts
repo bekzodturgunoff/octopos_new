@@ -12,6 +12,7 @@ import { LEGAL } from "../data/legal";
 import { uzTypeHtml } from "../data/uz-type";
 import { SOLUTIONS, SOL_LANGS, SOL_BASE, solPath, hubPath } from "../data/solutions";
 import { GUIDES, GUIDE_LANGS, GUIDE_BASE, guidePath, guideHubPath } from "../data/guides";
+import { REGIONS, TOPICS, REGION_HUB, regionPath, topicPath } from "../data/regions";
 
 /** Sections whose language versions have their own URLs (built per language). */
 const OWN_URL_BASES: { lang: string; base: string }[] = [
@@ -20,6 +21,11 @@ const OWN_URL_BASES: { lang: string; base: string }[] = [
 ];
 
 const SITE = "https://octopos.uz";
+
+/* Local pages (region hubs, region × topic, the region index) are written for
+ * Uzbek local search and exist only in Uzbek: no /ru/… copies, and their own
+ * sitemap entries without hreflang alternates. */
+const CITY_ONLY = new Set<string>([...REGIONS.map((r) => r.slug), REGION_HUB.split("/").filter(Boolean)[0]]);
 
 /** Open Graph locale per site language. */
 const OG_LOCALE: Record<Lang, string> = {
@@ -105,6 +111,11 @@ function prefixLinks(html: string, locale: Lang): string {
       if (url === `${GUIDE_BASE.uz}/`) {
         const l = (GUIDE_LANGS as readonly string[]).includes(locale) ? (locale as (typeof GUIDE_LANGS)[number]) : "en";
         return `${pre}${guideHubPath(l)}${post}`;
+      }
+      const sol = SOLUTIONS.find((s) => url === solPath(s, "uz"));
+      if (sol) {
+        const l = (SOL_LANGS as readonly string[]).includes(locale) ? (locale as (typeof SOL_LANGS)[number]) : "en";
+        return `${pre}${solPath(sol, l)}${post}`;
       }
       const guide = GUIDES.find((g) => url === guidePath(g, "uz"));
       if (guide) {
@@ -289,6 +300,10 @@ async function writeSitemap(root: string, bases: string[]): Promise<void> {
     })
     .join("");
 
+  const cityUrls = [REGION_HUB, ...REGIONS.map(regionPath), ...REGIONS.flatMap((r) => TOPICS.map((t) => topicPath(r, t)))]
+    .map((p) => `<url><loc>${SITE}${p}</loc></url>`)
+    .join("");
+
   const solUrls = solutionGroups()
     .map((pairs) => {
       const links =
@@ -300,7 +315,7 @@ async function writeSitemap(root: string, bases: string[]): Promise<void> {
 
   const urlset =
     `<?xml version="1.0" encoding="UTF-8"?>` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}${solUrls}</urlset>`;
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}${solUrls}${cityUrls}</urlset>`;
   const index =
     `<?xml version="1.0" encoding="UTF-8"?>` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${SITE}/sitemap-0.xml</loc></sitemap>` +
@@ -411,6 +426,12 @@ export default function i18nStatic(): AstroIntegration {
           try {
             html = await readFile(src, "utf8");
           } catch {
+            return;
+          }
+          // Local pages exist only in Uzbek (CITY_ONLY): the page is written
+          // back with the Uzbek punctuation, and no locale copies are made.
+          if (CITY_ONLY.has(pathname.split("/")[1] ?? "")) {
+            await writeFile(src, translateHtml(html, "uz", pathname));
             return;
           }
           // Uzbek solution pages: their other languages are separate pages

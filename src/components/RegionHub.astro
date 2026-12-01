@@ -1,0 +1,225 @@
+---
+/**
+ * Region hub: "/namangan/" — everything Octopos does in one region, with
+ * links to the region × topic pages. Uzbek only (see CITY_ONLY in the
+ * i18n-static integration).
+ */
+import Layout from "../layouts/Layout.astro";
+import TopNav from "./TopNav.astro";
+import Footer from "./Footer.astro";
+import LeadForm from "./LeadForm.astro";
+import { TOPICS, WHY, REGION_HUB, REGIONS, regionPath, topicPath, type Region } from "../data/regions";
+
+interface Props {
+  region: Region;
+}
+const { region: r } = Astro.props;
+
+const SITE = "https://octopos.uz";
+const url = `${SITE}${regionPath(r)}`;
+const otherRegions = REGIONS.filter((x) => x.slug !== r.slug);
+
+const faq = [
+  {
+    q: `${r.loc} qanday boshlaymiz?`,
+    a: "Telegramga yozasiz yoki raqam qoldirasiz — bog'lanamiz, ish hajmini aniqlaymiz va o'rnatish kunini belgilaymiz. Odatda 1–3 kunda ishlay boshlaysiz.",
+  },
+  {
+    q: `${r.name}ga borib o'rnatasizmi?`,
+    a: "Ha. Menyu yoki mahsulotlar ro'yxatini kiritish, uskunalarni ulash va jamoani o'qitishni joyida qilamiz.",
+  },
+  {
+    q: "Narxi qancha?",
+    a: "Bepul tarif bor, to'lovli tariflar oyiga 790 000 so'mdan boshlanadi. Aniq narx kassalar soni va kerakli modullarga bog'liq.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Hududlar", item: `${SITE}${REGION_HUB}` },
+      { "@type": "ListItem", position: 3, name: r.name, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: `Kassa tizimi — ${r.name}`,
+    serviceType: "Kassa tizimi va avtomatlashtirish",
+    areaServed: { "@type": "AdministrativeArea", name: r.name },
+    provider: {
+      "@type": "Organization",
+      name: "Octopos",
+      url: `${SITE}/`,
+      telephone: "+998941500330",
+      email: "support@octopos.uz",
+    },
+    url,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+
+<Layout
+  title={`Kassa tizimi ${r.loc} — Octopos`}
+  description={`Kassa tizimi ${r.loc}: restoran, kafe, market va do'konlar uchun POS, fiskal chek, QR-menyu va ombor. O'rnatish va o'qitish ${r.loc} joyida.`}
+  jsonLd={jsonLd}
+  alternates={[
+    { lang: "uz", href: url },
+    { lang: "x-default", href: url },
+  ]}
+>
+  <TopNav />
+  <main data-lang-home>
+    <section class="on-forest band mt-2">
+      <div class="wrap pt-8 pb-10 lg:pt-12 lg:pb-14">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-2 gap-y-1 font-geist text-[14px] leading-5 font-medium text-muted">
+          <a href="/" class="rounded transition-colors duration-200 ease-out hover:text-ink">Bosh sahifa</a>
+          <span aria-hidden="true">/</span>
+          <a href={REGION_HUB} class="rounded transition-colors duration-200 ease-out hover:text-ink">Hududlar</a>
+        </nav>
+        <div class="mt-8 max-w-[900px] lg:mt-10">
+          <h1 class="display display-1">{r.loc} kassa tizimi</h1>
+          <p class="mt-5 max-w-[720px] font-geist text-[17px] leading-[1.6] text-ink/90 lg:text-[20px]">
+            {r.name}da restoran, kafe, market va do'konlar uchun bitta tizim: kassa, oshxona ekrani,
+            QR-menyu, ombor va fiskal cheklar. O'rnatish, menyu kiritish va jamoani o'qitish — joyida.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" data-plan-trigger="starter" class="btn-solid btn">Bepul sinab ko'ring</button>
+          <a href="tel:+998941500330" class="btn-outline btn gap-2.5">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+            +998 94 150 03 30
+          </a>
+        </div>
+        <p class="mt-5 font-geist text-[14px] leading-[1.5] text-muted">
+          Bank kartasi shart emas · {r.loc} joyida o'rnatamiz · Internetsiz ishlaydi
+        </p>
+      </div>
+    </section>
+
+    {/* ---------------- topics in this region ---------------- */}
+    <section class="section">
+      <div class="wrap">
+        <h2 class="display display-2 max-w-[760px]">{r.loc} nimalarni avtomatlashtiramiz</h2>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {
+            TOPICS.map((t) => (
+              <li class="flex">
+                <a
+                  href={topicPath(r, t)}
+                  class="card group flex w-full flex-col p-6 transition-colors duration-200 ease-out hover:bg-[color-mix(in_oklab,var(--color-card)_88%,white)] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent lg:p-8"
+                >
+                  <h3 class="font-geist text-[20px] leading-[1.3] font-semibold">{t.name}</h3>
+                  <p class="mt-2 font-geist text-[15px] leading-[1.55] text-muted">{t.blurb}</p>
+                  <span class="mt-5 inline-flex items-center gap-1.5 font-geist text-[15px] font-semibold text-link">
+                    Batafsil
+                    <svg class="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    {/* ---------------- local ---------------- */}
+    <section class="section pt-0">
+      <div class="wrap">
+        <div class="card p-6 lg:p-10">
+          <h2 class="display display-3">{r.name} bo'ylab xizmat</h2>
+          <p class="mt-4 max-w-[720px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[17px]">
+            Quyidagi shahar va tumanlarga boramiz: kassani joyida sozlaymiz, uskunalarni ulaymiz va
+            jamoani o'qitamiz. Masofadan ham yordam beramiz.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {r.districts.map((d) => <li class="rounded-full border border-ink/20 px-3 py-1.5 font-geist text-[13.5px] leading-none text-muted">{d}</li>)}
+          </ul>
+          <ul class="mt-8 grid gap-x-8 gap-y-4 border-t border-ink/10 pt-8 sm:grid-cols-3">
+            {
+              WHY.map((w) => (
+                <li class="flex gap-3">
+                  <svg class="mt-[3px] h-5 w-5 shrink-0 text-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <div>
+                    <p class="font-geist text-[15px] leading-[1.4] font-semibold">{w.t}</p>
+                    <p class="mt-1 font-geist text-[14px] leading-[1.5] text-muted">{w.d}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- FAQ ---------------- */}
+    <section class="section pt-0">
+      <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+        <h2 class="display display-2">Savol-javob</h2>
+        <div class="border-t border-ink/15">
+          {
+            faq.map((f) => (
+              <details class="group border-b border-ink/15">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded py-5 lg:py-6 [&::-webkit-details-marker]:hidden focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span class="font-geist text-[18px] leading-[1.4] font-semibold lg:text-[20px]">{f.q}</span>
+                  <svg class="h-5 w-5 shrink-0 transition-transform duration-200 ease-out group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <p class="max-w-[640px] pb-6 font-geist text-[16px] leading-[1.6] text-muted lg:pb-7">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- other regions ---------------- */}
+    <section class="section pt-0">
+      <div class="wrap">
+        <h2 class="display display-3">Boshqa hududlar</h2>
+        <ul class="mt-6 flex flex-wrap gap-2.5">
+          {
+            otherRegions.map((o) => (
+              <li>
+                <a
+                  href={regionPath(o)}
+                  class="flex min-h-[44px] items-center rounded-full border border-hairline px-4 font-geist text-[15px] font-medium transition-colors duration-200 ease-out hover:border-ink/50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {o.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="on-forest band-top scroll-mt-16">
+      <div class="wrap grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-20 lg:py-24">
+        <div>
+          <h2 class="display display-2">{r.loc} ishga tushiramizmi?</h2>
+          <p class="mt-6 max-w-[480px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]">
+            Raqamingizni qoldiring — qo'ng'iroq qilamiz, savollaringizga javob beramiz va
+            biznesingiz uchun demo tayyorlaymiz.
+          </p>
+          <a href="tel:+998941500330" class="btn-outline btn mt-8 gap-2.5">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+            +998 94 150 03 30
+          </a>
+        </div>
+        <div class="surface-reset"><LeadForm /></div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

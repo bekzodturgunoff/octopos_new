@@ -1,19 +1,24 @@
 ---
 /**
- * Callback request ("call me back") form.
+ * Demo request form.
  *
- * Required: name, phone. Optional: business type, city.
+ * Layout is the site's own: a light card on the forest band with the business
+ * type as a segmented picker (the POS's own control), then the phone number
+ * first — the number is what we actually need to call back — then name and
+ * city, and one lime submit.
  *
- * POSTs JSON to LEADS_URL. Backend contract (to be added to the API that
- * Helm uses; the Helm bot posts it to the team group with "🙋 Take it"):
+ * Contract — POSTs JSON to LEADS_URL, the Cloudflare Worker in workers/lead,
+ * which posts it to the Octopos Telegram group through
+ * @octopos_bug_report_bot with a "🙋 Olaman" (take it) button:
  *
- *   POST https://api.octopos.uz/leads.create
+ *   POST https://leads.itsbek.me/api/lead   (cross-origin; the Worker answers CORS for octopos.uz)
  *   Content-Type: application/json
  *   {
  *     "name": "Aziz",
  *     "phone": "+998901234567",            // E.164
  *     "businessType": "restaurant" | "cafe" | "market" | "other" | null,
  *     "city": "Toshkent" | null,
+ *     "apps": ["guest", "pos-restaurant"],  // ticked in the homepage picker; [] if untouched
  *     "lang": "uz" | "en" | "ru" | "ko" | "tr",
  *     "page": "/ru/",                       // where the form was sent from
  *     "utm": { "source": "...", "medium": "...", "campaign": "..." } | null,
@@ -24,74 +29,59 @@
  *     (call / Telegram), so no lead is silently lost.
  *
  * Spam: no captcha (keeps the form one step). The honeypot + elapsedMs let
- * the API drop bots; the API should also rate-limit by IP/phone.
+ * the Worker drop bots; it also rate-limits by IP.
  */
 const PHONE_DISPLAY = "+998 94 150 03 30";
 const PHONE_TEL = "+998941500330";
+
+/* Business type (optional). Icons are lucide, the set the apps use. */
 const types = [
-  { v: "restaurant", k: "lead.typeRestaurant", uz: "Restoran" },
-  { v: "cafe", k: "lead.typeCafe", uz: "Kafe" },
-  { v: "market", k: "lead.typeMarket", uz: "Market / do'kon" },
-  { v: "other", k: "lead.typeOther", uz: "Boshqa" },
+  {
+    v: "restaurant",
+    k: "lead.typeRestaurant",
+    uz: "Restoran",
+    icon: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 3 2h3Zm0 0v7"/>',
+  },
+  {
+    v: "cafe",
+    k: "lead.typeCafe",
+    uz: "Kafe",
+    icon: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>',
+  },
+  {
+    v: "market",
+    k: "lead.typeMarket",
+    uz: "Market",
+    icon: '<path d="M4 10v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9"/><path d="M2 7h20l-2-3H4Z"/><path d="M9 21v-6h6v6"/>',
+  },
+  {
+    v: "other",
+    k: "lead.typeOther",
+    uz: "Boshqa",
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+  },
 ];
-/* Fields, labels, buttons and the warning match the site's other forms (the commission calculator
- * and WizardForm): ink/20 border, dark border + solid 3px accent ring on focus, the .btn sizes. */
-const fieldCls =
-  "h-12 w-full rounded-[12px] border border-ink/20 bg-page px-4 font-geist text-[16px] text-ink transition-[border-color,box-shadow] duration-200 ease-out";
-const inputCls = `${fieldCls} outline-none placeholder:text-muted/60 focus:border-ink focus:ring-[3px] focus:ring-accent`;
-const labelCls = "block font-geist text-[14px] font-semibold text-ink";
 ---
 
-<div class="lead-card rounded-[24px] bg-page p-6 text-left text-ink sm:p-8" data-lead>
-  <form class="flex flex-col gap-5" novalidate data-lead-form>
-    <div class="grid gap-5 sm:grid-cols-2">
-      <div>
-        <label for="lead-name" class={labelCls} data-i18n="lead.name">Ismingiz</label>
-        <input
-          id="lead-name"
-          name="name"
-          type="text"
-          autocomplete="name"
-          required
-          maxlength="80"
-          class:list={["mt-2", inputCls]}
-          placeholder="Aziz"
-          data-i18n-attr="placeholder:lead.namePh"
-        />
-      </div>
-      <div>
-        <label for="lead-phone" class={labelCls} data-i18n="lead.phone">Telefon raqam</label>
-        <div class:list={["mt-2 flex items-center gap-2", fieldCls, "focus-within:border-ink focus-within:ring-[3px] focus-within:ring-accent"]}>
-          <span class="shrink-0 text-muted">+998</span>
-          <input
-            id="lead-phone"
-            name="phone"
-            type="tel"
-            inputmode="numeric"
-            autocomplete="tel-national"
-            required
-            class="w-full min-w-0 bg-transparent outline-none placeholder:text-muted/60"
-            placeholder="90 123 45 67"
-          />
-        </div>
-      </div>
+<div class="lead-card" data-lead>
+  <form class="lead-form" novalidate data-lead-form>
+    <div class="lead-top">
+      <p class="lead-title" data-i18n="lead.ticket">Demo so'rovi</p>
     </div>
 
-    <fieldset>
-      <legend class="font-geist text-[14px] font-semibold text-ink">
+    <fieldset class="lead-seg-field">
+      <legend class="lead-label">
         <span data-i18n="lead.type">Biznesingiz</span>
-        <span class="font-normal text-muted" data-i18n="lead.optional">(ixtiyoriy)</span>
+        <span class="lead-opt" data-i18n="lead.optional">(ixtiyoriy)</span>
       </legend>
-      <div class="mt-2 flex flex-wrap gap-2">
+      <div class="lead-seg">
         {
           types.map((t) => (
-            <label class="cursor-pointer">
-              <input type="radio" name="businessType" value={t.v} class="peer sr-only" />
-              <span
-                class="inline-flex h-11 items-center rounded-full border border-ink/20 px-4 font-geist text-[14px] transition-colors duration-200 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-on-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink/40"
-                data-i18n={t.k}
-              >
-                {t.uz}
+            <label class="lead-seg-label">
+              <input type="radio" name="businessType" value={t.v} class="lead-seg-radio" />
+              <span class="lead-seg-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={t.icon} />
+                <span data-i18n={t.k}>{t.uz}</span>
               </span>
             </label>
           ))
@@ -99,71 +89,367 @@ const labelCls = "block font-geist text-[14px] font-semibold text-ink";
       </div>
     </fieldset>
 
-    <div>
-      <label for="lead-city" class={labelCls}>
-        <span data-i18n="lead.city">Shahar</span>
-        <span class="font-normal text-muted" data-i18n="lead.optional">(ixtiyoriy)</span>
+    <div class="lead-grid">
+      <label class="lead-field lead-field-full" for="lead-phone">
+        <span class="lead-label" data-i18n="lead.phone">Telefon raqam</span>
+        <span class="lead-box">
+          <span class="lead-prefix" aria-hidden="true">+998</span>
+          <input
+            id="lead-phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            required
+            class="lead-input"
+            placeholder="90 123 45 67"
+          />
+        </span>
       </label>
-      <input
-        id="lead-city"
-        name="city"
-        type="text"
-        autocomplete="address-level2"
-        maxlength="60"
-        class:list={["mt-2", inputCls]}
-        placeholder="Toshkent"
-        data-i18n-attr="placeholder:lead.cityPh"
-      />
+
+      <label class="lead-field" for="lead-name">
+        <span class="lead-label" data-i18n="lead.name">Ismingiz</span>
+        <span class="lead-box">
+          <input
+            id="lead-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            maxlength="80"
+            class="lead-input"
+            placeholder="Aziz"
+            data-i18n-attr="placeholder:lead.namePh"
+          />
+        </span>
+      </label>
+
+      <label class="lead-field" for="lead-city">
+        <span class="lead-label">
+          <span data-i18n="lead.city">Shahar</span>
+          <span class="lead-opt" data-i18n="lead.optional">(ixtiyoriy)</span>
+        </span>
+        <span class="lead-box">
+          <input
+            id="lead-city"
+            name="city"
+            type="text"
+            autocomplete="address-level2"
+            maxlength="60"
+            class="lead-input"
+            placeholder="Toshkent"
+            data-i18n-attr="placeholder:lead.cityPh"
+          />
+        </span>
+      </label>
     </div>
+
+    {/* Apps ticked in the homepage picker (BusinessPicker.astro); sent as `apps`. */}
+    <p class="lead-apps hidden" data-lead-apps>
+      <span class="lead-label" data-i18n="lead.apps">Tanlangan ilovalar</span>
+      <span class="lead-apps-row">
+        <span class="lead-apps-list" data-lead-apps-list></span>
+        <button type="button" class="lead-apps-clear" data-lead-apps-clear data-i18n="lead.appsClear">Olib tashlash</button>
+      </span>
+    </p>
 
     {/* honeypot: hidden from people, bots fill it */}
     <div class="absolute -left-[9999px]" aria-hidden="true">
       <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
     </div>
 
-    <p class="wizard-error hidden rounded-[12px] px-4 py-3 font-geist text-[14px]" role="alert" data-lead-invalid>
+    <p class="lead-invalid hidden" role="alert" data-lead-invalid>
       <span data-i18n="lead.invalid">Ism va to'liq telefon raqamini kiriting.</span>
     </p>
 
-    <button
-      type="submit"
-      class="btn-solid btn w-full"
-      data-lead-submit
-    >
-      <span data-i18n="lead.submit" data-lead-label>Menga qo'ng'iroq qiling</span>
-      <span class="hidden" data-i18n="lead.sending" data-lead-sending>Yuborilmoqda…</span>
-    </button>
-    <p class="font-geist text-[13px] leading-[19px] text-muted" data-i18n="lead.privacy">
-      Raqamingiz faqat siz bilan bog'lanish uchun ishlatiladi.
-    </p>
+    <div class="lead-foot">
+      <button type="submit" class="btn-solid btn w-full" data-lead-submit>
+        <span class="flex items-center gap-2" data-lead-label>
+          <span data-i18n="lead.submit">Yuborish</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </span>
+        <span class="hidden" data-i18n="lead.sending" data-lead-sending>Yuborilmoqda…</span>
+      </button>
+    </div>
   </form>
 
-  <div class="hidden py-6 text-center" role="status" data-lead-success>
-    <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-emphasis">
-      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+  <div class="hidden py-10 text-center" role="status" data-lead-success>
+    <span class="lead-ok-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
     </span>
-    <p class="mt-5 font-geist text-[22px] font-semibold" data-i18n="lead.okTitle">Rahmat! So'rovingiz qabul qilindi</p>
-    <p class="mx-auto mt-2 max-w-[360px] font-geist text-[16px] leading-[24px] text-muted" data-i18n="lead.okBody">
-      Tez orada siz bilan bog'lanamiz.
-    </p>
+    <p class="lead-ok-title" data-i18n="lead.okTitle">Rahmat! So'rovingiz qabul qilindi</p>
+    <p class="lead-ok-body" data-i18n="lead.okBody">Tez orada siz bilan bog'lanamiz.</p>
   </div>
 
   <div class="hidden py-4" role="alert" data-lead-error>
     <p class="font-geist text-[20px] font-semibold" data-i18n="lead.errTitle">So'rovni yubora olmadik</p>
-    <p class="mt-2 font-geist text-[16px] leading-[24px] text-muted" data-i18n="lead.errBody">
+    <p class="mt-2 font-geist text-[15px] leading-[1.5] text-muted" data-i18n="lead.errBody">
       Iltimos, bizga qo'ng'iroq qiling yoki pochtaga yozing, darhol javob beramiz.
     </p>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <a href={`tel:${PHONE_TEL}`} class="btn-solid btn">{PHONE_DISPLAY}</a>
-      <a href="mailto:support@octopos.uz" class="btn-outline btn">support@octopos.uz</a>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <a href={`tel:${PHONE_TEL}`} class="btn-solid btn btn-sm">{PHONE_DISPLAY}</a>
+      <a href="mailto:support@octopos.uz" class="btn-outline btn btn-sm">support@octopos.uz</a>
     </div>
   </div>
 </div>
 
+<style>
+  /* Inside .surface-reset: the card is the page surface on either theme. */
+  .lead-card {
+    border-radius: 24px;
+    background: var(--color-page);
+    color: var(--color-ink);
+    padding: 22px;
+  }
+  @media (min-width: 640px) {
+    .lead-card {
+      padding: 28px;
+    }
+  }
+
+  .lead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lead-title {
+    font-family: var(--font-sans);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .lead-seg-field {
+    margin: 22px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .lead-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+  .lead-opt {
+    margin-left: 3px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .lead-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 8px;
+    padding: 4px;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  }
+  @media (min-width: 520px) {
+    .lead-seg {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .lead-seg-label {
+    position: relative;
+    cursor: pointer;
+  }
+  .lead-seg-radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lead-seg-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+    transition:
+      background-color 0.18s ease-out,
+      color 0.18s ease-out;
+  }
+  .lead-seg-item svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+  .lead-seg-label:hover .lead-seg-item {
+    background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  }
+  .lead-seg-radio:checked + .lead-seg-item {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+  .lead-seg-radio:checked + .lead-seg-item svg {
+    opacity: 1;
+  }
+  .lead-seg-radio:focus-visible + .lead-seg-item {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .lead-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  @media (min-width: 520px) {
+    .lead-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 12px;
+    }
+    .lead-field-full {
+      grid-column: 1 / -1;
+    }
+  }
+  .lead-field {
+    display: block;
+  }
+  .lead-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 54px;
+    margin-top: 7px;
+    padding: 0 14px;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+    border-radius: 14px;
+    background: var(--color-page);
+    transition:
+      border-color 0.18s ease-out,
+      box-shadow 0.18s ease-out;
+  }
+  .lead-field:focus-within .lead-box {
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px var(--color-accent);
+  }
+  .lead-prefix {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .lead-input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+    outline: none;
+  }
+  .lead-input::placeholder {
+    font-weight: 400;
+    color: color-mix(in oklab, var(--color-muted) 60%, transparent);
+  }
+
+  .lead-apps {
+    margin-top: 16px;
+  }
+  .lead-apps.hidden {
+    display: none;
+  }
+  .lead-apps-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .lead-apps-list {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+  .lead-apps-clear {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .lead-apps-clear:hover {
+    color: var(--color-ink);
+  }
+
+  .lead-invalid {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in oklab, var(--color-error-bright) 45%, transparent);
+    background: var(--color-error-low);
+    color: var(--color-error-bright);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .lead-foot {
+    margin-top: 20px;
+  }
+
+  .lead-ok-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-accent-emphasis);
+  }
+  .lead-ok-mark svg {
+    width: 26px;
+    height: 26px;
+  }
+  .lead-ok-title {
+    margin-top: 16px;
+    font-family: var(--font-sans);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .lead-ok-body {
+    margin: 6px auto 0;
+    max-width: 320px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+</style>
+
 <script>
   import { getLang } from "../data/i18n-core";
 
-  const LEADS_URL = "https://api.octopos.uz/leads.create";
+  const LEADS_URL = "https://leads.itsbek.me/api/lead";
   const MIN_MS = 2500; // faster than this from first focus = almost certainly a bot
 
   document.querySelectorAll<HTMLElement>("[data-lead]").forEach((root) => {
@@ -175,6 +461,21 @@ const labelCls = "block font-geist text-[14px] font-semibold text-ink";
     const label = root.querySelector<HTMLElement>("[data-lead-label]")!;
     const sending = root.querySelector<HTMLElement>("[data-lead-sending]")!;
     let startedAt = 0;
+    let apps: string[] = [];
+
+    // The homepage picker announces the ticked apps; show them and send them.
+    const appsBox = root.querySelector<HTMLElement>("[data-lead-apps]")!;
+    const appsList = root.querySelector<HTMLElement>("[data-lead-apps-list]")!;
+    const showApps = (slugs: string[], names: string[]) => {
+      apps = slugs;
+      appsList.textContent = names.join(", ");
+      appsBox.classList.toggle("hidden", slugs.length === 0);
+    };
+    document.addEventListener("octo:apps", (e) => {
+      const d = (e as CustomEvent<{ slugs: string[]; names: string[] }>).detail;
+      showApps(d.slugs, d.names);
+    });
+    root.querySelector("[data-lead-apps-clear]")!.addEventListener("click", () => showApps([], []));
 
     form.addEventListener("focusin", () => (startedAt ||= Date.now()), { once: true });
 
@@ -232,6 +533,7 @@ const labelCls = "block font-geist text-[14px] font-semibold text-ink";
             phone: `+998${d}`,
             businessType: (data.get("businessType") as string) || null,
             city: String(data.get("city") ?? "").trim() || null,
+            apps,
             lang: getLang(),
             page: location.pathname,
             utm,

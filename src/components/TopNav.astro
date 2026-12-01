@@ -254,17 +254,8 @@ const links = [
     try {
       v = localStorage.getItem(THEME_KEY);
     } catch (_) {}
-    if (v === "dark" || v === "light") return v;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-  const hasExplicitTheme = () => {
-    let v;
-    try {
-      v = localStorage.getItem(THEME_KEY);
-    } catch (_) {}
-    return v === "dark" || v === "light";
+    // Light unless the visitor picked dark; the OS setting is not followed.
+    return v === "dark" ? "dark" : "light";
   };
   const setStoredTheme = (v: string) => {
     try {
@@ -300,13 +291,6 @@ const links = [
   };
 
   applyTheme(getStoredTheme());
-  if (!hasExplicitTheme()) {
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (e) => {
-        applyTheme(e.matches ? "dark" : "light");
-      });
-  }
   document.querySelectorAll("[data-theme-cycle]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = getStoredTheme() === "dark" ? "light" : "dark";
@@ -357,7 +341,12 @@ const links = [
       // list them as hreflang alternates; elsewhere the path just gets the prefix.
       const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${l}"]`);
       const own = document.querySelector('link[rel="alternate"][hreflang="ru"]')?.getAttribute("href")?.includes("/resheniya/");
-      window.location.assign(alt ? new URL(alt.href).pathname : own ? (l === "uz" ? "/" : `/${l}/`) : localizePath(l));
+      // Local pages (regions, region × topics) are Uzbek only: they carry
+      // [data-lang-home], so the switcher goes to that language's home rather
+      // than to a prefixed URL that does not exist.
+      const fallback = l === "uz" ? "/" : `/${l}/`;
+      const uzOnly = Boolean(document.querySelector("[data-lang-home]"));
+      window.location.assign(alt ? new URL(alt.href).pathname : own || uzOnly ? fallback : localizePath(l));
     });
   });
 

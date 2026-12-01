@@ -25,6 +25,9 @@ const company = [
   { href: "https://docs.octopos.uz", key: "ft.docs", uz: "Hujjatlar" },
   // Guides hub (each language's own URL is set by the i18n build step).
   { href: "/qollanmalar/", key: "nav.guides", uz: "Qo'llanmalar" },
+  // Local pages (/hududlar/ and the region hubs) exist only in Uzbek, so the
+  // link is absolute: the i18n step must not prefix it with /ru, /en, …
+  { href: "https://octopos.uz/hududlar/", key: "ft.regions", uz: "Hududlar" },
   { href: "/agent", key: "ft.agent", uz: "Octopos Agent" },
   { href: "/privacy", key: "legal.privacy.title", uz: "Maxfiylik siyosati" },
   { href: "/terms", key: "legal.terms.title", uz: "Foydalanish shartlari" },

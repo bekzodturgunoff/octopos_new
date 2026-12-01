@@ -1,0 +1,311 @@
+---
+/**
+ * One local landing page: "/namangan/pos-tizim/" — region × topic.
+ *
+ * Uzbek only. The i18n-static build step leaves these pages as they are (see
+ * CITY_ONLY there), so there are no /ru/… copies of a page written for
+ * "namanganda pos tizim" searches.
+ *
+ * Layout follows the solution pages: forest hero band with the app's screen,
+ * feature cards, the local service block (districts), steps, FAQ, internal
+ * links to the sibling topics and to the same topic in other regions, and the
+ * callback form at the end.
+ */
+import Layout from "../layouts/Layout.astro";
+import TopNav from "./TopNav.astro";
+import Footer from "./Footer.astro";
+import LeadForm from "./LeadForm.astro";
+import { apps, imagesFor, imgDims, imgSrcset } from "../data/apps";
+import {
+  REGIONS,
+  TOPICS,
+  STEPS,
+  WHY,
+  REGION_HUB,
+  regionPath,
+  topicPath,
+  solutionPath,
+  type Region,
+  type Topic,
+} from "../data/regions";
+
+interface Props {
+  region: Region;
+  topic: Topic;
+}
+const { region: r, topic: t } = Astro.props;
+
+const app = apps.find((a) => a.slug === t.app);
+const shot = app ? imagesFor(app.slug)[0] : undefined;
+const dm = shot ? imgDims(shot) : null;
+
+const SITE = "https://octopos.uz";
+const url = `${SITE}${topicPath(r, t)}`;
+const faq = t.faq(r);
+const siblings = TOPICS.filter((x) => x.slug !== t.slug);
+const regions = REGIONS.filter((x) => x.slug !== r.slug);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Hududlar", item: `${SITE}${REGION_HUB}` },
+      { "@type": "ListItem", position: 3, name: r.name, item: `${SITE}${regionPath(r)}` },
+      { "@type": "ListItem", position: 4, name: t.name, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: `${t.name} — ${r.name}`,
+    serviceType: t.name,
+    areaServed: { "@type": "AdministrativeArea", name: r.name },
+    provider: {
+      "@type": "Organization",
+      name: "Octopos",
+      url: `${SITE}/`,
+      telephone: "+998941500330",
+      email: "support@octopos.uz",
+    },
+    url,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+
+const crumb =
+  "rounded font-geist text-[14px] leading-5 font-medium transition-colors duration-200 ease-out hover:text-ink";
+---
+
+<Layout
+  title={t.title(r)}
+  description={t.desc(r)}
+  jsonLd={jsonLd}
+  alternates={[
+    { lang: "uz", href: url },
+    { lang: "x-default", href: url },
+  ]}
+>
+  <TopNav />
+  <main data-lang-home>
+    {/* ---------------- hero ---------------- */}
+    <section class="on-forest band mt-2">
+      <div class="wrap pt-8 pb-10 lg:pt-12 lg:pb-14">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-2 gap-y-1 font-geist text-[14px] leading-5 font-medium text-muted">
+          <a href="/" class={crumb}>Bosh sahifa</a>
+          <span aria-hidden="true">/</span>
+          <a href={REGION_HUB} class={crumb}>Hududlar</a>
+          <span aria-hidden="true">/</span>
+          <a href={regionPath(r)} class={crumb}>{r.name}</a>
+        </nav>
+        <div class="mt-8 max-w-[900px] lg:mt-10">
+          <h1 class="display display-1">{t.h1(r)}</h1>
+          <p class="mt-5 max-w-[720px] font-geist text-[17px] leading-[1.6] text-ink/90 lg:text-[20px]">{t.lead(r)}</p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="button" data-plan-trigger="starter" class="btn-solid btn">Bepul sinab ko'ring</button>
+          <a href="tel:+998941500330" class="btn-outline btn gap-2.5">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+            +998 94 150 03 30
+          </a>
+        </div>
+        <p class="mt-5 font-geist text-[14px] leading-[1.5] text-muted">
+          Bank kartasi shart emas · {r.loc} joyida o'rnatamiz · Internetsiz ishlaydi
+        </p>
+
+        {shot && (
+          <div class="mt-10 overflow-hidden rounded-[24px] bg-card lg:mt-14">
+            <img
+              src={shot}
+              alt={app ? `${app.name} — ${t.name} ${r.loc}` : t.name}
+              class="block h-auto w-full"
+              width={dm?.w}
+              height={dm?.h}
+              srcset={imgSrcset(shot)}
+              sizes="(max-width:1279px) 100vw, 1184px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        )}
+      </div>
+    </section>
+
+    {/* ---------------- what it does ---------------- */}
+    <section class="section">
+      <div class="wrap">
+        <h2 class="display display-2 max-w-[760px]">{t.featH}</h2>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14">
+          {
+            t.feat.map((f, i) => (
+              <li class="card flex flex-col gap-4 p-6 lg:p-8">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-geist text-[14px] font-semibold text-accent-emphasis tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 class="font-geist text-[20px] leading-[1.3] font-semibold">{f.t}</h3>
+                  <p class="mt-2 font-geist text-[16px] leading-[1.6] text-muted">{f.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    {/* ---------------- local: districts + why us ---------------- */}
+    <section class="section pt-0">
+      <div class="wrap">
+        <div class="card p-6 lg:p-10">
+          <h2 class="display display-3">{r.loc} — joyida ishlaymiz</h2>
+          <p class="mt-4 max-w-[720px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[17px]">
+            {r.name} bo'ylab quyidagi shahar va tumanlarga boramiz: kassani joyida sozlaymiz,
+            uskunalarni ulaymiz va jamoani o'qitamiz. Masofadan ham yordam beramiz.
+          </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {
+              r.districts.map((d) => (
+                <li class="rounded-full border border-ink/20 px-3 py-1.5 font-geist text-[13.5px] leading-none text-muted">{d}</li>
+              ))
+            }
+          </ul>
+          <ul class="mt-8 grid gap-x-8 gap-y-4 border-t border-ink/10 pt-8 sm:grid-cols-3">
+            {
+              WHY.map((w) => (
+                <li class="flex gap-3">
+                  <svg class="mt-[3px] h-5 w-5 shrink-0 text-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  <div>
+                    <p class="font-geist text-[15px] leading-[1.4] font-semibold">{w.t}</p>
+                    <p class="mt-1 font-geist text-[14px] leading-[1.5] text-muted">{w.d}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- steps ---------------- */}
+    <section class="section bg-card">
+      <div class="wrap">
+        <h2 class="display display-2">Qanday boshlaymiz</h2>
+        <ol class="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-3 lg:gap-12">
+          {
+            STEPS.map((s, i) => (
+              <li class="grid grid-cols-[64px_1fr] gap-x-4 border-t border-ink/15 pt-6 lg:block">
+                <span class="display row-span-2 block text-[56px] leading-none text-ink lg:text-[96px]" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 class="font-geist text-[20px] leading-[1.3] font-semibold lg:mt-5 lg:text-[24px]">{s.t}</h3>
+                <p class="mt-2 max-w-[420px] font-geist text-[16px] leading-[1.6] text-muted lg:mt-3">{s.d}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    {/* ---------------- FAQ ---------------- */}
+    <section class="section">
+      <div class="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+        <h2 class="display display-2">Savol-javob</h2>
+        <div class="border-t border-ink/15">
+          {
+            faq.map((f) => (
+              <details class="group border-b border-ink/15">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded py-5 lg:py-6 [&::-webkit-details-marker]:hidden focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <span class="font-geist text-[18px] leading-[1.4] font-semibold lg:text-[20px]">{f.q}</span>
+                  <svg class="h-5 w-5 shrink-0 transition-transform duration-200 ease-out group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <p class="max-w-[640px] pb-6 font-geist text-[16px] leading-[1.6] text-muted lg:pb-7">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- internal links ---------------- */}
+    <section class="section pt-0">
+      <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="display display-3">{r.loc} boshqa yechimlar</h2>
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {
+              siblings.map((s) => (
+                <li>
+                  <a
+                    href={topicPath(r, s)}
+                    class="flex min-h-[44px] items-center rounded-full border border-hairline px-4 font-geist text-[15px] font-medium transition-colors duration-200 ease-out hover:border-ink/50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))
+            }
+            {t.solution && (
+              <li>
+                <a
+                  href={solutionPath(t.solution)}
+                  class="flex min-h-[44px] items-center rounded-full bg-accent px-4 font-geist text-[15px] font-semibold text-accent-emphasis transition-colors duration-200 ease-out hover:bg-accent-active focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {t.name} haqida batafsil
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+        <div>
+          <h2 class="display display-3">Boshqa hududlarda</h2>
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {
+              regions.map((o) => (
+                <li>
+                  <a
+                    href={topicPath(o, t)}
+                    class="flex min-h-[44px] items-center rounded-full border border-hairline px-4 font-geist text-[15px] font-medium transition-colors duration-200 ease-out hover:border-ink/50 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {o.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- callback form (dark band) ---------------- */}
+    <section id="contact" class="on-forest band-top scroll-mt-16">
+      <div class="wrap grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-20 lg:py-24">
+        <div>
+          <h2 class="display display-2">{r.loc} ishga tushiramizmi?</h2>
+          <p class="mt-6 max-w-[480px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]">
+            Raqamingizni qoldiring — qo'ng'iroq qilamiz, savollaringizga javob beramiz va
+            biznesingiz uchun demo tayyorlaymiz.
+          </p>
+          <a href="tel:+998941500330" class="btn-outline btn mt-8 gap-2.5">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+            +998 94 150 03 30
+          </a>
+        </div>
+        <div class="surface-reset"><LeadForm /></div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

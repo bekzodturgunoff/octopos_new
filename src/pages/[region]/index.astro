@@ -1,0 +1,11 @@
+---
+import RegionHub from "../../components/RegionHub.astro";
+import { REGIONS } from "../../data/regions";
+
+export function getStaticPaths() {
+  return REGIONS.map((region) => ({ params: { region: region.slug }, props: { region } }));
+}
+const { region } = Astro.props;
+---
+
+<RegionHub region={region} />

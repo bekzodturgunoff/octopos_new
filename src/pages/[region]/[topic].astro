@@ -1,0 +1,13 @@
+---
+import RegionPage from "../../components/RegionPage.astro";
+import { REGIONS, TOPICS } from "../../data/regions";
+
+export function getStaticPaths() {
+  return REGIONS.flatMap((region) =>
+    TOPICS.map((topic) => ({ params: { region: region.slug, topic: topic.slug }, props: { region, topic } })),
+  );
+}
+const { region, topic } = Astro.props;
+---
+
+<RegionPage region={region} topic={topic} />
