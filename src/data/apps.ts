@@ -256,7 +256,7 @@ export const apps: App[] = [
     slug: "guest",
     no: "06",
     name: "Order",
-    tur: "QR Menyu",
+    tur: "O'z QR menyuingiz",
     desc: "Ilova o'rnatmasdan, stol ustidagi QR-kod orqali taomlarni fotosuratlari bilan ko'rish, savatga qo'shish va darhol to'lash.",
     // Gallery: the storefront's table page (staging, "Cafe Family", table 5), as a guest sees it after scanning.
     order: ["menu", "variants", "product", "table"],
@@ -278,7 +278,7 @@ export const apps: App[] = [
     slug: "website",
     no: "07",
     name: "Store",
-    tur: "Veb-Do'kon",
+    tur: "O'z veb-do'koningiz",
     desc: "O'z domeningiz va brendingiz ostida ishlaydigan tezkor veb-sayt. Buyurtmalar to'g'ridan-to'g'ri umumiy kassaga integratsiyalanadi.",
     // Gallery: yeah.uz, a live shop on the Octopos storefront (market template).
     order: ["hero", "catalog", "product", "mobile", "dark"],

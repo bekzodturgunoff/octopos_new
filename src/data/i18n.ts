@@ -467,10 +467,12 @@ export const STRINGS: Record<string, Dict> = {
   "od.preparing": { en: "Preparing", ru: "Готовится", ko: "준비 중", tr: "Hazırlanıyor" },
   "od.ready": { en: "Ready", ru: "Готово", ko: "준비 완료", tr: "Hazır" },
   // Order card (storefront table page); the cart bar wording is the storefront's own (messages/*.json).
-  "gs.place": { en: "Main hall 5", ru: "Основной зал 5", ko: "메인 홀 5", tr: "Ana salon 5" },
-  "gs.drinks": { en: "Drinks", ru: "Напитки", ko: "음료", tr: "İçecekler" },
-  "gs.sauces": { en: "Sauces", ru: "Соусы", ko: "소스", tr: "Soslar" },
-  "gs.cartView": { en: "View cart", ru: "В корзину", ko: "장바구니", tr: "Sepete git" },
+  "gs.at": { en: "You're at", ru: "Вы за", ko: "현재 위치", tr: "Bulunduğunuz masa" },
+  "gs.table": { en: "Table 5", ru: "Стол 5", ko: "5번 테이블", tr: "Masa 5" },
+  "gs.viewMenu": { en: "View menu", ru: "Открыть меню", ko: "메뉴 보기", tr: "Menüyü görüntüle" },
+  "gs.callStaff": { en: "Call staff", ru: "Позвать сотрудника", ko: "직원 호출", tr: "Personel çağır" },
+  "gs.requestBill": { en: "Request bill", ru: "Запросить счёт", ko: "계산서 요청", tr: "Hesap iste" },
+  "gs.feedback": { en: "How is everything? Tell us", ru: "Как вам у нас? Расскажите", ko: "식사는 어떠세요? 알려주세요", tr: "Her şey yolunda mı? Bize anlatın" },
   "ws.bannerT": { en: "MacBook Pro 14. Built for a long day.", ru: "MacBook Pro 14. На весь долгий день.", ko: "MacBook Pro 14. 긴 하루를 위해.", tr: "MacBook Pro 14. Uzun bir gün için." },
   "ws.see": { en: "View", ru: "Смотреть", ko: "보기", tr: "Gör" },
   "ws.cod": { en: "Pay on delivery", ru: "Оплата при получении", ko: "수령 시 결제", tr: "Kapıda ödeme" },
@@ -2905,8 +2907,8 @@ export const STRINGS: Record<string, Dict> = {
   "v.Boshqaruv": { en: "Dashboard", ru: "Панель управления", ko: "대시보드", tr: "Gösterge Paneli" },
   "v.KDS Tizimi": { en: "KDS System", ru: "Система KDS", ko: "KDS 시스템", tr: "KDS Sistemi" },
   "v.ODS Ekran": { en: "ODS Screen", ru: "Экран ODS", ko: "ODS 화면", tr: "ODS Ekranı" },
-  "v.QR Menyu": { en: "QR Menu", ru: "QR-меню", ko: "QR 메뉴", tr: "QR Menü" },
-  "v.Veb-Do'kon": { en: "Web Store", ru: "Веб-магазин", ko: "웹 스토어", tr: "Web Mağaza" },
+  "v.O'z QR menyuingiz": { en: "Your own QR menu", ru: "Ваше собственное QR-меню", ko: "나만의 QR 메뉴", tr: "Kendi QR menünüz" },
+  "v.O'z veb-do'koningiz": { en: "Your own online store", ru: "Ваш собственный интернет-магазин", ko: "나만의 온라인 스토어", tr: "Kendi online mağazanız" },
   "v.Logistika": { en: "Logistics", ru: "Логистика", ko: "물류", tr: "Lojistik" },
 
   /* ---------- meta values (after claim cleanup) ---------- */
