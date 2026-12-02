@@ -1349,16 +1349,6 @@
    }
   ]
  },
- "/app_images/guest/guest-variants.webp": {
-  "w": 1170,
-  "h": 2532,
-  "variants": [
-   {
-    "u": "/app_images/guest/guest-variants.w800.webp",
-    "w": 800
-   }
-  ]
- },
  "/app_images/guest/guest-table.webp": {
   "w": 1170,
   "h": 2532,
@@ -1375,6 +1365,66 @@
   "variants": [
    {
     "u": "/app_images/guest/guest-product.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-options.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-options.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-call.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-call.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-feedback.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-feedback.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-checkout.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-checkout.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-status.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-status.w800.webp",
+    "w": 800
+   }
+  ]
+ },
+ "/app_images/guest/guest-dark.webp": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "u": "/app_images/guest/guest-dark.w800.webp",
     "w": 800
    }
   ]

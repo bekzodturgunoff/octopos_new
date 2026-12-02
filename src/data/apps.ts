@@ -258,8 +258,8 @@ export const apps: App[] = [
     name: "Order",
     tur: "O'z QR menyuingiz",
     desc: "Ilova o'rnatmasdan, stol ustidagi QR-kod orqali taomlarni fotosuratlari bilan ko'rish, savatga qo'shish va darhol to'lash.",
-    // Gallery: the storefront's table page (staging, "Cafe Family", table 5), as a guest sees it after scanning.
-    order: ["menu", "variants", "product", "table"],
+    // Gallery: the storefront at a table (local demo shop "Kazan & Coal", table "Tashqari 1"), from scan to order status.
+    order: ["menu", "product", "options", "table", "call", "feedback", "checkout", "status", "dark"],
     features: [
       "QR-kod — ilovasiz, to'g'ridan-to'g'ri brauzerda",
       "Ofitsiantni chaqirish, hisob so'rash va fikr bildirish",
@@ -269,9 +269,14 @@ export const apps: App[] = [
     ],
     frames: {
       "guest-menu": "Stol menyusi: QR-kodni skanerlagandan keyin",
-      "guest-variants": "Taom variantini tanlash va savatga qo'shish",
-      "guest-product": "Taom sahifasi: rasm, variantlar va narx",
-      "guest-table": "Stol paneli: xodimni chaqirish, hisob so'rash, fikr qoldirish",
+      "guest-product": "Taom sahifasi: rasm, porsiya tanlash va narx",
+      "guest-options": "Porsiya va qo'shimchalar: go'sht, qazi, achchiqlik",
+      "guest-table": "Stol oynasi: xodimni chaqirish, hisob so'rash, fikr qoldirish",
+      "guest-call": "Xodimni chaqirish: nima kerakligini yozib yuborish",
+      "guest-feedback": "Fikr: 1 dan 5 gacha baho va izoh",
+      "guest-checkout": "Buyurtmani tekshirish: to'g'ridan-to'g'ri stolga olib kelinadi",
+      "guest-status": "Buyurtma holati: tasdiqlashdan tayyor bo'lguncha",
+      "guest-dark": "Tungi rejim",
     },
   },
   {

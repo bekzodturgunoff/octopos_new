@@ -90,7 +90,8 @@ const tiles = order.map((s) => apps.find((a) => a.slug === s)).filter((a): a is 
 const presets = JSON.stringify(Object.fromEntries(types.map((t) => [t.v, { apps: t.apps, lead: t.lead }])));
 ---
 
-<section class="section" data-biz data-type="restaurant" data-presets={presets}>
+{/* Phones: hidden — the tabs and the 2-column tiles are too cramped below 768px. */}
+<section class="section hidden md:block" data-biz data-type="restaurant" data-presets={presets}>
   <div class="wrap">
     <h2 class="display display-2 max-w-[820px]" data-i18n="biz.heading">Sizga qaysi ilovalar kerak?</h2>
     <p class="mt-5 max-w-[600px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]" data-i18n="biz.body">

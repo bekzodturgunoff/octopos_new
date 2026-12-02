@@ -29,10 +29,6 @@ const I = {
   check: '<path d="M20 6 9 17l-5-5"/>',
   bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
   book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
-  chevron: '<path d="m9 18 6-6-6-6"/>',
-  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-  bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/>',
-  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
   card: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
@@ -176,21 +172,25 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24">${d}</svg>`;
   {
     slug === "guest" && (
       <div class="phone sf gst">
-        {/* kdsx-guest arrival page (what the table QR opens): the restaurant's own cover, logo,
-            name and colour, then the menu button and the call-staff / bill tiles. The restaurant
-            here is made up; its colour is set per venue in Dash. Copy is the app's own uz strings. */}
-        <div class="gst-cover">
-          <img src="/mock/store/banner.webp" alt="" width="560" height="380" loading="lazy" decoding="async" />
-          <span class="gst-brand"><i>S</i>Sakura Sushi</span>
+        {/* kdsx-storefront at a table (what the table QR opens): the shop's catalog with the table
+            pinned in the header; tapping it opens call staff / bill / feedback. Shop is made up. */}
+        <div class="flex items-center justify-between">
+          <b class="gst-name">Kazan &amp; Coal</b>
+          <span class="flex items-center gap-2">
+            <span class="gst-pill"><Fragment set:html={svg(I.armchair)} /><span data-i18n="gs.table">5-stol</span></span>
+            <Fragment set:html={svg(I.moon)} />
+          </span>
         </div>
-        <p class="gst-at" data-i18n="gs.at">Siz shu yerdasiz</p>
-        <p class="gst-table" data-i18n="gs.table">5-stol</p>
-        <span class="gst-menu"><span data-i18n="gs.viewMenu">Menyuni ko'rish</span><Fragment set:html={svg(I.arrow)} /></span>
-        <span class="gst-tiles">
-          <span><Fragment set:html={svg(I.bell)} /><span data-i18n="gs.callStaff">Xodimni chaqirish</span></span>
-          <span><Fragment set:html={svg(I.receipt)} /><span data-i18n="gs.requestBill">Hisobni so'rash</span></span>
-        </span>
-        <span class="gst-fb"><span data-i18n="gs.feedback">Hammasi yoqdimi? Bizga ayting</span><Fragment set:html={svg(I.chevron)} /></span>
+        <span class="gst-search"><Fragment set:html={svg(I.search)} /><span data-i18n="gs.search">Nima qidiryapsiz?</span></span>
+        <ul class="gst-chips">
+          <li class="on" data-i18n="gs.c1">Asosiy taomlar</li>
+          <li data-i18n="gs.c2">Kaboblar</li>
+          <li data-i18n="gs.c3">Salatlar</li>
+        </ul>
+        <ul class="gst-grid">
+          <li><img src="/mock/store/dish1.webp" alt="" width="270" height="268" loading="lazy" decoding="async" /><b>32 000</b><span data-i18n="gs.d1">Pishloqli tost</span></li>
+          <li><img src="/mock/store/dish2.webp" alt="" width="270" height="268" loading="lazy" decoding="async" /><b>48 000</b><span data-i18n="gs.d2">Achchiq qanotchalar</span></li>
+        </ul>
       </div>
     )
   }
@@ -599,109 +599,91 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24">${d}</svg>`;
     font-style: normal;
     font-weight: 600;
   }
-  /* guest: kdsx-guest arrival page, in the restaurant's own colour (--brand) */
+  /* guest: kdsx-storefront at a table (neutral storefront palette, .sf) */
   .gst {
-    --brand: #d6453d;
-    padding: 0 0 12px;
     overflow: hidden;
   }
-  .gst-cover {
-    position: relative;
-    height: 74px;
-    overflow: hidden;
-  }
-  .gst-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .gst-cover::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent 70%);
-  }
-  .gst-brand {
-    position: absolute;
-    left: 12px;
-    bottom: 8px;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .gst-brand i {
-    display: flex;
-    width: 22px;
-    height: 22px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    background: var(--brand);
-    font-style: normal;
-    font-size: 12px;
-  }
-  .gst-at {
-    margin: 9px 14px 0;
-    font-size: 10px;
-    color: var(--on2);
-  }
-  .gst-table {
-    margin: 0 14px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .gst-menu {
-    margin: 8px 14px 0;
-    display: flex;
-    height: 30px;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 9px;
-    background: var(--brand);
-    padding: 0 11px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .gst-menu :global(svg) {
+  .gst :global(svg) {
     width: 14px;
     height: 14px;
   }
-  .gst-tiles {
-    margin: 6px 14px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+  .gst-name {
+    font-size: 13px;
+    font-weight: 700;
   }
-  .gst-tiles > span {
+  .gst-pill {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 4px;
-    border-radius: 9px;
-    background: #f3f3f5;
-    padding: 7px 9px;
+    border-radius: 999px;
+    background: #eef1f1;
+    padding: 4px 9px;
     font-size: 10.5px;
     font-weight: 600;
   }
-  .gst-fb {
-    margin: 9px 14px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 10.5px;
-    color: var(--on2);
-  }
-  .gst-fb :global(svg) {
+  .gst-pill :global(svg) {
     width: 12px;
     height: 12px;
   }
-  .gst-tiles :global(svg) {
-    width: 13px;
-    height: 13px;
+  .gst-search {
+    margin-top: 9px;
+    display: flex;
+    height: 28px;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #c9d1d1;
+    border-radius: 8px;
+    background: #f4f6f6;
+    padding: 0 9px;
+    font-size: 10.5px;
+    color: var(--on2);
+  }
+  .gst-search :global(svg) {
+    width: 12px;
+    height: 12px;
+  }
+  .gst-chips {
+    margin-top: 9px;
+    display: flex;
+    gap: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 10.5px;
+    color: var(--on2);
+  }
+  .gst-chips li {
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .gst-chips .on {
+    background: #eef1f1;
+    color: var(--on);
+    font-weight: 600;
+  }
+  .gst-grid {
+    margin-top: 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .gst-grid li {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background: #f5f7f7;
+    padding: 5px 5px 7px;
+    font-size: 10.5px;
+  }
+  .gst-grid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 7px;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .gst-grid b {
+    margin-top: 5px;
+    font-size: 11.5px;
   }
 
   /* storefront palette: neutral, not the brand cream (as kdsx-storefront) */
