@@ -10,7 +10,7 @@ import Features from "../components/Features.astro";
 import AiTools from "../components/AiTools.astro";
 import Loyalty from "../components/Loyalty.astro";
 import AppCardMock from "../components/AppCardMock.astro";
-import BusinessPicker from "../components/BusinessPicker.astro";
+import NicheHeadline from "../components/NicheHeadline.astro";
 import LeadForm from "../components/LeadForm.astro";
 import Footer from "../components/Footer.astro";
 import { testimonials, type Testimonial } from "../data/testimonials";
@@ -42,7 +42,7 @@ const homeLd = [
     "@type": "Organization",
     name: "Octopos",
     url: SITE_URL,
-    logo: `${SITE_URL}/favicon.ico`,
+    logo: `${SITE_URL}/logo.png`,
     email: "support@octopos.uz",
     telephone: "+998941500330",
   },
@@ -224,7 +224,7 @@ const payLogos = [
   <main>
     {/* ---------------- hero: inset forest panel (same layout as the app pages) ---------------- */}
     <section class="on-forest band mt-2">
-      <div class="wrap pt-10 pb-10 lg:pt-16 lg:pb-14">
+      <div class="wrap pt-10 pb-10 lg:pt-16 lg:pb-16">
         <div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
           <div class="max-w-[820px]">
             {/* AI is new: the Dash's own mark for it (lucide Sparkles, as in its sidebar) in the site's "Yangi" badge. */}
@@ -236,10 +236,7 @@ const payLogos = [
               <span class="min-w-0 truncate" data-i18n="hero.ai">{uzApos("Octopos AI endi Dash'da")}</span>
               <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </a>
-            <h1 class="display display-1">
-              <span data-i18n="hero.t1">{uzApos("Har bir so'mingiz")}</span>
-              <span class="text-link" data-i18n="hero.t2">nazoratda.</span>
-            </h1>
+            <NicheHeadline />
             <p class="mt-5 max-w-[640px] font-geist text-[17px] leading-[1.6] text-ink/90 lg:text-[20px]" data-i18n="hero.body">
               Kassa, oshxona ekrani, QR-menyu, onlayn do'kon va yetkazib berish
               bitta tizimda. Ombor, soliq cheklari va hisobotlar ham shu yerda.
@@ -269,7 +266,7 @@ const payLogos = [
     </section>
 
     {/* ---------------- trust row ---------------- */}
-    <section class="py-12 lg:py-20">
+    <section class="section">
       <ul class="wrap grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {
           trust.map((t) => (
@@ -287,12 +284,10 @@ const payLogos = [
       </ul>
     </section>
 
-    {/* ---------------- which apps for which business (BusinessPicker.astro) ---------------- */}
-    <BusinessPicker />
 
     {/* ---------------- problems → solutions ---------------- */}
-    <section id="solutions" class="scroll-mt-[72px]">
-      <div class="wrap pt-12 pb-12 lg:pt-20 lg:pb-20">
+    <section id="solutions" class="section scroll-mt-[72px]">
+      <div class="wrap">
         <h2 class="display display-2 max-w-[900px]" data-i18n="prob.heading">
           Tanish muammolar, tayyor yechimlar
         </h2>
@@ -396,7 +391,7 @@ const payLogos = [
     </section>
 
     {/* ---------------- site plan in 3D: the Dash 3D view, copied (FloorPlan3D.astro) ---------------- */}
-    <section class="pb-4 lg:pb-8">
+    <section class="section">
       <div class="wrap">
         <div class="max-w-[760px]">
           <h2 class="display display-2" data-i18n="plan3d.heading">{uzApos("Zalingiz, xuddi o'zidek")}</h2>
@@ -405,13 +400,13 @@ const payLogos = [
             band stollar ajralib turadi, bronlar va stol QR kodlari shu rejaga bog'langan.
           </p>
         </div>
-        <div class="mt-6 lg:mt-4"><FloorPlan3D /></div>
+        <div class="mt-10 lg:mt-14"><FloorPlan3D /></div>
       </div>
     </section>
 
     {/* ---------------- apps (dark band, horizontal cards) ---------------- */}
     <section class="on-forest band overflow-hidden" data-carousel>
-      <div class="wrap pt-16 lg:pt-28">
+      <div class="wrap pt-16 lg:pt-24">
         <div class="flex items-end justify-between gap-8">
           <div>
             <h2 class="display display-2 max-w-[760px]" data-i18n="apps.heading">Sakkizta ilova, bitta sinxron tizim.</h2>
@@ -452,7 +447,7 @@ const payLogos = [
         }
       </ul>
 
-      <div class="wrap pt-6 pb-16 lg:pt-10 lg:pb-28">
+      <div class="wrap pt-6 pb-16 lg:pt-10 lg:pb-24">
         <a href="/apps" class="btn-outline btn"><span data-i18n="apps.viewAll">Barcha ilovalar →</span></a>
       </div>
     </section>
@@ -578,7 +573,7 @@ const payLogos = [
           ilovalarda to'lovlarni qabul qiling.
         </p>
         {/* Brand logos in their own colours. */}
-        <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-14 lg:grid-cols-6">
           {
             payLogos.map((l) => {
               const dm = imgDims(l.src);
@@ -614,7 +609,7 @@ const payLogos = [
           Qo'shimcha xizmatlar
         </h2>
 
-        <div class="mt-10 grid gap-4 lg:grid-cols-3">
+        <div class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3">
           {/* online store / website */}
           <div class="card flex min-w-0 flex-col p-6 lg:p-8" data-addon="store">
             <h3
@@ -929,10 +924,10 @@ const payLogos = [
 
     {/* ---------------- final CTA (dark band) + callback form ---------------- */}
     <section id="contact" class="on-forest band-top scroll-mt-16">
-      <div class="wrap grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-20 lg:py-28">
+      <div class="wrap grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-20 lg:py-24">
         <div>
           <h2 class="display display-2" data-i18n="ct.heading">Bugun boshlaymizmi?</h2>
-          <p class="mt-6 max-w-[480px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]" data-i18n="ct.body">
+          <p class="mt-5 max-w-[480px] font-geist text-[16px] leading-[1.6] text-muted lg:text-[18px]" data-i18n="ct.body">
             Raqamingizni qoldiring — qo'ng'iroq qilamiz, savollaringizga javob
             beramiz va menyungiz bilan demo tayyorlaymiz.
           </p>

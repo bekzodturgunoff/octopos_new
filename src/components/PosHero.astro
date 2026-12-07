@@ -22,9 +22,71 @@
  *
  * Scales as one piece with its container width, so it is shown whole at every
  * width (scaled down on phones, never cropped). Always the light theme.
+ *
+ * preset="pharmacy": the same screen as a pharmacy's till shows it. A catalogue with no photographs
+ * draws the POS's text tiles (name, price under it, kbd on the price row; _auth.index.tsx
+ * CatalogItem), and a sale at the counter has no table, nothing sent to a kitchen and no service
+ * charge: "Yangi savdo" at "Peshtaxta". Medicine names are international names, as on the packs.
  */
+import { uzType } from "../data/uz-type";
+
+interface Props {
+  preset?: "restaurant" | "pharmacy";
+}
+const { preset = "restaurant" } = Astro.props;
+const pharmacy = preset === "pharmacy";
+type Tile = { name: string; img?: string; price?: string; variants?: number };
+type Line = { name: string; qty: number; price: string };
+const PHARMACY = {
+  root: { k: "pos.catalog", t: "Katalog" },
+  folder: uzType("Og'riq qoldiruvchilar"),
+  folders: [
+    { name: uzType("Og'riq qoldiruvchilar"), bg: "oklch(0.82 0.15 45)", fg: "oklch(0.265 0.055 40)", on: true },
+    { name: "Shamollash", bg: "oklch(0.76 0.136 240)", fg: "oklch(0.15 0.01 90)" },
+    { name: "Vitaminlar", bg: "oklch(0.82 0.16 90)", fg: "oklch(0.15 0.01 90)" },
+    { name: "Oshqozon-ichak", bg: "oklch(0.84 0.125 185)", fg: "oklch(0.255 0.055 195)" },
+    { name: "Yurak", bg: "oklch(0.74 0.2 330)", fg: "oklch(0.15 0.01 90)" },
+    { name: "Bolalar uchun", bg: "oklch(0.9419 0.1502 100.63)", fg: "oklch(0.3147 0.0392 95.76)" },
+    { name: "Gigiyena", bg: "oklch(0.785 0.135 300)", fg: "oklch(0.265 0.09 305)" },
+  ],
+  tiles: [
+    { name: "Paracetamol 500 mg №10", price: "4 500" },
+    { name: "Ibuprofen 400 mg №20", price: "18 000" },
+    { name: "Citramon №10", price: "5 500" },
+    { name: "Analgin 500 mg №10", price: "6 000" },
+    { name: "Drotaverin 40 mg №20", price: "12 000" },
+    { name: "Ketorolac 10 mg №20", price: "16 000" },
+    { name: "Nimesulid 100 mg №20", price: "27 000" },
+    { name: "Diclofenac 50 mg №20", price: "9 000" },
+    { name: "Meloxicam 15 mg №10", price: "14 000" },
+    { name: "Naproxen 250 mg №10", price: "19 000" },
+    { name: "Paracetamol sirop 120 mg/5 ml", variants: 2 },
+    { name: "Ibuprofen sirop 100 mg/5 ml", price: "32 000" },
+    { name: "Diclofenac gel 5%", variants: 2 },
+    { name: "Ketoprofen gel 2,5% 30 g", price: "29 000" },
+    { name: "Acetylsalicylic acid 500 mg №10", price: "3 500" },
+    { name: "Ibuprofen 200 mg №50", price: "21 000" },
+    { name: "Paracetamol + Kofein №10", price: "7 000" },
+    { name: "Ibuprofen + Paracetamol №10", price: "16 000" },
+    { name: "Dexketoprofen 25 mg №10", price: "34 000" },
+    { name: "Ketorolac 30 mg/ml ampula №10", price: "23 000" },
+    { name: "Metamizol + Pitofenon №20", price: "26 000" },
+    { name: "Lidokain sprey 10% 38 g", price: "45 000" },
+    { name: "Paracetamol shamcha 250 mg №10", price: "11 000" },
+    { name: "Mentol balzam 20 g", price: "15 000" },
+  ] as Tile[],
+  // 9 000 + 18 000 + 35 000 + 26 000 = 88 000; no service charge at a counter.
+  lines: [
+    { name: "Paracetamol 500 mg №10", qty: 2, price: "9 000" },
+    { name: "Ibuprofen 400 mg №20", qty: 1, price: "18 000" },
+    { name: "Vitamin C 1000 mg №20", qty: 1, price: "35 000" },
+    { name: "Diclofenac gel 5%: 50 g", qty: 1, price: "26 000" },
+  ] as Line[],
+  subtotal: "88 000",
+  total: "88 000",
+};
 const P = "/mock/pos/coffee/";
-const tiles = [
+const RESTAURANT_TILES: Tile[] = [
   { name: "Ristretto", img: "ristretto", price: "22 000" },
   { name: "Espresso Lungo", img: "espresso-lungo", price: "16 000" },
   { name: "Espresso", img: "espresso-lungo", price: "15 000" },
@@ -45,7 +107,7 @@ const tiles = [
   { name: "Topping", img: "topping", price: "5 000" },
 ];
 // Folder chips: name and the live app's colours (background, text).
-const folders = [
+const RESTAURANT_FOLDERS = [
   { name: "Muzqaymoqlar", bg: "oklch(0.84 0.125 185)", fg: "oklch(0.255 0.055 195)" },
   { name: "Kofelar", bg: "oklch(0.82 0.15 45)", fg: "oklch(0.265 0.055 40)", on: true },
   { name: "Ichimliklar", bg: "oklch(0.76 0.136 240)", fg: "oklch(0.15 0.01 90)" },
@@ -61,10 +123,13 @@ const sent = [
   { name: "Kok choy", qty: 1, price: "6 000" },
 ];
 // New lines, not sent yet. 106 000 sent + 62 000 new = 168 000; service 10% = 16 800.
-const lines = [
+const RESTAURANT_LINES: Line[] = [
   { name: "Ristretto", qty: 1, price: "22 000" },
   { name: "Latte", qty: 2, price: "40 000" },
 ];
+const tiles = pharmacy ? PHARMACY.tiles : RESTAURANT_TILES;
+const folders = pharmacy ? PHARMACY.folders : RESTAURANT_FOLDERS;
+const lines = pharmacy ? PHARMACY.lines : RESTAURANT_LINES;
 const tabs = [
   { k: "pos.tabLock", t: "Qulflash", i: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
   { k: "pos.tabFloor", t: "Zal", i: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>' },
@@ -87,11 +152,17 @@ const ico = {
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   hold: '<circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/>',
   pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
   send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
 };
 ---
 
-<div class="pos-hero" role="img" aria-label="RestaurantPOS — buyurtma ekrani" data-i18n-attr="aria-label:pos.alt">
+<div
+  class="pos-hero"
+  role="img"
+  aria-label={pharmacy ? "MarketPOS — dorixona kassasi" : "RestaurantPOS — buyurtma ekrani"}
+  data-i18n-attr={pharmacy ? "aria-label:pos.altPharmacy" : "aria-label:pos.alt"}
+>
   <div class="pos" aria-hidden="true">
     <div class="pos-main">
       {/* ---------- catalogue ---------- */}
@@ -106,7 +177,11 @@ const ico = {
           </span>
         </div>
         <div class="pos-crumbs">
-          <span><span data-i18n="pos.menu">Menyu</span><svg viewBox="0 0 24 24" set:html={ico.chevron} /><span>Kofelar</span></span>
+          {pharmacy ? (
+            <span><span data-i18n={PHARMACY.root.k}>{PHARMACY.root.t}</span><svg viewBox="0 0 24 24" set:html={ico.chevron} /><span>{PHARMACY.folder}</span></span>
+          ) : (
+            <span><span data-i18n="pos.menu">Menyu</span><svg viewBox="0 0 24 24" set:html={ico.chevron} /><span>Kofelar</span></span>
+          )}
           <span class="pos-icon-btn"><svg viewBox="0 0 24 24" set:html={ico.columns} /></span>
         </div>
         <div class="pos-folders">
@@ -118,7 +193,19 @@ const ico = {
           ))}
         </div>
         <ul class="pos-grid">
-          {tiles.map((t, i) => (
+          {pharmacy ? tiles.map((t, i) => (
+            <li class="pos-tile pos-tile-text">
+              <span class="pos-tt-name">{t.name}</span>
+              <span class="pos-tt-row">
+                {t.price ? (
+                  <span class="pos-price">{t.price}</span>
+                ) : (
+                  <span class="pos-chip" data-i18n={`pos.variants${t.variants}`}>{t.variants} ta variant</span>
+                )}
+                {i < 9 && <kbd>{i + 1}</kbd>}
+              </span>
+            </li>
+          )) : tiles.map((t, i) => (
             <li class="pos-tile">
               <span class="pos-photo">
                 {/* Tiles are ~45px on phones, 128px on desktop: 160/320px files. Not high
@@ -152,17 +239,17 @@ const ico = {
       <section class="pos-right">
         <div class="pos-head">
           <span class="min-w-0">
-            <span class="pos-title">Stol 4</span>
+            {pharmacy ? <span class="pos-title" data-i18n="pos.newSale">Yangi savdo</span> : <span class="pos-title">Stol 4</span>}
             <span class="pos-pill">
-              <svg viewBox="0 0 24 24" set:html={ico.utensils} />
-              <span data-i18n="pos.dineIn">Zalda</span>
+              <svg viewBox="0 0 24 24" set:html={pharmacy ? ico.store : ico.utensils} />
+              {pharmacy ? <span data-i18n="pos.counter">Peshtaxta</span> : <span data-i18n="pos.dineIn">Zalda</span>}
               <svg viewBox="0 0 24 24" set:html={ico.down} />
             </span>
           </span>
           <span class="pos-icon-btn lg"><svg viewBox="0 0 24 24" set:html={ico.dots} /></span>
         </div>
 
-        <div class="pos-sent">
+        {!pharmacy && <div class="pos-sent">
           <p class="pos-sent-head"><i class="pos-check" /><span data-i18n="pos.sent3">3 ta yuborilgan mahsulot</span></p>
           <ul>
             {sent.map((l) => (
@@ -173,7 +260,7 @@ const ico = {
               </li>
             ))}
           </ul>
-        </div>
+        </div>}
 
         <ul class="pos-lines">
           {lines.map((l) => (
@@ -193,9 +280,9 @@ const ico = {
         <span class="pos-notes" data-i18n="pos.notes">Izohlar...</span>
 
         <div class="pos-totals">
-          <p><span data-i18n="pos.subtotal">Oraliq jami</span><span>168 000</span></p>
-          <p><span data-i18n="pos.service">Xizmat 10%</span><span class="pos-plus">+&nbsp;&nbsp;16 800</span></p>
-          <p class="pos-total"><span data-i18n="pos.total">Jami</span><span>184 800</span></p>
+          <p><span data-i18n="pos.subtotal">Oraliq jami</span><span>{pharmacy ? PHARMACY.subtotal : "168 000"}</span></p>
+          {!pharmacy && <p><span data-i18n="pos.service">Xizmat 10%</span><span class="pos-plus">+&nbsp;&nbsp;16 800</span></p>}
+          <p class="pos-total"><span data-i18n="pos.total">Jami</span><span>{pharmacy ? PHARMACY.total : "184 800"}</span></p>
           <div class="pos-actions">
             <span class="pos-soft-btn"><svg class="pos-hold" viewBox="0 0 24 24" set:html={ico.hold} /><span data-i18n="pos.hold">Ushlab turish</span></span>
             <span class="pos-soft-btn"><svg viewBox="0 0 24 24" set:html={ico.pin} /><span data-i18n="pos.stay">Qolish</span></span>
@@ -208,7 +295,8 @@ const ico = {
 
     {/* ---------- tab bar ---------- */}
     <nav class="pos-tabs">
-      {tabs.map((t) => (
+      {/* The floor-plan tab is a restaurant's only (kdsx-pos-v2 _auth.tsx FloorPlanLink). */}
+      {tabs.filter((t) => !pharmacy || t.k !== "pos.tabFloor").map((t) => (
         <span class:list={["pos-tab", t.active && "is-active"]}>
           <span class="pos-tab-ico">
             <svg viewBox="0 0 24 24" set:html={t.i} />
@@ -371,6 +459,10 @@ const ico = {
     font-size: 0.875em;
     font-weight: 600;
   }
+  /* Folder pills as the POS draws them: a hairline of the folder's own ink, thicker when open. */
+  .pos-folder {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fg) 45%, var(--bg));
+  }
   .pos-folder.is-on {
     box-shadow: inset 0 0 0 0.125em var(--fg);
   }
@@ -413,6 +505,45 @@ const ico = {
     color: var(--on2);
     font-size: 0.75em;
   }
+  /* A catalogue without photographs: the name is the tile, the price under it (POS TEXT_TILE.small). */
+  .pos-tile-text {
+    min-height: 5em;
+    gap: 0.25em;
+    padding: 0.75em;
+  }
+  .pos-tt-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-size: 0.875em;
+    font-weight: 600;
+    line-height: 1.375;
+    overflow-wrap: anywhere;
+  }
+  .pos-tt-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: auto;
+  }
+  .pos-tt-row .pos-price {
+    margin-top: 0;
+  }
+  .pos-tt-row kbd {
+    display: flex;
+    width: 1.5em;
+    height: 1.5em;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border-radius: 0.25em;
+    background: var(--s300);
+    color: var(--on2);
+    font-size: 0.75em;
+  }
   .pos-tile-info {
     display: flex;
     height: 5.1875em;
@@ -449,6 +580,7 @@ const ico = {
   /* ---------- order panel ---------- */
   .pos-right {
     display: flex;
+    min-width: 0;
     min-height: 0;
     flex-direction: column;
     padding: 1em 1em 0;
@@ -624,9 +756,15 @@ const ico = {
     font-weight: 600;
     white-space: nowrap;
   }
+  /* The POS's Button: neutral fill (Hold · Stay · Send) and brand fill (Checkout), lit glass. */
   .pos-soft-btn {
     min-width: 0;
-    background: var(--s300);
+    background: color-mix(in oklab, var(--on) 7.5%, transparent);
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0) 85%);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.2),
+      0 0 0 1px color-mix(in oklab, var(--on) 16%, transparent),
+      0 6px 11px -6px color-mix(in oklab, var(--on) 15%, transparent);
   }
   .pos-soft-btn span {
     overflow: hidden;
@@ -642,7 +780,12 @@ const ico = {
   .pos-accent-btn {
     margin-top: 0.5em;
     background: var(--accent);
+    background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0) 85%);
     color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+      0 0 0 1px color-mix(in oklch, var(--accent-ink) 55%, var(--accent)),
+      0 2px 9px -3px color-mix(in oklab, color-mix(in oklch, var(--accent-ink) 70%, var(--accent)) 34%, transparent);
   }
   .pos-accent-btn kbd {
     border-radius: 0.25em;
@@ -654,7 +797,8 @@ const ico = {
   /* ---------- tab bar ---------- */
   .pos-tabs {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     align-items: center;
     background: var(--s200);
   }

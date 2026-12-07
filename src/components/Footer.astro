@@ -57,6 +57,7 @@ const social: { href: string; label: string }[] = [];
 const head = "font-geist text-[14px] font-semibold text-muted";
 const link =
   "rounded font-geist text-[16px] leading-6 text-ink/85 transition-colors duration-200 ease-out hover:text-link focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent";
+import AskAi from "./AskAi.astro";
 ---
 
 <footer class:list={["on-forest", mobileBar && "pb-[72px] lg:pb-0"]}>
@@ -105,7 +106,10 @@ const link =
       </div>
     </div>
 
-    <div class="mt-14 flex flex-col gap-6 border-t border-hairline pt-8 lg:mt-20 lg:flex-row lg:items-center lg:justify-between">
+    {/* Ask an assistant about Octopos, in the page's language (AskAi.astro). */}
+    <div class="mt-14 lg:mt-20"><AskAi /></div>
+
+    <div class="mt-8 flex flex-col gap-6 border-t border-hairline pt-8 lg:flex-row lg:items-center lg:justify-between">
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
         <span class="font-geist text-[14px] text-muted" data-i18n="ft.payments">To'lov usullari</span>
         {/* Brand marks in their own colours, straight on the dark band. */}

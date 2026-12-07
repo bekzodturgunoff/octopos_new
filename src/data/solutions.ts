@@ -43,6 +43,10 @@ export interface Solution {
   key: string;
   /** Related app (screenshot + link). */
   app: string;
+  /** Hero: the app's screen rebuilt for this business (PosHero preset) instead of its screenshot. */
+  mock?: "pharmacy";
+  /** When the page's facts were last checked (ISO date); SOL_CHECKED when not set. */
+  checked?: string;
   slugs: Record<SolLang, string>;
   content: Record<SolLang, SolContent>;
 }
@@ -69,6 +73,9 @@ export function solContent(sol: Solution, l: SolLang, now: Date = new Date()): S
   if (now < TRIAL_END) return c;
   return JSON.parse(dropTrial(JSON.stringify(c)));
 }
+
+/** When the solution pages' facts (prices, features) were last checked against the apps and the API. */
+export const SOL_CHECKED = "2026-12-07";
 
 export const solPath = (s: Solution, l: SolLang): string => `${SOL_BASE[l]}/${s.slugs[l]}/`;
 export const hubPath = (l: SolLang): string => `${SOL_BASE[l]}/`;
@@ -5251,6 +5258,387 @@ export const SOLUTIONS: Solution[] = [
      }
     ],
     "ctaH": "레스토랑을 자동화하세요"
+   }
+  }
+ },
+ {
+  "key": "pharmacy-software",
+  "app": "pos-market",
+  "mock": "pharmacy",
+  "slugs": {
+   "uz": "dorixona-uchun-dastur",
+   "ru": "programma-dlya-apteki",
+   "en": "pharmacy-pos",
+   "ko": "pharmacy-pos"
+  },
+  "content": {
+   "uz": {
+    "title": "Dorixona uchun dastur — kassa, partiyalar, yaroqlilik muddati va Asl belgisi",
+    "desc": "Dorixona uchun dastur: shtrix-kod bilan tez savdo, quti yoki dona bilan sotish, partiya va yaroqlilik muddati hisobi, Asl belgisi kodlari va fiskal chek. Internetsiz ham ishlaydi.",
+    "name": "Dorixona uchun dastur",
+    "h1": "Dorixona uchun dastur",
+    "lead": "MarketPOS dorixonani avtomatlashtiradi: dori shtrix-kod bilan bir zumda chekka tushadi, qutidan yoki dona bilan sotiladi, qoldiq partiyalar bo'yicha yuritiladi, muddati yaqinlashgan dorilarni Dash oldindan ko'rsatadi.",
+    "probH": "Dorixonada nima qiyin?",
+    "prob": [
+     {
+      "t": "Muddati o'tgan dori",
+      "d": "Qaysi partiyaning muddati tugayotganini javondan qarab topish kerak. Kech qolsangiz, dori hisobdan chiqariladi va pul yo'qoladi."
+     },
+     {
+      "t": "Qutidan dona bilan sotish",
+      "d": "Xaridor bitta blister so'raydi. Qo'lda hisoblangan qoldiq va narx kun oxirida mos kelmaydi."
+     },
+     {
+      "t": "Asl belgisi va chek",
+      "d": "Markirovkalangan dorining har bir donasi o'z kodi bilan chekka yozilishi kerak. Qo'lda bu sekin va xatoga olib keladi."
+     }
+    ],
+    "featH": "MarketPOS dorixonada nima qiladi?",
+    "featP": "Kassa, partiyalar va buyurtmalar bitta tizimda. Egasi esa hammasini Dash'da ko'radi.",
+    "feat": [
+     {
+      "t": "Shtrix-kod bilan tez savdo",
+      "d": "Skaner ulanadi: dori bir zumda chekka tushadi, narx o'zi chiqadi. Nomi bo'yicha qidiruv ham bor."
+     },
+     {
+      "t": "Quti yoki dona",
+      "d": "Har dori qutida ham, dona bilan ham sotiladi, har birining o'z narxi bor. Qoldiq aniq qoladi."
+     },
+     {
+      "t": "Partiya va yaroqlilik muddati",
+      "d": "Har yetkazib berish alohida partiya sifatida o'z muddati bilan saqlanadi. Muddati yaqinlashganlarini Dash oldindan ko'rsatadi."
+     },
+     {
+      "t": "Asl belgisi kodlari",
+      "d": "Markirovkalangan dori har bir dona kodi bilan skanerlanadi va kod fiskal chekka yoziladi."
+     },
+     {
+      "t": "Buyurtma va yetkazib beruvchilar",
+      "d": "To'ldirish qoidalari nima tugayotganini aytib turadi. Xaridlar va yetkazib beruvchilar bitta joyda."
+     },
+     {
+      "t": "Bir nechta filial",
+      "d": "Har filialning qoldig'i va savdosi alohida, umumiy hisobot esa Dash'da."
+     }
+    ],
+    "stepsH": "Uch qadamda boshlang",
+    "steps": [
+     {
+      "t": "Dorilarni yuklang",
+      "d": "Excel'dan yoki shtrix-kod bilan: biz yordam beramiz."
+     },
+     {
+      "t": "Uskunani ulang",
+      "d": "Shtrix-kod skaneri, chek printeri va karta terminali."
+     },
+     {
+      "t": "Savdoni boshlang",
+      "d": "Farmatsevtlarni joyida o'qitamiz, keyin Telegramda yordam beramiz."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Dorini qutidan dona bilan sotsa bo'ladimi?",
+      "a": "Ha. Har dori uchun qadoqlarni belgilaysiz: quti, blister yoki dona, har birining o'z narxi bilan. Qoldiq birlikda yuritiladi, shuning uchun aniq qoladi."
+     },
+     {
+      "q": "Yaroqlilik muddatini kuzatadimi?",
+      "a": "Ha. Har yetkazib berish o'z muddati bilan partiya sifatida saqlanadi. Muddati yaqinlashgan partiyalarni Dash ro'yxat qilib ko'rsatadi."
+     },
+     {
+      "q": "Asl belgisi markirovkasi bilan ishlaydimi?",
+      "a": "Ha. Markirovkalangan tovarning har bir donasi kodi bilan skanerlanadi va kod fiskal chekka yoziladi."
+     },
+     {
+      "q": "Fiskal chek chiqaradimi?",
+      "a": "Ha, har savdo va qaytarish chek bilan rasmiylashtiriladi."
+     },
+     {
+      "q": "Internet uzilsa ishlaydimi?",
+      "a": "Ha, savdo davom etadi. Aloqa qaytgach, ma'lumotlar o'zi sinxronlanadi."
+     },
+     {
+      "q": "Narxi qancha?",
+      "a": "Bepul tarif bor. Pullik tariflar oyiga 350 000 so'mdan boshlanadi va filiallar soniga qarab tanlanadi."
+     }
+    ],
+    "ctaH": "Dorixonangizni avtomatlashtiring"
+   },
+   "ru": {
+    "title": "Программа для аптеки — касса, партии, сроки годности и Asl Belgisi",
+    "desc": "Программа для аптеки в Узбекистане: продажа по штрихкоду, продажа упаковкой или поштучно, учёт партий и сроков годности, коды маркировки Asl Belgisi и фискальный чек. Работает без интернета.",
+    "name": "Программа для аптеки",
+    "h1": "Программа для аптеки",
+    "lead": "MarketPOS автоматизирует аптеку: лекарство попадает в чек по штрихкоду за секунду, продаётся упаковкой или поштучно, остатки ведутся по партиям, а Dash заранее показывает, у чего подходит срок годности.",
+    "probH": "Что мешает аптеке?",
+    "prob": [
+     {
+      "t": "Просроченные лекарства",
+      "d": "Какая партия скоро истекает, приходится искать на полке. Не успели — товар списывается вместе с деньгами."
+     },
+     {
+      "t": "Продажа поштучно из упаковки",
+      "d": "Покупатель просит один блистер. Остаток и цена, посчитанные вручную, к концу дня не сходятся."
+     },
+     {
+      "t": "Маркировка и чек",
+      "d": "Каждая единица маркированного лекарства должна попасть в чек со своим кодом. Вручную это медленно и с ошибками."
+     }
+    ],
+    "featH": "Что MarketPOS делает в аптеке?",
+    "featP": "Касса, партии и закупки — в одной системе. Владелец видит всё в Dash.",
+    "feat": [
+     {
+      "t": "Быстрая продажа по штрихкоду",
+      "d": "Подключается сканер: лекарство сразу в чеке, цена подставляется сама. Есть и поиск по названию."
+     },
+     {
+      "t": "Упаковкой или поштучно",
+      "d": "Любое лекарство продаётся и упаковкой, и поштучно, у каждого варианта своя цена. Остаток остаётся точным."
+     },
+     {
+      "t": "Партии и сроки годности",
+      "d": "Каждая поставка хранится отдельной партией со своим сроком. Dash заранее показывает, у чего срок подходит к концу."
+     },
+     {
+      "t": "Коды Asl Belgisi",
+      "d": "Маркированное лекарство сканируется поштучно по коду, и код попадает в фискальный чек."
+     },
+     {
+      "t": "Закупки и поставщики",
+      "d": "Правила пополнения подсказывают, что заканчивается. Закупки и поставщики — в одном месте."
+     },
+     {
+      "t": "Несколько филиалов",
+      "d": "Остатки и продажи у каждой аптеки свои, общий отчёт — в Dash."
+     }
+    ],
+    "stepsH": "Начните в три шага",
+    "steps": [
+     {
+      "t": "Загрузите товары",
+      "d": "Из Excel или по штрихкоду — поможем сами."
+     },
+     {
+      "t": "Подключите оборудование",
+      "d": "Сканер штрихкодов, чековый принтер и терминал."
+     },
+     {
+      "t": "Начните продавать",
+      "d": "Обучим фармацевтов на месте, дальше поддержка в Telegram."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Можно продавать лекарство поштучно из упаковки?",
+      "a": "Да. Для каждого лекарства задаются фасовки — упаковка, блистер или штука, каждая со своей ценой. Остаток ведётся в единицах и остаётся точным."
+     },
+     {
+      "q": "Учитываются ли сроки годности?",
+      "a": "Да. Каждая поставка хранится партией со своим сроком годности. Партии, у которых срок подходит к концу, Dash показывает списком."
+     },
+     {
+      "q": "Работает ли с маркировкой Asl Belgisi?",
+      "a": "Да. Каждая единица маркированного товара сканируется по коду, и код записывается в фискальный чек."
+     },
+     {
+      "q": "Печатает ли фискальный чек?",
+      "a": "Да, каждая продажа и возврат оформляются чеком."
+     },
+     {
+      "q": "Работает ли без интернета?",
+      "a": "Да, продажи продолжаются. Когда связь вернётся, данные синхронизируются сами."
+     },
+     {
+      "q": "Сколько стоит?",
+      "a": "Есть бесплатный тариф. Платные тарифы — от 350 000 сумов в месяц, выбираются по числу филиалов."
+     }
+    ],
+    "ctaH": "Автоматизируйте свою аптеку"
+   },
+   "en": {
+    "title": "Pharmacy POS software — till, batches, expiry dates and Asl Belgisi",
+    "desc": "Pharmacy software for Uzbekistan: fast barcode sales, sell by the box or by the piece, batch and expiry tracking, Asl Belgisi marking codes and fiscal receipts. Works offline.",
+    "name": "Pharmacy software",
+    "h1": "Pharmacy software",
+    "lead": "MarketPOS runs your pharmacy: a medicine is on the receipt the moment its barcode is scanned, it sells by the box or by the piece, stock is kept by batch, and Dash shows ahead of time what is about to expire.",
+    "probH": "What makes running a pharmacy hard?",
+    "prob": [
+     {
+      "t": "Expired stock",
+      "d": "Finding which batch is about to expire means checking the shelves. Miss it, and the stock is written off with the money."
+     },
+     {
+      "t": "Selling single strips from a box",
+      "d": "A customer asks for one blister. Stock and prices counted by hand don't add up at the end of the day."
+     },
+     {
+      "t": "Marking codes on the receipt",
+      "d": "Every unit of a marked medicine has to reach the receipt with its own code. By hand, that is slow and error-prone."
+     }
+    ],
+    "featH": "What MarketPOS does in a pharmacy",
+    "featP": "Till, batches and purchasing in one system, and the owner sees all of it in Dash.",
+    "feat": [
+     {
+      "t": "Fast barcode sales",
+      "d": "Plug in a scanner: the medicine is on the receipt at once, with its price. Search by name works too."
+     },
+     {
+      "t": "By the box or by the piece",
+      "d": "Any medicine sells by the box or by the piece, each at its own price, and stock stays exact."
+     },
+     {
+      "t": "Batches and expiry dates",
+      "d": "Each delivery is kept as its own batch with its expiry date. Dash shows what is about to expire before it does."
+     },
+     {
+      "t": "Asl Belgisi codes",
+      "d": "Marked medicines are scanned unit by unit, and each code goes on the fiscal receipt."
+     },
+     {
+      "t": "Purchasing and suppliers",
+      "d": "Reorder rules tell you what is running low. Purchases and suppliers live in one place."
+     },
+     {
+      "t": "Several branches",
+      "d": "Each pharmacy keeps its own stock and sales; the combined report is in Dash."
+     }
+    ],
+    "stepsH": "Start in three steps",
+    "steps": [
+     {
+      "t": "Load your products",
+      "d": "From Excel or by barcode — we help."
+     },
+     {
+      "t": "Connect the hardware",
+      "d": "Barcode scanner, receipt printer and card terminal."
+     },
+     {
+      "t": "Start selling",
+      "d": "We train your pharmacists on site, then support you on Telegram."
+     }
+    ],
+    "faq": [
+     {
+      "q": "Can I sell single strips from a box?",
+      "a": "Yes. Set the packs for each medicine — box, blister or piece — each with its own price. Stock is kept in units, so it stays exact."
+     },
+     {
+      "q": "Does it track expiry dates?",
+      "a": "Yes. Each delivery is kept as a batch with its expiry date, and Dash lists the batches that are about to expire."
+     },
+     {
+      "q": "Does it work with Asl Belgisi marking?",
+      "a": "Yes. Each unit of a marked product is scanned by its code, and the code is written on the fiscal receipt."
+     },
+     {
+      "q": "Does it print fiscal receipts?",
+      "a": "Yes, every sale and return gets a receipt."
+     },
+     {
+      "q": "Does it work without internet?",
+      "a": "Yes, sales go on. When the connection is back, the data syncs by itself."
+     },
+     {
+      "q": "How much does it cost?",
+      "a": "There is a free plan. Paid plans start at 350,000 so'm a month and are chosen by the number of branches."
+     }
+    ],
+    "ctaH": "Automate your pharmacy"
+   },
+   "ko": {
+    "title": "약국 POS 프로그램 — 계산대, 배치, 유통기한, Asl Belgisi",
+    "desc": "우즈베키스탄 약국용 프로그램: 바코드 판매, 박스·낱개 판매, 배치와 유통기한 관리, Asl Belgisi 표시 코드, 영수증 발행. 인터넷 없이도 작동합니다.",
+    "name": "약국 프로그램",
+    "h1": "약국 프로그램",
+    "lead": "MarketPOS가 약국을 자동화합니다. 바코드를 찍는 순간 약이 영수증에 올라가고, 박스나 낱개로 판매되며, 재고는 배치별로 관리되고, 유통기한이 다가오는 약은 Dash가 미리 알려 줍니다.",
+    "probH": "약국 운영이 어려운 이유",
+    "prob": [
+     {
+      "t": "유통기한 지난 약",
+      "d": "어느 배치의 기한이 다가오는지 진열대를 직접 봐야 합니다. 놓치면 재고와 돈이 함께 폐기됩니다."
+     },
+     {
+      "t": "박스에서 낱개 판매",
+      "d": "손님은 블리스터 하나만 원합니다. 손으로 계산한 재고와 가격은 하루가 끝나면 맞지 않습니다."
+     },
+     {
+      "t": "표시 코드와 영수증",
+      "d": "표시 대상 의약품은 낱개마다 고유 코드가 영수증에 기록되어야 합니다. 수작업은 느리고 실수가 생깁니다."
+     }
+    ],
+    "featH": "MarketPOS가 약국에서 하는 일",
+    "featP": "계산대, 배치, 구매를 하나의 시스템에서. 사장님은 Dash에서 모두 확인합니다.",
+    "feat": [
+     {
+      "t": "빠른 바코드 판매",
+      "d": "스캐너를 연결하면 약이 바로 영수증에 올라가고 가격도 자동으로 표시됩니다. 이름 검색도 됩니다."
+     },
+     {
+      "t": "박스 또는 낱개",
+      "d": "모든 약을 박스로도 낱개로도 각각의 가격으로 판매하며, 재고는 정확하게 유지됩니다."
+     },
+     {
+      "t": "배치와 유통기한",
+      "d": "입고마다 유통기한과 함께 별도 배치로 관리됩니다. 기한이 다가오는 약은 Dash가 미리 보여 줍니다."
+     },
+     {
+      "t": "Asl Belgisi 코드",
+      "d": "표시 대상 의약품은 낱개마다 코드를 스캔하고, 코드는 영수증에 기록됩니다."
+     },
+     {
+      "t": "구매와 공급업체",
+      "d": "재주문 규칙이 부족해지는 품목을 알려 줍니다. 구매와 공급업체를 한곳에서 관리합니다."
+     },
+     {
+      "t": "여러 지점",
+      "d": "지점마다 재고와 판매를 따로 관리하고, 통합 보고서는 Dash에서 봅니다."
+     }
+    ],
+    "stepsH": "세 단계로 시작하세요",
+    "steps": [
+     {
+      "t": "상품 등록",
+      "d": "엑셀이나 바코드로 — 저희가 도와드립니다."
+     },
+     {
+      "t": "장비 연결",
+      "d": "바코드 스캐너, 영수증 프린터, 카드 단말기."
+     },
+     {
+      "t": "판매 시작",
+      "d": "약사분들을 현장에서 교육하고, 이후 텔레그램으로 지원합니다."
+     }
+    ],
+    "faq": [
+     {
+      "q": "박스에서 낱개로 팔 수 있나요?",
+      "a": "네. 약마다 박스, 블리스터, 낱개 등 포장 단위를 각각의 가격으로 설정합니다. 재고는 단위로 관리되어 정확합니다."
+     },
+     {
+      "q": "유통기한을 관리하나요?",
+      "a": "네. 입고마다 유통기한이 있는 배치로 관리되며, 기한이 다가오는 배치는 Dash에 목록으로 표시됩니다."
+     },
+     {
+      "q": "Asl Belgisi 표시제와 연동되나요?",
+      "a": "네. 표시 대상 상품은 낱개마다 코드를 스캔하고, 코드는 영수증에 기록됩니다."
+     },
+     {
+      "q": "영수증을 발행하나요?",
+      "a": "네, 모든 판매와 반품에 영수증이 발행됩니다."
+     },
+     {
+      "q": "인터넷 없이도 작동하나요?",
+      "a": "네, 판매는 계속됩니다. 연결이 돌아오면 데이터가 자동으로 동기화됩니다."
+     },
+     {
+      "q": "가격은 얼마인가요?",
+      "a": "무료 요금제가 있습니다. 유료 요금제는 월 350,000숨부터이며 지점 수에 따라 선택합니다."
+     }
+    ],
+    "ctaH": "약국을 자동화하세요"
    }
   }
  }

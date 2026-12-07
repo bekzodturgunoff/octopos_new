@@ -1,0 +1,181 @@
+---
+/**
+ * Hero headline: "[Restoraningizni] bitta ilovadan boshqaring", the business changing every 2.5 s.
+ *
+ * Motion: the outgoing word lifts a little and fades out letter by letter, and is gone before the
+ * incoming word settles; the incoming word rises a short way letter by letter while a soft blur
+ * clears. Short travel and no overlap: a full-line slide at this size reads as a jolt, and two
+ * half-visible words at once read as clutter.
+ *
+ * The business has its own line, so the rest of the sentence never moves. On a narrow phone every niche shrinks by the
+ * same factor if the widest doesn't fit, so the line height stays put.
+ *
+ * Without JS, and with prefers-reduced-motion, the first niche stays. Screen readers and crawlers
+ * get one sentence (sr-only); the moving words are aria-hidden.
+ *
+ * Per language: `pre` and `suf` around the word (word order differs), and the words in the case the
+ * sentence needs (Russian genitive, Korean object particle).
+ */
+import { uzType } from "../data/uz-type";
+
+type L = "uz" | "en" | "ru" | "ko" | "tr";
+
+/** Korean: 을 after a final consonant, 를 after a vowel. */
+const ko = (w: string): string => {
+  const c = w.charCodeAt(w.length - 1) - 0xac00;
+  return w + (c >= 0 && c <= 11171 && c % 28 !== 0 ? "을" : "를");
+};
+
+/**
+ * Seven distinct kinds of business, the same in every language: food service, retail, production.
+ * The sentence talks to the owner ("Run your restaurant from one app"), so each word is in the form
+ * that sentence needs: Uzbek and Turkish possessive accusative, Russian instrumental, Korean with
+ * its object particle, English "Your …,".
+ */
+const NICHES: Record<L, string[]> = {
+  uz: ["Restoraningizni", "Kafengizni", "Fastfud biznesingizni", "Do'koningizni", "Supermarketingizni", "Dorixonangizni", "Fabrikangizni"].map(uzType),
+  en: ["Your restaurant,", "Your café,", "Your fast food,", "Your shop,", "Your supermarket,", "Your pharmacy,", "Your factory,"],
+  ru: ["Рестораном", "Кафе", "Фастфудом", "Магазином", "Супермаркетом", "Аптекой", "Производством"],
+  ko: ["레스토랑", "카페", "패스트푸드점", "매장", "슈퍼마켓", "약국", "공장"].map(ko),
+  tr: ["Restoranınızı", "Kafenizi", "Fast food işletmenizi", "Mağazanızı", "Süpermarketinizi", "Eczanenizi", "Fabrikanızı"],
+};
+---
+
+<h1 class="display display-1 niche-h" data-niches={JSON.stringify(NICHES)}>
+  <span class="sr-only" data-i18n="hero.nicheAll">{uzType("Restoraningiz, kafengiz, do'koningiz yoki dorixonangizni bitta ilovadan boshqaring")}</span>
+  <span class="niche-vis" aria-hidden="true">
+    <span class="niche-pre" data-i18n="hero.nichePre"></span>
+    <span class="niche-slot"><span class="niche-word text-link" data-i18n="hero.niche0">{NICHES.uz[0]}</span></span>
+    <span class="niche-suf" data-i18n="hero.nicheSuf">{uzType("bitta ilovadan boshqaring")}</span>
+  </span>
+</h1>
+
+<style>
+  .niche-vis,
+  .niche-pre,
+  .niche-suf,
+  .niche-slot {
+    display: block;
+  }
+  .niche-pre:empty,
+  .niche-suf:empty {
+    display: none;
+  }
+  /* One line tall, clipped. The padding keeps descenders and the blur inside the clip; the
+     negative margins put the text back where it would be without it. */
+  .niche-slot {
+    position: relative;
+    height: 1.1em;
+    padding: 0.06em 0.08em 0.1em;
+    margin: -0.06em -0.08em -0.1em;
+    box-sizing: content-box;
+    overflow: hidden;
+    font-size: calc(1em * var(--fit, 1));
+  }
+  /* :global: the script builds the incoming words, and Astro's scoping attribute isn't on them. */
+  .niche-slot :global(.niche-word) {
+    position: absolute;
+    top: 0.06em;
+    left: 0.08em;
+    white-space: pre;
+  }
+  .niche-slot :global(.niche-ch) {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+  }
+</style>
+
+<script>
+  const INTERVAL = 2500;
+  const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const EASE_IN = "cubic-bezier(0.4, 0, 1, 1)";
+
+  /** The word as one inline-block per character, so the letters can move one after another. */
+  const split = (el: HTMLElement, text: string): HTMLElement[] => {
+    el.textContent = "";
+    return [...text].map((c) => {
+      const s = document.createElement("span");
+      s.className = "niche-ch";
+      s.textContent = c;
+      el.append(s);
+      return s;
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>(".niche-h").forEach((h1) => {
+    const slot = h1.querySelector<HTMLElement>(".niche-slot")!;
+    const all = JSON.parse(h1.dataset.niches ?? "{}") as Record<string, string[]>;
+    const words = () => all[document.documentElement.lang] ?? all.uz ?? [];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /** Shrink every word by the same factor when the widest doesn't fit the column. */
+    const fit = () => {
+      slot.style.setProperty("--fit", "1");
+      const probe = document.createElement("span");
+      probe.className = "niche-word";
+      probe.style.visibility = "hidden";
+      slot.append(probe);
+      let widest = 0;
+      for (const w of words()) {
+        probe.textContent = w;
+        widest = Math.max(widest, probe.getBoundingClientRect().width);
+      }
+      probe.remove();
+      const room = h1.getBoundingClientRect().width;
+      if (widest > room) slot.style.setProperty("--fit", String(Math.floor((room / widest) * 1000) / 1000));
+    };
+
+    let i = 0;
+    let current = slot.querySelector<HTMLElement>(".niche-word")!;
+    // The page's language picks the list; its first word is what the build rendered.
+    const reset = () => {
+      i = 0;
+      slot.querySelectorAll(".niche-word").forEach((w) => w !== current && w.remove());
+      current.textContent = words()[0] ?? current.textContent;
+      fit();
+    };
+    reset();
+    window.addEventListener("langchange", reset);
+    let resizeT: number | undefined;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeT);
+      resizeT = window.setTimeout(fit, 150);
+    });
+
+    const step = () => {
+      const list = words();
+      if (reduce.matches || document.hidden || list.length < 2) return;
+      i = (i + 1) % list.length;
+
+      // Out: lift 0.18em and fade, first letter first, all gone within ~0.45 s.
+      const old = current;
+      const oldChars = split(old, old.textContent ?? "");
+      const outs = oldChars.map((c, n) =>
+        c.animate(
+          [
+            { transform: "translateY(0)", opacity: 1, filter: "blur(0)" },
+            { transform: "translateY(-0.18em)", opacity: 0, filter: "blur(6px)" },
+          ],
+          { duration: 280, delay: n * 12, easing: EASE_IN, fill: "forwards" },
+        ),
+      );
+      Promise.all(outs.map((a) => a.finished)).then(() => old.remove(), () => old.remove());
+
+      // In: rise 0.3em, letter by letter, starting as the old word is half gone.
+      const next = document.createElement("span");
+      next.className = "niche-word text-link";
+      slot.append(next);
+      split(next, list[i]).forEach((c, n) =>
+        c.animate(
+          [
+            { transform: "translateY(0.3em)", opacity: 0, filter: "blur(6px)" },
+            { transform: "translateY(0)", opacity: 1, filter: "blur(0)" },
+          ],
+          { duration: 700, delay: 230 + n * 26, easing: EASE_OUT, fill: "backwards" },
+        ),
+      );
+      current = next;
+    };
+    window.setInterval(step, INTERVAL);
+  });
+</script>

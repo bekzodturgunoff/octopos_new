@@ -199,7 +199,7 @@ export const TOPICS: Topic[] = [
       { t: "Oflayn rejim", d: "Internet yo'q paytda ham savdo qilinadi, aloqa qaytgach ma'lumot o'zi yuboriladi." },
     ],
     faq: (r) => [
-      { q: `Kassa dasturi ${r.loc} qancha turadi?`, a: "Bepul tarif bor, to'lovli tariflar oyiga 790 000 so'mdan boshlanadi." },
+      { q: `Kassa dasturi ${r.loc} qancha turadi?`, a: "Bepul tarif bor, to'lovli tariflar oyiga 350 000 so'mdan boshlanadi." },
       { q: "Fiskal chek chiqaradimi?", a: "Ha, virtual kassa orqali. Chekda soliq QR-kodi bo'ladi va mijoz uni soliq tizimida tekshira oladi." },
       { q: "Eski kassadan ma'lumot ko'chiriladimi?", a: "Mahsulotlar ro'yxatini Excel'dan yuklaymiz, qolganini o'zimiz kiritamiz." },
     ],
@@ -299,7 +299,7 @@ export const TOPICS: Topic[] = [
       { t: "Smena va naqd pul", d: "Kassaga kiritilgan va olingan naqd pul, karta bo'yicha yakun bitta hisobotda." },
     ],
     faq: (r) => [
-      { q: `Marketni avtomatlashtirish ${r.loc} qanchaga tushadi?`, a: "Asosiy tarif oyiga 790 000 so'mdan; aniq narx kassalar soni va mahsulot hajmiga bog'liq." },
+      { q: `Marketni avtomatlashtirish ${r.loc} qanchaga tushadi?`, a: "To'lovli tariflar oyiga 350 000 so'mdan boshlanadi. Kassalar soni narxga ta'sir qilmaydi: tarif filiallar soni va kerakli imkoniyatlarga qarab tanlanadi." },
       { q: "Tarozidagi mahsulotlar qanday kiritiladi?", a: "O'lchov birligi bilan mahsulot yaratiladi, kassir vazn yoki summani kiritadi." },
       { q: "Bir nechta kassa birga ishlaydimi?", a: "Ha, bir nechta kassa bitta ombor va bitta hisobotda ishlaydi." },
     ],

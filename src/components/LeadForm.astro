@@ -74,15 +74,13 @@ const types = [
         <span data-i18n="lead.type">Biznesingiz</span>
         <span class="lead-opt" data-i18n="lead.optional">(ixtiyoriy)</span>
       </legend>
-      <div class="lead-seg">
+      <div class="seg lead-seg">
         {
           types.map((t) => (
-            <label class="lead-seg-label">
-              <input type="radio" name="businessType" value={t.v} class="lead-seg-radio" />
-              <span class="lead-seg-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={t.icon} />
-                <span data-i18n={t.k}>{t.uz}</span>
-              </span>
+            <label class="seg-opt">
+              <input type="radio" name="businessType" value={t.v} />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={t.icon} />
+              <span data-i18n={t.k}>{t.uz}</span>
             </label>
           ))
         }
@@ -144,7 +142,7 @@ const types = [
       </label>
     </div>
 
-    {/* Apps ticked in the homepage picker (BusinessPicker.astro); sent as `apps`. */}
+    {/* Apps chosen elsewhere on the page (an `octo:apps` event); sent as `apps`. Hidden until one arrives. */}
     <p class="lead-apps hidden" data-lead-apps>
       <span class="lead-label" data-i18n="lead.apps">Tanlangan ilovalar</span>
       <span class="lead-apps-row">
@@ -241,67 +239,29 @@ const types = [
     color: var(--color-muted);
   }
 
+  /* The apps' Segmented (global .seg); two rows of two on a narrow phone. */
   .lead-seg {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    width: 100%;
     margin-top: 8px;
-    padding: 4px;
-    border-radius: 14px;
-    background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+    border-radius: 22px;
   }
   @media (min-width: 520px) {
     .lead-seg {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  .lead-seg-label {
-    position: relative;
-    cursor: pointer;
-  }
-  .lead-seg-radio {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .lead-seg-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 44px;
+  .lead-seg .seg-opt {
+    min-width: 0;
+    height: 40px;
     padding: 0 8px;
-    border-radius: 10px;
-    font-family: var(--font-sans);
     font-size: 13px;
-    font-weight: 600;
-    line-height: 1;
-    color: color-mix(in oklab, var(--color-ink) 78%, transparent);
-    transition:
-      background-color 0.18s ease-out,
-      color 0.18s ease-out;
   }
-  .lead-seg-item svg {
-    width: 17px;
-    height: 17px;
+  .lead-seg svg {
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
-    opacity: 0.8;
-  }
-  .lead-seg-label:hover .lead-seg-item {
-    background: color-mix(in oklab, var(--color-ink) 7%, transparent);
-  }
-  .lead-seg-radio:checked + .lead-seg-item {
-    background: var(--color-ink);
-    color: var(--color-on-ink);
-  }
-  .lead-seg-radio:checked + .lead-seg-item svg {
-    opacity: 1;
-  }
-  .lead-seg-radio:focus-visible + .lead-seg-item {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
   }
 
   .lead-grid {

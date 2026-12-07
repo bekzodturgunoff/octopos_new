@@ -2,7 +2,8 @@
 /**
  * The Dash site plan's 3D view (kdsx-dash-v2 › components/plan-view-3d.tsx), copied: the same
  * camera, the same faces (tables on legs, round ones on a pedestal, walls stood up, rooms laid as
- * floors), the same shading and painter's order, drawn into SVG the same way. Only the buttons
+ * floors), the same shading and painter's order. Drawn on a canvas, not into SVG as Dash does: the
+ * plan is ~3 300 faces, and rebuilding that many SVG nodes every frame stalls slower computers. Only the buttons
  * around it are left out, and it turns slowly by itself until someone takes hold of it.
  *
  * Faces are built in the browser from src/data/floor-plan.ts by src/lib/plan3d.ts (a few KB of
@@ -62,7 +63,7 @@ const planCss = [
 
 <div class="plan3d-wrap" data-plan3d-wrap>
   <div class="plan3d" data-plan3d>
-    <svg class="absolute inset-0 h-full w-full" role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria"></svg>
+    <canvas class="absolute inset-0 h-full w-full" role="img" aria-label="Joy rejasi 3D ko'rinishda" data-i18n-attr="aria-label:plan3d.aria"></canvas>
     {/* Mouse: the guide, on the plan where people look, until they take hold of it once. Clicks go through it. */}
     <div class="plan3d-guide" data-plan3d-guide aria-hidden="true">
       <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
@@ -202,7 +203,47 @@ const planCss = [
   }
 
   for (const host of document.querySelectorAll<HTMLElement>("[data-plan3d]")) {
-    const svg = host.querySelector("svg")!;
+    const canvas = host.querySelector("canvas")!;
+    const ctx = canvas.getContext("2d", { alpha: true })!;
+
+    // ---- how hard to work: slower machines get fewer pixels and fewer idle frames
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const weak = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+    let maxDpr = weak ? 1.5 : 2;
+    /** Milliseconds between frames while it only turns by itself (7°/s looks the same at 30 fps). */
+    let idleGap = weak ? 50 : 33;
+    /** A running average of how long a frame takes to draw; past ~12 ms it steps down once more. */
+    let cost = 0;
+
+    // ---- colours: the plan's CSS (vars, color-mix) resolved once per theme into plain rgba
+    const probe = document.createElement("i");
+    probe.hidden = true;
+    host.append(probe);
+    const px = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    px.canvas.width = px.canvas.height = 1;
+    const paint = new Map<string, string>();
+    const colour = (css: string) => {
+      let c = paint.get(css);
+      if (c) return c;
+      probe.style.color = css;
+      px.clearRect(0, 0, 1, 1);
+      px.fillStyle = "#000";
+      px.fillStyle = getComputedStyle(probe).color;
+      px.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = px.getImageData(0, 0, 1, 1).data;
+      c = `rgba(${r},${g},${b},${(a / 255).toFixed(3)})`;
+      paint.set(css, c);
+      return c;
+    };
+    let family = getComputedStyle(host).fontFamily;
+    const retheme = () => {
+      paint.clear();
+      family = getComputedStyle(host).fontFamily;
+      dirty = true;
+      if (!visible) draw();
+    };
+    new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
     const data = buildPlan();
     const { extent } = data;
     const centre = { x: extent.x + extent.width / 2, y: extent.y + extent.height / 2 };
@@ -346,39 +387,59 @@ const planCss = [
       }
 
       const fontSize = Math.max(9, Math.min(12, scale * 40));
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const w = Math.round(size.width * dpr), h = Math.round(size.height * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, size.width, size.height);
+      ctx.lineWidth = 1;
+      ctx.lineJoin = "round";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
       const polygon = ({ face, pts }: Drawn) => {
         const stroke = face.smooth ? face.color : face.area ? "var(--p-border)" : "var(--p-border-2)";
-        return `<polygon points="${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="${face.color}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>`;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = colour(face.color);
+        ctx.fill();
+        ctx.strokeStyle = colour(stroke);
+        ctx.stroke();
       };
       // A name as Dash writes it: a place bold, what stands there lighter, an area's name larger.
       const text = (face: Drawn["face"]) => {
         const [x, y, z, label, kind] = face.label!;
         // Drawn small (a phone), what stands there goes unnamed: tables and areas keep theirs.
-        if (kind === "fixture" && scale * 40 < 10) return "";
+        if (kind === "fixture" && scale * 40 < 10) return;
         const at = project({ x, y, z });
-        const colour = face.fill === "green" || face.fill === "green-back" ? "var(--p-text-on-green)" : "var(--p-text)";
-        const size = kind === "area" ? fontSize * 1.15 : kind === "fixture" ? fontSize * 0.92 : fontSize;
-        const weight = kind === "fixture" ? 500 : 600;
-        const opacity = kind === "fixture" ? ' opacity="0.75"' : "";
-        return `<text x="${at.x.toFixed(1)}" y="${at.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${colour}" font-size="${size.toFixed(1)}" font-weight="${weight}"${opacity}>${label}</text>`;
+        const fill = face.fill === "green" || face.fill === "green-back" ? "var(--p-text-on-green)" : "var(--p-text)";
+        const em = kind === "area" ? fontSize * 1.15 : kind === "fixture" ? fontSize * 0.92 : fontSize;
+        ctx.globalAlpha = kind === "fixture" ? 0.75 : 1;
+        ctx.font = `${kind === "fixture" ? 500 : 600} ${em.toFixed(1)}px ${family}`;
+        ctx.fillStyle = colour(fill);
+        ctx.fillText(label, at.x, at.y);
+        ctx.globalAlpha = 1;
       };
-      let out = floors.map(polygon).join("");
-      for (const d of floors) if (d.face.label && !d.face.corners) out += text(d.face);
+      for (const d of floors) polygon(d);
+      for (const d of floors) if (d.face.label && !d.face.corners) text(d.face);
       for (const id of order) {
         const piece = pieces.get(id)!;
         piece.faces.sort((a, b) => a.depth - b.depth);
-        for (const d of piece.faces) out += polygon(d);
+        for (const d of piece.faces) polygon(d);
         // Its label with it, so a wall in front covers it as it covers the table.
-        for (const { face } of piece.faces) if (face.label) out += text(face);
+        for (const { face } of piece.faces) if (face.label) text(face);
       }
       // Each area's name last, at its corner nearest the camera, so no wall stands over it.
       for (const { face } of floors) {
         if (!face.corners) continue;
         const near = face.corners.reduce((best, c) => (project(c).depth > project(best).depth ? c : best));
         const [, , , label, kind] = face.label!;
-        out += text({ ...face, label: [near.x, near.y, near.z, label, kind] });
+        text({ ...face, label: [near.x, near.y, near.z, label, kind] });
       }
-      svg.innerHTML = out;
     }
 
     // ---- the guide: gone once someone has taken hold of it, here or on an earlier visit
@@ -403,6 +464,7 @@ const planCss = [
     let visible = false;
     let heldUntil = 0;
     let last = 0;
+    let lastDraw = 0;
     function frame(now: number) {
       const dt = last ? Math.min(now - last, 64) : 0;
       last = now;
@@ -416,7 +478,20 @@ const planCss = [
         if (t >= 1) nudgeFrom = 0;
         dirty = true;
       }
-      if (dirty) draw();
+      // Someone holding it or the first rock: every frame. Only turning by itself: every idleGap ms.
+      const live = !!drag || !!pinch || !!nudgeFrom;
+      if (dirty && (live || now - lastDraw >= idleGap)) {
+        const t0 = performance.now();
+        draw();
+        lastDraw = now;
+        cost = cost ? cost * 0.85 + (performance.now() - t0) * 0.15 : performance.now() - t0;
+        // Still slow: fewer pixels, fewer idle frames. Once; never back up.
+        if (cost > 12 && idleGap < 66) {
+          idleGap = 66;
+          maxDpr = 1.25;
+          dirty = true;
+        }
+      }
       if (visible) requestAnimationFrame(frame);
       else last = 0;
     }

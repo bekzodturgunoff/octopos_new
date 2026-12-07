@@ -17,7 +17,8 @@ import PosHero from "./PosHero.astro";
 import DashHero from "./DashHero.astro";
 import { apps, imagesFor, imgDims, imgSrcset } from "../data/apps";
 import { STRINGS } from "../data/i18n";
-import { SOLUTIONS, SOL_LANGS, SOL_CRUMBS, solPath, hubPath, solContent, type Solution, type SolLang } from "../data/solutions";
+import { SOLUTIONS, SOL_LANGS, SOL_CRUMBS, SOL_CHECKED, solPath, hubPath, solContent, type Solution, type SolLang } from "../data/solutions";
+import { PLANS_UZS, FROM_UZS, fmtUzs } from "../data/prices-uzs";
 
 interface Props {
   sol: Solution;
@@ -50,8 +51,146 @@ const alternates = [
   { lang: "x-default", href: `${SITE}${solPath(sol, "uz")}` },
 ];
 const others = SOLUTIONS.filter((s) => s.key !== sol.key);
+const pricingHref = prefix + "/pricing/";
+
+/*
+ * Key facts: the short, quotable answers (price, branches, start, offline, receipts, hardware) that
+ * people and answer engines look for first. Prices from prices-uzs.ts; the rest is what the site
+ * says everywhere else (hero trust row, steps, FAQ). Hardware by the page's app.
+ */
+const checked = sol.checked ?? SOL_CHECKED;
+const checkedText = new Intl.DateTimeFormat({ uz: "uz-UZ", ru: "ru-RU", en: "en-GB", ko: "ko-KR" }[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Tashkent" }).format(new Date(checked + "T12:00:00+05:00"));
+const paid = PLANS_UZS.filter((p) => p.price > 0);
+const from = fmtUzs(FROM_UZS);
+const branches = paid.map((p) => `${p.name} — ${p.branches}`).join(", ");
+type Hw = Record<SolLang, string>;
+const HARDWARE: Record<string, Hw> = {
+  "pos-market": {
+    uz: "Kompyuter yoki planshet, shtrix-kod skaneri, chek printeri, karta terminali; kerak bo'lsa tarozi",
+    ru: "Компьютер или планшет, сканер штрихкодов, чековый принтер, терминал; при необходимости весы",
+    en: "A computer or tablet, barcode scanner, receipt printer, card terminal; scales if you sell by weight",
+    ko: "컴퓨터 또는 태블릿, 바코드 스캐너, 영수증 프린터, 카드 단말기, 필요 시 저울",
+  },
+  "pos-restaurant": {
+    uz: "Planshet yoki kompyuter, chek printeri, oshxona uchun ekran yoki printer",
+    ru: "Планшет или компьютер, чековый принтер, экран или принтер для кухни",
+    en: "A tablet or computer, receipt printer, and a screen or printer for the kitchen",
+    ko: "태블릿 또는 컴퓨터, 영수증 프린터, 주방용 화면 또는 프린터",
+  },
+  kitchen: {
+    uz: "Istalgan planshet yoki katta ekran",
+    ru: "Любой планшет или большой экран",
+    en: "Any tablet or large screen",
+    ko: "아무 태블릿이나 큰 화면",
+  },
+  guest: {
+    uz: "Alohida uskuna kerak emas: mehmon QR kodni o'z telefonida ochadi",
+    ru: "Отдельное оборудование не нужно: гость открывает QR-код на своём телефоне",
+    en: "No extra hardware: guests open the QR code on their own phone",
+    ko: "별도 장비 불필요: 손님이 자신의 휴대폰으로 QR 코드를 엽니다",
+  },
+  dash: {
+    uz: "Telefon yoki kompyuterdagi brauzer",
+    ru: "Браузер на телефоне или компьютере",
+    en: "A browser on a phone or computer",
+    ko: "휴대폰 또는 컴퓨터의 브라우저",
+  },
+};
+const FACTS_UI = {
+  uz: {
+    h: "Qisqacha",
+    price: "Narxi", priceV: `Bepul tarif bor. Pullik tariflar oyiga ${from} so'mdan.`,
+    branches: "Filiallar", branchesV: `Tarif filiallar soniga qarab tanlanadi: ${branches}. Kassalar soni narxga ta'sir qilmaydi.`,
+    start: "Ishga tushirish", startV: "1–3 kun. Joyida o'rnatamiz va xodimlarni o'qitamiz.",
+    offline: "Internetsiz", offlineV: "Savdo davom etadi; aloqa qaytgach ma'lumotlar o'zi sinxronlanadi.",
+    fiscal: "Fiskal chek", fiscalV: "Ha, har savdo va qaytarishga.",
+    hw: "Uskunalar",
+    support: "Yordam", supportV: "Telegram orqali, ishga tushirgandan keyin ham.",
+    checked: "Ma'lumotlar tekshirilgan sana:",
+    all: "Barcha tariflar",
+  },
+  ru: {
+    h: "Кратко",
+    price: "Цена", priceV: `Есть бесплатный тариф. Платные — от ${from} сумов в месяц.`,
+    branches: "Филиалы", branchesV: `Тариф выбирается по числу филиалов: ${branches}. Число касс на цену не влияет.`,
+    start: "Запуск", startV: "1–3 дня. Установим на месте и обучим сотрудников.",
+    offline: "Без интернета", offlineV: "Продажи продолжаются; когда связь вернётся, данные синхронизируются сами.",
+    fiscal: "Фискальный чек", fiscalV: "Да, на каждую продажу и возврат.",
+    hw: "Оборудование",
+    support: "Поддержка", supportV: "В Telegram, и после запуска тоже.",
+    checked: "Данные проверены:",
+    all: "Все тарифы",
+  },
+  en: {
+    h: "At a glance",
+    price: "Price", priceV: `There is a free plan. Paid plans start at ${from} so'm a month.`,
+    branches: "Branches", branchesV: `Plans are chosen by the number of branches: ${branches}. The number of tills doesn't change the price.`,
+    start: "Getting started", startV: "1–3 days. We install on site and train your staff.",
+    offline: "Offline", offlineV: "Sales go on; when the connection is back, the data syncs by itself.",
+    fiscal: "Fiscal receipts", fiscalV: "Yes, for every sale and return.",
+    hw: "Hardware",
+    support: "Support", supportV: "On Telegram, after launch too.",
+    checked: "Facts checked on",
+    all: "All plans",
+  },
+  ko: {
+    h: "한눈에 보기",
+    price: "가격", priceV: `무료 요금제가 있습니다. 유료 요금제는 월 ${from}숨부터입니다.`,
+    branches: "지점", branchesV: `요금제는 지점 수로 선택합니다: ${branches}. 계산대 수는 가격에 영향을 주지 않습니다.`,
+    start: "도입", startV: "1–3일. 현장 설치와 직원 교육을 해 드립니다.",
+    offline: "오프라인", offlineV: "판매는 계속되며, 연결이 돌아오면 데이터가 자동으로 동기화됩니다.",
+    fiscal: "영수증", fiscalV: "네, 모든 판매와 반품에 발행됩니다.",
+    hw: "장비",
+    support: "지원", supportV: "도입 후에도 텔레그램으로 지원합니다.",
+    checked: "정보 확인일:",
+    all: "모든 요금제",
+  },
+}[lang];
+const facts: [string, string][] = [
+  [FACTS_UI.price, FACTS_UI.priceV],
+  [FACTS_UI.branches, FACTS_UI.branchesV],
+  [FACTS_UI.start, FACTS_UI.startV],
+  [FACTS_UI.offline, FACTS_UI.offlineV],
+  [FACTS_UI.fiscal, FACTS_UI.fiscalV],
+  ...(HARDWARE[sol.app] ? [[FACTS_UI.hw, HARDWARE[sol.app][lang]] as [string, string]] : []),
+  [FACTS_UI.support, FACTS_UI.supportV],
+];
 
 const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: c.title,
+    description: c.desc,
+    inLanguage: lang,
+    dateModified: checked,
+    isPartOf: { "@type": "WebSite", name: "Octopos", url: SITE },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    mainEntity: { "@id": `${url}#software` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${url}#software`,
+    name: `Octopos ${app.name}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, Android, Windows",
+    description: c.desc,
+    featureList: c.feat.map((f) => f.t),
+    url,
+    publisher: { "@type": "Organization", name: "Octopos", url: SITE, logo: `${SITE}/logo.png` },
+    offers: PLANS_UZS.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      price: String(p.price),
+      priceCurrency: "UZS",
+      url: `${SITE}${pricingHref}`,
+      priceSpecification: { "@type": "UnitPriceSpecification", price: String(p.price), priceCurrency: "UZS", billingDuration: "P1M", unitText: "MONTH" },
+      eligibleRegion: { "@type": "Country", name: "Uzbekistan" },
+    })),
+  },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -92,10 +231,11 @@ const jsonLd = [
             <a href={appHref} class="btn-outline btn">{UI.app}</a>
           </div>
         </div>
-        {/* RestaurantPOS and Dash: the live screens rebuilt in HTML; other apps: their main screenshot. */}
-        {sol.app === "pos-restaurant" && <div class="mt-10 lg:mt-14"><PosHero /></div>}
-        {sol.app === "dash" && <div class="mt-10 lg:mt-14"><DashHero /></div>}
-        {shot && sol.app !== "pos-restaurant" && sol.app !== "dash" && (
+        {/* A business's own till (sol.mock), RestaurantPOS and Dash: the live screens rebuilt in HTML; other apps: their main screenshot. */}
+        {sol.mock && <div class="mt-10 lg:mt-14"><PosHero preset={sol.mock} /></div>}
+        {!sol.mock && sol.app === "pos-restaurant" && <div class="mt-10 lg:mt-14"><PosHero /></div>}
+        {!sol.mock && sol.app === "dash" && <div class="mt-10 lg:mt-14"><DashHero /></div>}
+        {shot && !sol.mock && sol.app !== "pos-restaurant" && sol.app !== "dash" && (
           <div class="mt-10 overflow-hidden rounded-[24px] bg-card lg:mt-14">
             <img
               src={shot}
@@ -111,6 +251,27 @@ const jsonLd = [
             />
           </div>
         )}
+      </div>
+    </section>
+
+    {/* ---------------- key facts: short, quotable answers ---------------- */}
+    <section class="section" aria-labelledby="facts-h">
+      <div class="wrap">
+        <h2 id="facts-h" class="display display-2">{FACTS_UI.h}</h2>
+        <dl class="card mt-10 grid gap-x-10 p-6 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:mt-14 lg:p-10">
+          {
+            facts.map(([k, v], i) => (
+              <>
+                <dt class:list={["font-geist text-[15px] leading-[1.5] font-semibold", i > 0 && "mt-5 border-t border-ink/10 pt-5 sm:mt-0 sm:py-4", i === 0 && "sm:pb-4"]}>{k}</dt>
+                <dd class:list={["mt-1 font-geist text-[16px] leading-[1.6] text-muted sm:mt-0", i > 0 && "sm:border-t sm:border-ink/10 sm:py-4", i === 0 && "sm:pb-4"]}>{v}</dd>
+              </>
+            ))
+          }
+        </dl>
+        <p class="mt-4 font-geist text-[14px] leading-[1.5] text-muted">
+          {FACTS_UI.checked} <time datetime={checked}>{checkedText}</time> ·
+          <a href={pricingHref} class="text-link underline-offset-4 hover:underline">{FACTS_UI.all}</a>
+        </p>
       </div>
     </section>
 

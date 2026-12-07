@@ -44,9 +44,18 @@
   --color-hairline: oklch(91% 0.01 117.93);
   --color-link: oklch(28.69% 0.08386907740604355 135.05042975542813);
   --color-on-ink: oklch(98.09% 0.013 115.83);
-  /* Cards read as a light lime tint of the brand (as wise.com's light-green
-   * surfaces), not as a near-invisible grey step from the page. */
-  --color-card: oklch(95.2% 0.035 131);
+  /* Cards: the apps' raised surface (surface-300), not a tint of our own. Below it, the apps'
+   * control tokens (kdsx-tailwind): borders, the neutral face, a chosen card, raised elevation. */
+  --color-card: oklch(94.79% 0.013 115.84);
+  --color-border: oklch(56.54% 0.038 131.64);
+  --color-border-accent: oklch(28.69% 0.08386907740604355 135.05042975542813);
+  --color-neutral: oklch(28.69% 0.08386907740604355 135.05042975542813 / 7.5%);
+  --color-neutral-active: oklch(28.69% 0.08386907740604355 135.05042975542813 / 12%);
+  --color-accent-surface: oklch(28.69% 0.08386907740604355 135.05042975542813);
+  --color-accent-tint: oklch(91.35% 0.015 119.12);
+  --color-seg-on: oklch(98.09% 0.013 115.83);
+  --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 2px 6px -1px rgb(0 0 0 / 0.1);
+  --btn-dark: 0;
 
   --color-accent: oklch(85.7% 0.17 134.56);
   --color-accent-active: oklch(79.99% 0.17 134.55);
@@ -58,26 +67,36 @@
    * It is the brand ink, the same colour the apps use for dark surfaces. */
   --color-forest: oklch(22.26% 0.027 133.88);
   --color-forest-card: oklch(28.5% 0.022 133.88);
-  --color-lime: #9fe870;
+  --color-lime: oklch(85.7% 0.17 134.56);
 
   --color-error-bright: oklch(50.6% 0.193 27.7);
   --color-error-low: oklch(91.83% 0.04177126481295753 25.22590685781077);
 
   --ease-far: cubic-bezier(0.22, 0.8, 0.25, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-page: oklch(19.09% 0.009 137.85);
-    --color-ink: oklch(98.09% 0.013 115.83);
+    --color-ink: oklch(91.24% 0.03 125.98);
     --color-muted: oklch(82.4% 0.04 129.72);
     --color-hairline: oklch(32% 0.009 137.85);
     --color-link: oklch(85.7% 0.17 134.56);
     --color-on-ink: oklch(19.09% 0.009 137.85);
-    --color-card: oklch(26% 0.009 137.85);
-    --color-forest: #121511;
-    --color-forest-card: #222521;
+    --color-card: oklch(23.89% 0.009 137.83);
+    --color-border: oklch(37.54% 0.023 135.14);
+    --color-border-accent: oklch(85.7% 0.17 134.56);
+    --color-neutral: oklch(23.89% 0.009 137.83);
+    --color-neutral-active: oklch(26.5% 0.009 137.83);
+    --color-accent-surface: oklch(85.7% 0.17 134.56);
+    --color-accent-tint: oklch(27.1% 0.011 139.43);
+    --color-seg-on: oklch(30.87% 0.008 137.81);
+    --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 2px 6px -1px rgb(0 0 0 / 0.4);
+    --btn-dark: 1;
+    --color-forest: oklch(19.09% 0.009 137.85);
+    --color-forest-card: oklch(25.15% 0.009 137.82);
     --color-error-bright: oklch(83.83% 0.089 26.76);
     --color-error-low: oklch(25.2% 0.011 91.73);
   }
@@ -86,14 +105,23 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-page: oklch(19.09% 0.009 137.85);
-  --color-ink: oklch(98.09% 0.013 115.83);
+  --color-ink: oklch(91.24% 0.03 125.98);
   --color-muted: oklch(82.4% 0.04 129.72);
   --color-hairline: oklch(32% 0.009 137.85);
   --color-link: oklch(85.7% 0.17 134.56);
   --color-on-ink: oklch(19.09% 0.009 137.85);
-  --color-card: oklch(26% 0.009 137.85);
-  --color-forest: #121511;
-  --color-forest-card: #222521;
+  --color-card: oklch(23.89% 0.009 137.83);
+  --color-border: oklch(37.54% 0.023 135.14);
+  --color-border-accent: oklch(85.7% 0.17 134.56);
+  --color-neutral: oklch(23.89% 0.009 137.83);
+  --color-neutral-active: oklch(26.5% 0.009 137.83);
+  --color-accent-surface: oklch(85.7% 0.17 134.56);
+  --color-accent-tint: oklch(27.1% 0.011 139.43);
+  --color-seg-on: oklch(30.87% 0.008 137.81);
+  --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 2px 6px -1px rgb(0 0 0 / 0.4);
+  --btn-dark: 1;
+  --color-forest: oklch(19.09% 0.009 137.85);
+  --color-forest-card: oklch(25.15% 0.009 137.82);
   --color-error-bright: oklch(83.83% 0.089 26.76);
   --color-error-low: oklch(25.2% 0.011 91.73);
 }
@@ -233,11 +261,20 @@
   background: var(--color-forest);
   --color-page: var(--color-forest);
   --color-card: var(--color-forest-card);
-  --color-ink: #f8faf0;
-  --color-muted: #c9d8bd;
-  --color-hairline: color-mix(in oklab, #f8faf0 16%, transparent);
-  --color-link: var(--color-lime);
+  --color-ink: oklch(91.24% 0.03 125.98);
+  --color-muted: oklch(82.4% 0.04 129.72);
+  --color-hairline: color-mix(in oklab, oklch(91.24% 0.03 125.98) 16%, transparent);
+  --color-link: var(--color-accent);
   --color-on-ink: oklch(22.26% 0.027 133.88);
+  --color-border: oklch(37.54% 0.023 135.14);
+  --color-border-accent: var(--color-accent);
+  --color-neutral: color-mix(in oklab, oklch(91.24% 0.03 125.98) 8%, transparent);
+  --color-neutral-active: color-mix(in oklab, oklch(91.24% 0.03 125.98) 12%, transparent);
+  --color-accent-surface: var(--color-accent);
+  --color-accent-tint: oklch(27.1% 0.011 139.43);
+  --color-seg-on: oklch(30.87% 0.008 137.81);
+  --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 2px 6px -1px rgb(0 0 0 / 0.4);
+  --btn-dark: 1;
   color: var(--color-ink);
 }
 
@@ -245,12 +282,21 @@
  * Used by the product UI cards so they stand out without a box behind them. */
 .invert-theme {
   --color-page: oklch(19.09% 0.009 137.85);
-  --color-ink: oklch(98.09% 0.013 115.83);
+  --color-ink: oklch(91.24% 0.03 125.98);
   --color-muted: oklch(82.4% 0.04 129.72);
   --color-hairline: oklch(32% 0.009 137.85);
   --color-link: oklch(85.7% 0.17 134.56);
   --color-on-ink: oklch(19.09% 0.009 137.85);
-  --color-card: oklch(26% 0.009 137.85);
+  --color-card: oklch(23.89% 0.009 137.83);
+  --color-border: oklch(37.54% 0.023 135.14);
+  --color-border-accent: oklch(85.7% 0.17 134.56);
+  --color-neutral: oklch(23.89% 0.009 137.83);
+  --color-neutral-active: oklch(26.5% 0.009 137.83);
+  --color-accent-surface: oklch(85.7% 0.17 134.56);
+  --color-accent-tint: oklch(27.1% 0.011 139.43);
+  --color-seg-on: oklch(30.87% 0.008 137.81);
+  --shadow-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 2px 6px -1px rgb(0 0 0 / 0.4);
+  --btn-dark: 1;
   --color-error-bright: oklch(83.83% 0.089 26.76);
   --color-error-low: oklch(25.2% 0.011 91.73);
   color: var(--color-ink);
@@ -262,7 +308,16 @@
   --color-hairline: oklch(91% 0.01 117.93);
   --color-link: oklch(28.69% 0.08386907740604355 135.05042975542813);
   --color-on-ink: oklch(98.09% 0.013 115.83);
-  --color-card: oklch(95.2% 0.035 131);
+  --color-card: oklch(94.79% 0.013 115.84);
+  --color-border: oklch(56.54% 0.038 131.64);
+  --color-border-accent: oklch(28.69% 0.08386907740604355 135.05042975542813);
+  --color-neutral: oklch(28.69% 0.08386907740604355 135.05042975542813 / 7.5%);
+  --color-neutral-active: oklch(28.69% 0.08386907740604355 135.05042975542813 / 12%);
+  --color-accent-surface: oklch(28.69% 0.08386907740604355 135.05042975542813);
+  --color-accent-tint: oklch(91.35% 0.015 119.12);
+  --color-seg-on: oklch(98.09% 0.013 115.83);
+  --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 2px 6px -1px rgb(0 0 0 / 0.1);
+  --btn-dark: 0;
   --color-error-bright: oklch(50.6% 0.193 27.7);
   --color-error-low: oklch(91.83% 0.04177126481295753 25.22590685781077);
 }
@@ -274,7 +329,16 @@
     --color-hairline: oklch(91% 0.01 117.93);
     --color-link: oklch(28.69% 0.08386907740604355 135.05042975542813);
     --color-on-ink: oklch(98.09% 0.013 115.83);
-    --color-card: oklch(95.2% 0.035 131);
+    --color-card: oklch(94.79% 0.013 115.84);
+    --color-border: oklch(56.54% 0.038 131.64);
+    --color-border-accent: oklch(28.69% 0.08386907740604355 135.05042975542813);
+    --color-neutral: oklch(28.69% 0.08386907740604355 135.05042975542813 / 7.5%);
+    --color-neutral-active: oklch(28.69% 0.08386907740604355 135.05042975542813 / 12%);
+    --color-accent-surface: oklch(28.69% 0.08386907740604355 135.05042975542813);
+    --color-accent-tint: oklch(91.35% 0.015 119.12);
+    --color-seg-on: oklch(98.09% 0.013 115.83);
+    --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 2px 6px -1px rgb(0 0 0 / 0.1);
+    --btn-dark: 0;
     --color-error-bright: oklch(50.6% 0.193 27.7);
     --color-error-low: oklch(91.83% 0.04177126481295753 25.22590685781077);
   }
@@ -289,12 +353,21 @@
   --color-hairline: oklch(91% 0.01 117.93);
   --color-link: oklch(28.69% 0.08386907740604355 135.05042975542813);
   --color-on-ink: oklch(98.09% 0.013 115.83);
-  --color-card: oklch(95.2% 0.035 131);
+  --color-card: oklch(94.79% 0.013 115.84);
+  --color-border: oklch(56.54% 0.038 131.64);
+  --color-border-accent: oklch(28.69% 0.08386907740604355 135.05042975542813);
+  --color-neutral: oklch(28.69% 0.08386907740604355 135.05042975542813 / 7.5%);
+  --color-neutral-active: oklch(28.69% 0.08386907740604355 135.05042975542813 / 12%);
+  --color-accent-surface: oklch(28.69% 0.08386907740604355 135.05042975542813);
+  --color-accent-tint: oklch(91.35% 0.015 119.12);
+  --color-seg-on: oklch(98.09% 0.013 115.83);
+  --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 2px 6px -1px rgb(0 0 0 / 0.1);
+  --btn-dark: 0;
   color: var(--color-ink);
 }
 :root[data-theme="dark"] .surface-reset {
-  --color-page: oklch(26% 0.009 137.85);
-  --color-ink: oklch(98.09% 0.013 115.83);
+  --color-page: oklch(25.15% 0.009 137.82);
+  --color-ink: oklch(91.24% 0.03 125.98);
   --color-muted: oklch(82.4% 0.04 129.72);
   --color-hairline: oklch(38% 0.009 137.85);
   --color-link: oklch(85.7% 0.17 134.56);
@@ -375,162 +448,298 @@
   font-size: 15px;
 }
 
-/* App-style buttons (matches kdsx-react buttonVariants). */
-.btn-solid {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  border-radius: 999px;
-  font-weight: 600;
-  background: var(--color-accent);
-  color: var(--color-accent-emphasis);
-  transition:
-    background-color 0.2s ease-out,
-    transform 0.1s ease;
-  cursor: pointer;
-}
-.btn-solid:hover {
-  background: var(--color-accent-active);
-}
-.btn-solid:active {
-  transform: scale(0.98);
-}
-.btn-solid:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.btn-solid:disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  border-radius: 999px;
-  font-weight: 600;
-  background: var(--color-card);
-  color: var(--color-ink);
-  transition:
-    background-color 0.2s ease-out,
-    transform 0.1s ease;
-  cursor: pointer;
-}
-.btn-ghost:hover {
-  background: var(--color-hairline);
-}
-.btn-ghost:active {
-  transform: scale(0.98);
-}
-.btn-ghost:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.btn-ghost:disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Secondary CTA: bordered pill. Use for every non-primary action so
- * primary (btn-solid, accent fill) stays the single visual priority
- * per section (rules 2, 4). Includes the same focus ring as primary. */
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-  border-radius: 999px;
-  font-weight: 600;
-  border: 1.5px solid color-mix(in oklab, currentColor 45%, transparent);
-  color: var(--color-ink);
-  transition:
-    border-color 0.3s ease,
-    color 0.3s ease,
-    background-color 0.2s ease-out,
-    transform 0.1s ease;
-  cursor: pointer;
-}
-.btn-outline:hover {
-  border-color: currentColor;
-  background: color-mix(in oklab, currentColor 8%, transparent);
-}
-.btn-outline:active {
-  transform: scale(0.98);
-}
-.btn-outline:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-.btn-outline:disabled {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Secondary CTA on a dark surface (e.g. the contact card, bg-ink).
- * Uses on-ink for border + text in both themes so contrast holds, and
- * the hover state must NOT inherit .btn-outline:hover's link color,
- * which is dark-on-dark here. */
+/*
+ * Buttons: kdsx-react's Button, in CSS. A filled face is lit glass: a ring in the face's own deep
+ * tone, a reflection falling from above, a lit top rim and a small shadow in its own colour (black
+ * on a dark ground, --btn-dark). Hover lifts the reflection and the shadow; a press dims the
+ * reflection, sinks a shade in and gives a little. The shadow is one list in every state, so the
+ * browser interpolates instead of snapping.
+ *
+ *   .btn-solid             brand fill    (Button color="brand")
+ *   .btn-ghost             neutral fill  (Button color="neutral")
+ *   .btn-outline           neutral outline
+ *   .btn-outline-inverted  the outline on an ink panel
+ */
+.btn-solid,
+.btn-ghost,
+.btn-outline,
 .btn-outline-inverted {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
   border-radius: 999px;
   font-weight: 600;
-  border: 1px solid color-mix(in oklab, var(--color-on-ink) 30%, transparent);
-  color: var(--color-on-ink);
-  transition:
-    border-color 0.3s ease,
-    background-color 0.2s ease-out,
-    transform 0.1s ease;
   cursor: pointer;
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-quad);
 }
-.btn-outline-inverted:hover {
-  border-color: var(--color-on-ink);
-  color: var(--color-on-ink);
-  background: color-mix(in oklab, var(--color-on-ink) 10%, transparent);
-}
+.btn-solid:active,
+.btn-ghost:active,
+.btn-outline:active,
 .btn-outline-inverted:active {
-  transform: scale(0.98);
+  scale: 0.985;
 }
+.btn-solid:focus-visible,
+.btn-ghost:focus-visible,
+.btn-outline:focus-visible,
 .btn-outline-inverted:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 2px solid var(--color-border-accent);
   outline-offset: 2px;
 }
+.btn-solid:disabled,
+.btn-ghost:disabled,
+.btn-outline:disabled,
 .btn-outline-inverted:disabled {
   opacity: 0.5;
   pointer-events: none;
+  box-shadow: none;
+  background-image: none;
 }
 
-/* Segmented toggles (billing cycle, arch picker): inactive stays muted
- * text, active is ink fill. Shared by all toggles so "selected" means
- * the same everywhere (rules 14, 16). All targets meet 44px (rule 12). */
+.btn-solid,
+.btn-ghost {
+  --bg: var(--color-accent);
+  --bg-hover: var(--color-accent-active);
+  --fg: var(--color-accent-emphasis);
+  --btn-ink: var(--color-accent-emphasis);
+  --glaze: 1;
+  --rim: 1;
+  --press-k: 1;
+  --amb-k: 1;
+  --shadow-ink: 70%;
+  --lift: 0;
+  --amb-y: 2px;
+  --amb-b: 9px;
+  --amb-s: -3px;
+  --press-y: 0px;
+  --press-b: 0px;
+  --ring: var(--ring-ink, color-mix(in oklch, var(--btn-ink) 55%, var(--bg)));
+  --btn-shadow: color-mix(
+    in oklab,
+    color-mix(in oklab, color-mix(in oklch, var(--btn-ink) var(--shadow-ink), var(--bg)) calc(34% * var(--amb-k)), transparent),
+    rgb(0 0 0 / calc(0.31 * var(--amb-k))) calc(var(--btn-dark, 0) * 100%)
+  );
+  background-color: var(--bg);
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / calc(var(--glaze) * (0.26 + var(--lift)))), rgb(255 255 255 / 0) 85%);
+  color: var(--fg);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / calc(0.3 * var(--rim))),
+    0 0 0 1px var(--ring),
+    inset 0 var(--press-y) var(--press-b) 0 rgb(0 0 0 / calc(0.14 * var(--press-k))),
+    0 var(--amb-y) var(--amb-b) var(--amb-s) var(--btn-shadow);
+}
+.btn-solid:hover,
+.btn-ghost:hover {
+  --bg: var(--bg-hover);
+  --lift: 0.07;
+  --amb-y: 3px;
+  --amb-b: 14px;
+  --amb-s: -4px;
+}
+.btn-solid:active,
+.btn-ghost:active {
+  --lift: -0.08;
+  --amb-y: 0px;
+  --amb-b: 0px;
+  --amb-s: 0px;
+  --press-y: 2px;
+  --press-b: 4px;
+}
+
+/* Neutral: a pale translucent face, so a hairline ring, half the reflection, a softer shadow. */
+.btn-ghost {
+  --bg: var(--color-neutral);
+  --bg-hover: var(--color-neutral-active);
+  --fg: var(--color-ink);
+  --btn-ink: var(--color-ink);
+  --ring-ink: color-mix(in oklab, var(--color-ink) calc(16% - 7% * var(--btn-dark, 0)), transparent);
+  --glaze: calc(0.5 - 0.35 * var(--btn-dark, 0));
+  --rim: calc(0.67 - 0.52 * var(--btn-dark, 0));
+  --press-k: 0.46;
+  --amb-k: 0.43;
+  --shadow-ink: 40%;
+  --amb-y: 6px;
+  --amb-b: 11px;
+  --amb-s: -6px;
+}
+.btn-ghost:hover {
+  --bg: var(--bg-hover);
+  --amb-y: 7px;
+  --amb-b: 14px;
+  --amb-s: -7px;
+}
+
+.btn-outline,
+.btn-outline-inverted {
+  --o-ink: var(--color-ink);
+  --o-shadow: color-mix(in oklab, color-mix(in oklab, var(--o-ink) 11%, transparent), rgb(0 0 0 / 0.16) calc(var(--btn-dark, 0) * 100%));
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--o-ink);
+  box-shadow: 0 3px 9px -6px var(--o-shadow);
+}
+.btn-outline:hover,
+.btn-outline-inverted:hover {
+  background-color: var(--color-neutral);
+  box-shadow: 0 4px 12px -7px var(--o-shadow);
+}
+.btn-outline:active,
+.btn-outline-inverted:active {
+  box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.08);
+}
+/* On an ink panel (the contact card): the panel's own text colour, light on dark and back. */
+.btn-outline-inverted {
+  --o-ink: var(--color-on-ink);
+  border-color: color-mix(in oklab, var(--color-on-ink) 30%, transparent);
+}
+.btn-outline-inverted:hover {
+  background-color: color-mix(in oklab, var(--color-on-ink) 10%, transparent);
+}
+
+/*
+ * Segmented: kdsx-react's Segmented. A pill track tinted 7% of the text colour; the chosen option is
+ * the raised surface, the others secondary text until hovered. Options are radios (.seg-opt with
+ * an input inside) or toggle buttons (.seg-toggle with .seg-toggle-on / -off).
+ */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+}
+.seg-opt,
 .seg-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   white-space: nowrap;
   border-radius: 999px;
-  min-height: 44px;
-  padding: 10px 20px;
-  transition:
-    background-color 0.2s ease-out,
-    color 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-muted);
   cursor: pointer;
+  transition-property: color, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-quad);
 }
+.seg-toggle {
+  min-height: 40px;
+  padding-inline: 16px;
+}
+.seg-opt:hover,
+.seg-toggle:hover {
+  color: var(--color-ink);
+}
+.seg-opt:has(input:checked),
+.seg-toggle-on {
+  background: var(--color-seg-on);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-raised);
+}
+.seg-opt > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg-opt:has(input:focus-visible),
 .seg-toggle:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 2px solid var(--color-border-accent);
   outline-offset: 2px;
 }
-.seg-toggle-on {
-  background: var(--color-ink);
-  color: var(--color-on-ink);
+
+/*
+ * Choice card: kdsx-react's CheckboxCard. The raised surface in a border, 6px corners; hovered, the
+ * accent edge; chosen, the tint ground and its square tick filled. Markup:
+ * label.choice > input[type=checkbox] + .choice-in > .choice-tick > svg, then the content.
+ */
+.choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
 }
-.seg-toggle-off {
-  color: var(--color-muted);
+.choice > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice-in {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  height: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-card);
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-quad);
+}
+.choice:hover .choice-in {
+  border-color: var(--color-border-accent);
+  box-shadow: 0 0 0 1px var(--color-border-accent);
+}
+.choice:active .choice-in {
+  box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / calc(0.08 * (1 + 1.5 * var(--btn-dark, 0))));
+}
+.choice > input:checked + .choice-in {
+  background: var(--color-accent-tint);
+  border-color: color-mix(in oklab, var(--color-accent-surface) 60%, transparent);
+}
+.choice > input:focus-visible + .choice-in {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 2px;
+}
+.choice-tick {
+  display: flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-page);
+  transition: background-color 150ms, border-color 150ms;
+}
+.choice-tick svg {
+  width: 14px;
+  height: 14px;
+  scale: 0.9;
+  opacity: 0;
+  transition-property: scale, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-quad);
+}
+.choice > input:checked + .choice-in .choice-tick {
+  background: var(--color-accent-surface);
+  border-color: var(--color-border-accent);
+}
+.choice > input:checked + .choice-in .choice-tick svg {
+  scale: 1;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid:active,
+  .btn-ghost:active,
+  .btn-outline:active,
+  .btn-outline-inverted:active {
+    scale: 1;
+  }
 }
 
 .wizard-error {
