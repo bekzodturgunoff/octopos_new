@@ -7,8 +7,9 @@
  * clears. Short travel and no overlap: a full-line slide at this size reads as a jolt, and two
  * half-visible words at once read as clutter.
  *
- * The business has its own line, so the rest of the sentence never moves. On a narrow phone every niche shrinks by the
- * same factor if the widest doesn't fit, so the line height stays put.
+ * The business has its own line, so the rest of the sentence never moves. The words are kept short
+ * enough to fit a 375px phone at full size; on a narrower one, the whole headline (both lines)
+ * shrinks by the factor the widest word needs, so it stays one size and the line height stays put.
  *
  * Without JS, and with prefers-reduced-motion, the first niche stays. Screen readers and crawlers
  * get one sentence (sr-only); the moving words are aria-hidden.
@@ -29,15 +30,16 @@ const ko = (w: string): string => {
 /**
  * Seven distinct kinds of business, the same in every language: food service, retail, production.
  * The sentence talks to the owner ("Run your restaurant from one app"), so each word is in the form
- * that sentence needs: Uzbek and Turkish possessive accusative, Russian instrumental, Korean with
- * its object particle, English "Your …,".
+ * that sentence needs. Uzbek, Turkish and Korean put the business first, as their word order does
+ * ("Restoraningizni bitta ilovadan boshqaring"); English and Russian put it last ("One app for your
+ * restaurant", "Одно приложение для ресторана": Russian genitive).
  */
 const NICHES: Record<L, string[]> = {
-  uz: ["Restoraningizni", "Kafengizni", "Fastfud biznesingizni", "Do'koningizni", "Supermarketingizni", "Dorixonangizni", "Fabrikangizni"].map(uzType),
-  en: ["Your restaurant,", "Your café,", "Your fast food,", "Your shop,", "Your supermarket,", "Your pharmacy,", "Your factory,"],
-  ru: ["Рестораном", "Кафе", "Фастфудом", "Магазином", "Супермаркетом", "Аптекой", "Производством"],
+  uz: ["Restoraningizni", "Kafengizni", "Fastfudingizni", "Do'koningizni", "Marketingizni", "Dorixonangizni", "Fabrikangizni"].map(uzType),
+  en: ["restaurant", "café", "fast-food place", "shop", "market", "pharmacy", "factory"],
+  ru: ["ресторана", "кафе", "фастфуда", "магазина", "маркета", "аптеки", "производства"],
   ko: ["레스토랑", "카페", "패스트푸드점", "매장", "슈퍼마켓", "약국", "공장"].map(ko),
-  tr: ["Restoranınızı", "Kafenizi", "Fast food işletmenizi", "Mağazanızı", "Süpermarketinizi", "Eczanenizi", "Fabrikanızı"],
+  tr: ["Restoranınızı", "Kafenizi", "Fast food'unuzu", "Mağazanızı", "Marketinizi", "Eczanenizi", "Fabrikanızı"],
 };
 ---
 
@@ -70,7 +72,6 @@ const NICHES: Record<L, string[]> = {
     margin: -0.06em -0.08em -0.1em;
     box-sizing: content-box;
     overflow: hidden;
-    font-size: calc(1em * var(--fit, 1));
   }
   /* :global: the script builds the incoming words, and Astro's scoping attribute isn't on them. */
   .niche-slot :global(.niche-word) {
@@ -108,9 +109,9 @@ const NICHES: Record<L, string[]> = {
     const words = () => all[document.documentElement.lang] ?? all.uz ?? [];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    /** Shrink every word by the same factor when the widest doesn't fit the column. */
+    /** Shrink the whole headline by one factor when the widest word doesn't fit the column. */
     const fit = () => {
-      slot.style.setProperty("--fit", "1");
+      h1.style.fontSize = "";
       const probe = document.createElement("span");
       probe.className = "niche-word";
       probe.style.visibility = "hidden";
@@ -122,7 +123,10 @@ const NICHES: Record<L, string[]> = {
       }
       probe.remove();
       const room = h1.getBoundingClientRect().width;
-      if (widest > room) slot.style.setProperty("--fit", String(Math.floor((room / widest) * 1000) / 1000));
+      if (widest > room) {
+        const base = parseFloat(getComputedStyle(h1).fontSize);
+        h1.style.fontSize = `${Math.floor(base * (room / widest) * 10) / 10}px`;
+      }
     };
 
     let i = 0;

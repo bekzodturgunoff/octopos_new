@@ -24,9 +24,9 @@ export const faqs = [
   {
     q: "faq.4q",
     a: "faq.4a",
-    uzQ: "Necha kunda ishga tushiramiz?",
+    uzQ: "Qancha vaqtda ishga tushiramiz?",
     uzA:
-      "Odatda 1–3 kun: menyuni kiritamiz, uskunalarni ulaymiz, jamoangizni o'qitamiz. Tarmoqlar uchun alohida reja tuzamiz.",
+      "Odatda 2 soat ichida: menyuni kiritamiz, uskunalarni ulaymiz, jamoangizni o'qitamiz. Tarmoqlar uchun alohida reja tuzamiz.",
   },
   {
     q: "faq.5q",

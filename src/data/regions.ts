@@ -163,7 +163,7 @@ export const TOPICS: Topic[] = [
     h1: (r) => `${r.loc} POS tizim va avtomatlashtirish`,
     title: (r) => `POS tizim ${r.loc} — kassa va avtomatlashtirish | Octopos`,
     desc: (r) =>
-      `POS tizim ${r.loc}: vizual zal rejasi, buyurtma, naqd va karta to'lovlari, fiskal chek. O'rnatish va o'qitish joyida, 1–3 kunda.`,
+      `POS tizim ${r.loc}: vizual zal rejasi, buyurtma, naqd va karta to'lovlari, fiskal chek. O'rnatish va o'qitish joyida, 2 soat ichida.`,
     lead: (r) =>
       `Octopos POS tizimi restoran, kafe va marketni bitta planshetda boshqaradi: zal rejasi, buyurtmalar, to'lovlar va chek. ${r.name} bo'ylab jamoamiz o'zi o'rnatadi va xodimlaringizni o'qitadi.`,
     featH: "POS tizim nima beradi",
@@ -174,7 +174,7 @@ export const TOPICS: Topic[] = [
       { t: "Internetsiz ham ishlaydi", d: "Aloqa uzilsa kassa, printer va oshxona ekrani bir-biri bilan ishlayveradi." },
     ],
     faq: (r) => [
-      { q: `POS tizim ${r.loc} qancha vaqtda ishga tushadi?`, a: "Odatda 1–3 kun: menyu va narxlarni kiritamiz, uskunalarni ulaymiz va jamoani o'qitamiz." },
+      { q: `POS tizim ${r.loc} qancha vaqtda ishga tushadi?`, a: "Odatda 2 soat ichida: menyu va narxlarni kiritamiz, uskunalarni ulaymiz va jamoani o'qitamiz." },
       { q: `${r.loc} qanday uskunalar kerak?`, a: "Planshet yoki kompyuter, termoprinter va karta terminali. Skaner va pul qutisi ham ulanadi." },
       { q: "Internet bo'lmasa ishlaydimi?", a: "Ha. Octopos Agent kompyuterda ishlaydi, aloqa qaytganda ma'lumot o'zi sinxronlanadi." },
     ],
@@ -188,7 +188,7 @@ export const TOPICS: Topic[] = [
     h1: (r) => `${r.loc} kassa dasturi`,
     title: (r) => `Kassa dasturi ${r.loc} — Octopos`,
     desc: (r) =>
-      `Kassa dasturi ${r.loc}: savdo, fiskal chek, ombor va hisobotlar bitta tizimda. Bepul tarif bor, o'rnatish 1–3 kunda.`,
+      `Kassa dasturi ${r.loc}: savdo, fiskal chek, ombor va hisobotlar bitta tizimda. Bepul tarif bor, o'rnatish 2 soat ichida.`,
     lead: (r) =>
       `Kassa dasturi restoran, kafe va do'konda savdoni yuritadi: chek, to'lov, qaytarish va kunlik hisobot. ${r.loc} ishlaydigan jamoamiz menyu yoki mahsulotlar ro'yxatini o'zi kiritadi va uskunalarni ulaydi.`,
     featH: "Kassa dasturi nima qiladi",
@@ -224,7 +224,7 @@ export const TOPICS: Topic[] = [
       { t: "Egasiga hisobot", d: "Savdo, o'rtacha chek, bekor qilishlar va eng ko'p sotilgan taomlar — telefondan." },
     ],
     faq: (r) => [
-      { q: `Restoranni avtomatlashtirish ${r.loc} qancha vaqt oladi?`, a: "1–3 kun. Menyu va zal rejasini birga kiritamiz, uskunalarni ulaymiz." },
+      { q: `Restoranni avtomatlashtirish ${r.loc} qancha vaqt oladi?`, a: "Odatda 2 soat. Menyu va zal rejasini birga kiritamiz, uskunalarni ulaymiz." },
       { q: "Ofitsiant va oshpazlar o'rgatiladimi?", a: "Ha, joyida o'qitamiz, keyin Telegramda yordam berib turamiz." },
       { q: "Kichik restoranga ham mos keladimi?", a: "Ha. Bitta zalli restoran ham, bir necha filial ham bitta tizimda ishlaydi." },
     ],
@@ -385,7 +385,7 @@ export const TOPICS: Topic[] = [
 export const STEPS: { t: string; d: string }[] = [
   { t: "Yozing yoki qo'ng'iroq qiling", d: "Telegramga yozing yoki raqam qoldiring — ish vaqtida bog'lanamiz." },
   { t: "Biz sozlaymiz", d: "Menyu yoki mahsulotlar ro'yxatini kiritamiz (Excel'dan ham), uskunalarni ulaymiz." },
-  { t: "Jamoangizni o'rgatamiz", d: "Kassir, ofitsiant va oshpazlarga ko'rsatamiz; odatda 1–3 kunda ishlay boshlaysiz." },
+  { t: "Jamoangizni o'rgatamiz", d: "Kassir, ofitsiant va oshpazlarga ko'rsatamiz; odatda 2 soat ichida ishlay boshlaysiz." },
 ];
 
 export const WHY: { t: string; d: string }[] = [

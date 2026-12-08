@@ -335,6 +335,14 @@ export default function i18nStatic(): AstroIntegration {
   return {
     name: "octopos-i18n-static",
     hooks: {
+      /* Dev: the strings below are imported once, when the server starts. Watching their files
+       * restarts the dev server when one changes, so `/en` etc. never serve yesterday's text
+       * for the page script to swap out after it loads (a flash of the old words). */
+      "astro:config:setup": ({ addWatchFile }) => {
+        for (const f of ["i18n.ts", "i18n-core.ts", "legal.ts", "solutions.ts", "guides.ts", "regions.ts", "uz-type.ts"]) {
+          addWatchFile(new URL(`../data/${f}`, import.meta.url));
+        }
+      },
       /* Dev: serve `/en`, `/ru`, ... on the fly by rendering the default
        * page and translating the response. */
       "astro:server:setup": ({ server }) => {
